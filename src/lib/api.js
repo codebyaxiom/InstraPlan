@@ -1,84 +1,419 @@
 /**
  * ==============================================================================
- * InstraPlan API Client
- * Connects React frontend to Express backend on http://localhost:3001/api
+ * InstraPlan API Client (Universal: Supabase Cloud + Local Express + LocalStorage)
  * ==============================================================================
  */
 
+import { supabase, isSupabaseConfigured } from './supabase.js';
+
 const API_BASE = '/api';
 
-async function request(endpoint, options = {}) {
-  const url = `${API_BASE}${endpoint}`;
-  const config = {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    ...options,
-  };
+// ------------------------------------------------------------------------------
+// LocalStorage Fallback DB Helpers
+// ------------------------------------------------------------------------------
+const LS_KEYS = {
+  ROLES: 'instraplan_roles',
+  PROJECTS: 'instraplan_projects',
+  TASKS: 'instraplan_tasks',
+  SUBTASKS: 'instraplan_subtasks',
+  SCHEDULE: 'instraplan_schedule',
+};
 
-  if (config.body && typeof config.body === 'object') {
-    config.body = JSON.stringify(config.body);
-  }
+const DEFAULT_ROLES = [
+  { id: 'role-1', name: 'Instructor', color: '#6366F1', icon: 'GraduationCap', sort_order: 1 },
+  { id: 'role-2', name: 'Student', color: '#10B981', icon: 'BookOpen', sort_order: 2 },
+  { id: 'role-3', name: 'Personal', color: '#F59E0B', icon: 'Home', sort_order: 3 },
+  { id: 'role-4', name: 'Health & Fitness', color: '#EC4899', icon: 'Activity', sort_order: 4 },
+];
 
+function getLS(key, fallback = []) {
   try {
-    const response = await fetch(url, config);
-    if (!response.ok) {
-      const errorBody = await response.json().catch(() => ({}));
-      throw new Error(errorBody.error || `HTTP error ${response.status}: ${response.statusText}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error(`API Request Error [${options.method || 'GET'} ${url}]:`, error.message);
-    throw error;
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : fallback;
+  } catch {
+    return fallback;
   }
 }
 
-export const api = {
-  // Health check
-  checkHealth: () => request('/health'),
+function setLS(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (err) {
+    console.error('LocalStorage write error:', err);
+  }
+}
 
+// Ensure default roles exist in LocalStorage
+if (typeof window !== 'undefined' && !localStorage.getItem(LS_KEYS.ROLES)) {
+  setLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+}
+
+// ------------------------------------------------------------------------------
+// Express API Fetch Helper
+// ------------------------------------------------------------------------------
+async function expressRequest(endpoint, options = {}) {
+  const url = `${API_BASE}${endpoint}`;
+  const config = {
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options,
+  };
+  if (config.body && typeof config.body === 'object') {
+    config.body = JSON.stringify(config.body);
+  }
+  const response = await fetch(url, config);
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => ({}));
+    throw new Error(errorBody.error || `HTTP error ${response.status}`);
+  }
+  return await response.json();
+}
+
+// ------------------------------------------------------------------------------
+// Unified API Client
+// ------------------------------------------------------------------------------
+export const api = {
   // Roles
-  getRoles: () => request('/roles'),
-  createRole: (data) => request('/roles', { method: 'POST', body: data }),
-  updateRole: (id, data) => request(`/roles/${id}`, { method: 'PUT', body: data }),
-  deleteRole: (id) => request(`/roles/${id}`, { method: 'DELETE' }),
+  getRoles: async () => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('roles').select('*').order('sort_order', { ascending: true });
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest('/roles');
+    } catch {
+      return getLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+    }
+  },
+
+  createRole: async (roleData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('roles').insert([roleData]).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest('/roles', { method: 'POST', body: roleData });
+    } catch {
+      const roles = getLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+      const newRole = { id: `role-${Date.now()}`, ...roleData, created_at: new Date().toISOString() };
+      setLS(LS_KEYS.ROLES, [...roles, newRole]);
+      return newRole;
+    }
+  },
+
+  updateRole: async (id, roleData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('roles').update(roleData).eq('id', id).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest(`/roles/${id}`, { method: 'PUT', body: roleData });
+    } catch {
+      const roles = getLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+      const updated = roles.map((r) => (r.id === id ? { ...r, ...roleData } : r));
+      setLS(LS_KEYS.ROLES, updated);
+      return updated.find((r) => r.id === id);
+    }
+  },
+
+  deleteRole: async (id) => {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('roles').delete().eq('id', id);
+      if (error) throw error;
+      return { success: true };
+    }
+    try {
+      return await expressRequest(`/roles/${id}`, { method: 'DELETE' });
+    } catch {
+      const roles = getLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+      setLS(LS_KEYS.ROLES, roles.filter((r) => r.id !== id));
+      return { success: true };
+    }
+  },
 
   // Projects
-  getProjects: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/projects${query ? `?${query}` : ''}`);
+  getProjects: async (params = {}) => {
+    if (isSupabaseConfigured) {
+      let query = supabase.from('projects').select('*').order('created_at', { ascending: false });
+      if (params.role_id) query = query.eq('role_id', params.role_id);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    }
+    try {
+      const q = new URLSearchParams(params).toString();
+      return await expressRequest(`/projects${q ? `?${q}` : ''}`);
+    } catch {
+      const list = getLS(LS_KEYS.PROJECTS, []);
+      if (params.role_id) return list.filter((p) => p.role_id === params.role_id);
+      return list;
+    }
   },
-  createProject: (data) => request('/projects', { method: 'POST', body: data }),
-  updateProject: (id, data) => request(`/projects/${id}`, { method: 'PUT', body: data }),
-  deleteProject: (id) => request(`/projects/${id}`, { method: 'DELETE' }),
+
+  createProject: async (projectData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('projects').insert([projectData]).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest('/projects', { method: 'POST', body: projectData });
+    } catch {
+      const list = getLS(LS_KEYS.PROJECTS, []);
+      const newProj = { id: `proj-${Date.now()}`, ...projectData, created_at: new Date().toISOString() };
+      setLS(LS_KEYS.PROJECTS, [newProj, ...list]);
+      return newProj;
+    }
+  },
+
+  updateProject: async (id, projectData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('projects').update(projectData).eq('id', id).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest(`/projects/${id}`, { method: 'PUT', body: projectData });
+    } catch {
+      const list = getLS(LS_KEYS.PROJECTS, []);
+      const updated = list.map((p) => (p.id === id ? { ...p, ...projectData } : p));
+      setLS(LS_KEYS.PROJECTS, updated);
+      return updated.find((p) => p.id === id);
+    }
+  },
+
+  deleteProject: async (id) => {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('projects').delete().eq('id', id);
+      if (error) throw error;
+      return { success: true };
+    }
+    try {
+      return await expressRequest(`/projects/${id}`, { method: 'DELETE' });
+    } catch {
+      const list = getLS(LS_KEYS.PROJECTS, []);
+      setLS(LS_KEYS.PROJECTS, list.filter((p) => p.id !== id));
+      return { success: true };
+    }
+  },
 
   // Tasks
-  getTasks: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/tasks${query ? `?${query}` : ''}`);
+  getTasks: async (params = {}) => {
+    if (isSupabaseConfigured) {
+      let query = supabase.from('tasks').select('*').order('created_at', { ascending: false });
+      if (params.role_id) query = query.eq('role_id', params.role_id);
+      if (params.project_id) query = query.eq('project_id', params.project_id);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    }
+    try {
+      const q = new URLSearchParams(params).toString();
+      return await expressRequest(`/tasks${q ? `?${q}` : ''}`);
+    } catch {
+      let list = getLS(LS_KEYS.TASKS, []);
+      if (params.role_id) list = list.filter((t) => t.role_id === params.role_id);
+      if (params.project_id) list = list.filter((t) => t.project_id === params.project_id);
+      return list;
+    }
   },
-  createTask: (data) => request('/tasks', { method: 'POST', body: data }),
-  updateTask: (id, data) => request(`/tasks/${id}`, { method: 'PUT', body: data }),
-  deleteTask: (id) => request(`/tasks/${id}`, { method: 'DELETE' }),
+
+  createTask: async (taskData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('tasks').insert([taskData]).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest('/tasks', { method: 'POST', body: taskData });
+    } catch {
+      const list = getLS(LS_KEYS.TASKS, []);
+      const newTask = {
+        id: `task-${Date.now()}`,
+        ...taskData,
+        status: taskData.status || 'todo',
+        priority: taskData.priority || 'P3',
+        created_at: new Date().toISOString(),
+      };
+      setLS(LS_KEYS.TASKS, [newTask, ...list]);
+      return newTask;
+    }
+  },
+
+  updateTask: async (id, taskData) => {
+    if (isSupabaseConfigured) {
+      const payload = { ...taskData };
+      if (taskData.status === 'completed' && !taskData.completed_at) {
+        payload.completed_at = new Date().toISOString();
+      } else if (taskData.status === 'todo' || taskData.status === 'in_progress') {
+        payload.completed_at = null;
+      }
+      const { data, error } = await supabase.from('tasks').update(payload).eq('id', id).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest(`/tasks/${id}`, { method: 'PUT', body: taskData });
+    } catch {
+      const list = getLS(LS_KEYS.TASKS, []);
+      const updated = list.map((t) => {
+        if (t.id !== id) return t;
+        const compAt = taskData.status === 'completed' ? new Date().toISOString() : null;
+        return { ...t, ...taskData, completed_at: compAt };
+      });
+      setLS(LS_KEYS.TASKS, updated);
+      return updated.find((t) => t.id === id);
+    }
+  },
+
+  deleteTask: async (id) => {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('tasks').delete().eq('id', id);
+      if (error) throw error;
+      return { success: true };
+    }
+    try {
+      return await expressRequest(`/tasks/${id}`, { method: 'DELETE' });
+    } catch {
+      const list = getLS(LS_KEYS.TASKS, []);
+      setLS(LS_KEYS.TASKS, list.filter((t) => t.id !== id));
+      return { success: true };
+    }
+  },
 
   // Subtasks
-  getSubtasks: (taskId) => {
-    const query = taskId ? `?task_id=${taskId}` : '';
-    return request(`/subtasks${query}`);
+  getSubtasks: async (taskId) => {
+    if (isSupabaseConfigured) {
+      let query = supabase.from('subtasks').select('*').order('sort_order', { ascending: true });
+      if (taskId) query = query.eq('task_id', taskId);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    }
+    try {
+      const q = taskId ? `?task_id=${taskId}` : '';
+      return await expressRequest(`/subtasks${q}`);
+    } catch {
+      const list = getLS(LS_KEYS.SUBTASKS, []);
+      if (taskId) return list.filter((s) => s.task_id === taskId);
+      return list;
+    }
   },
-  createSubtask: (data) => request('/subtasks', { method: 'POST', body: data }),
-  updateSubtask: (id, data) => request(`/subtasks/${id}`, { method: 'PUT', body: data }),
-  deleteSubtask: (id) => request(`/subtasks/${id}`, { method: 'DELETE' }),
+
+  createSubtask: async (subtaskData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('subtasks').insert([subtaskData]).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest('/subtasks', { method: 'POST', body: subtaskData });
+    } catch {
+      const list = getLS(LS_KEYS.SUBTASKS, []);
+      const newSubtask = { id: `sub-${Date.now()}`, ...subtaskData, created_at: new Date().toISOString() };
+      setLS(LS_KEYS.SUBTASKS, [...list, newSubtask]);
+      return newSubtask;
+    }
+  },
+
+  updateSubtask: async (id, subtaskData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('subtasks').update(subtaskData).eq('id', id).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest(`/subtasks/${id}`, { method: 'PUT', body: subtaskData });
+    } catch {
+      const list = getLS(LS_KEYS.SUBTASKS, []);
+      const updated = list.map((s) => (s.id === id ? { ...s, ...subtaskData } : s));
+      setLS(LS_KEYS.SUBTASKS, updated);
+      return updated.find((s) => s.id === id);
+    }
+  },
+
+  deleteSubtask: async (id) => {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('subtasks').delete().eq('id', id);
+      if (error) throw error;
+      return { success: true };
+    }
+    try {
+      return await expressRequest(`/subtasks/${id}`, { method: 'DELETE' });
+    } catch {
+      const list = getLS(LS_KEYS.SUBTASKS, []);
+      setLS(LS_KEYS.SUBTASKS, list.filter((s) => s.id !== id));
+      return { success: true };
+    }
+  },
 
   // Schedule
-  getSchedule: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return request(`/schedule${query ? `?${query}` : ''}`);
+  getSchedule: async (params = {}) => {
+    if (isSupabaseConfigured) {
+      let query = supabase.from('schedule').select('*').order('start_time', { ascending: true });
+      if (params.role_id) query = query.eq('role_id', params.role_id);
+      const { data, error } = await query;
+      if (error) throw error;
+      return data;
+    }
+    try {
+      const q = new URLSearchParams(params).toString();
+      return await expressRequest(`/schedule${q ? `?${q}` : ''}`);
+    } catch {
+      let list = getLS(LS_KEYS.SCHEDULE, []);
+      if (params.role_id) list = list.filter((s) => s.role_id === params.role_id);
+      return list;
+    }
   },
-  createSchedule: (data) => request('/schedule', { method: 'POST', body: data }),
-  updateSchedule: (id, data) => request(`/schedule/${id}`, { method: 'PUT', body: data }),
-  deleteSchedule: (id) => request(`/schedule/${id}`, { method: 'DELETE' }),
+
+  createSchedule: async (scheduleData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('schedule').insert([scheduleData]).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest('/schedule', { method: 'POST', body: scheduleData });
+    } catch {
+      const list = getLS(LS_KEYS.SCHEDULE, []);
+      const newSlot = { id: `sched-${Date.now()}`, ...scheduleData, created_at: new Date().toISOString() };
+      setLS(LS_KEYS.SCHEDULE, [...list, newSlot]);
+      return newSlot;
+    }
+  },
+
+  updateSchedule: async (id, scheduleData) => {
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.from('schedule').update(scheduleData).eq('id', id).select().single();
+      if (error) throw error;
+      return data;
+    }
+    try {
+      return await expressRequest(`/schedule/${id}`, { method: 'PUT', body: scheduleData });
+    } catch {
+      const list = getLS(LS_KEYS.SCHEDULE, []);
+      const updated = list.map((s) => (s.id === id ? { ...s, ...scheduleData } : s));
+      setLS(LS_KEYS.SCHEDULE, updated);
+      return updated.find((s) => s.id === id);
+    }
+  },
+
+  deleteSchedule: async (id) => {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.from('schedule').delete().eq('id', id);
+      if (error) throw error;
+      return { success: true };
+    }
+    try {
+      return await expressRequest(`/schedule/${id}`, { method: 'DELETE' });
+    } catch {
+      const list = getLS(LS_KEYS.SCHEDULE, []);
+      setLS(LS_KEYS.SCHEDULE, list.filter((s) => s.id !== id));
+      return { success: true };
+    }
+  },
 };
 
 export default api;
