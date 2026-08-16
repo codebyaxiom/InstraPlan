@@ -1,0 +1,48 @@
+// ==============================================================================
+// Action Constants for InstraPlan Global State
+// ==============================================================================
+
+export const ACTIONS = {
+  // Global & Loading
+  SET_LOADING: 'SET_LOADING',
+  SET_ERROR: 'SET_ERROR',
+  SET_INITIAL_DATA: 'SET_INITIAL_DATA',
+
+  // Roles
+  SET_ROLES: 'SET_ROLES',
+  ADD_ROLE: 'ADD_ROLE',
+  UPDATE_ROLE: 'UPDATE_ROLE',
+  DELETE_ROLE: 'DELETE_ROLE',
+
+  // Projects
+  SET_PROJECTS: 'SET_PROJECTS',
+  ADD_PROJECT: 'ADD_PROJECT',
+  UPDATE_PROJECT: 'UPDATE_PROJECT',
+  DELETE_PROJECT: 'DELETE_PROJECT',
+
+  // Tasks
+  SET_TASKS: 'SET_TASKS',
+  ADD_TASK: 'ADD_TASK',
+  UPDATE_TASK: 'UPDATE_TASK',
+  DELETE_TASK: 'DELETE_TASK',
+  REORDER_TASKS: 'REORDER_TASKS',
+
+  // Subtasks
+  SET_SUBTASKS: 'SET_SUBTASKS',
+  ADD_SUBTASK: 'ADD_SUBTASK',
+  UPDATE_SUBTASK: 'UPDATE_SUBTASK',
+  DELETE_SUBTASK: 'DELETE_SUBTASK',
+
+  // Schedule
+  SET_SCHEDULE: 'SET_SCHEDULE',
+  ADD_SCHEDULE: 'ADD_SCHEDULE',
+  UPDATE_SCHEDULE: 'UPDATE_SCHEDULE',
+  DELETE_SCHEDULE: 'DELETE_SCHEDULE',
+
+  // UI State
+  SET_SELECTED_ROLE: 'SET_SELECTED_ROLE',
+  SET_SELECTED_PROJECT: 'SET_SELECTED_PROJECT',
+  SET_ACTIVE_TASK: 'SET_ACTIVE_TASK',
+  SET_VIEW: 'SET_VIEW',
+  SET_THEME: 'SET_THEME',
+};
