@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAppContext } from '../../hooks/useAppContext.js';
 import { Database, CheckCircle2 } from 'lucide-react';
+import { getDatabaseStatus } from '../../lib/api.js';
 
 export default function StatusBar() {
   const { roles, tasks, roleStats } = useAppContext();
@@ -8,6 +9,7 @@ export default function StatusBar() {
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter((t) => t.status === 'completed').length;
   const overallPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+  const dbStatus = getDatabaseStatus();
 
   return (
     <footer
@@ -76,8 +78,8 @@ export default function StatusBar() {
 
         {/* Database Status */}
         <div className="flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
-          <Database size={13} color="var(--role-student)" />
-          <span>Laragon MySQL · Connected</span>
+          <Database size={13} color={dbStatus.color} />
+          <span style={{ color: dbStatus.color, fontWeight: 600 }}>{dbStatus.label}</span>
         </div>
       </div>
     </footer>

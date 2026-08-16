@@ -8,6 +8,16 @@ import { supabase, isSupabaseConfigured } from './supabase.js';
 
 const API_BASE = '/api';
 
+export function getDatabaseStatus() {
+  if (isSupabaseConfigured) {
+    return { type: 'supabase', label: 'Supabase Cloud · Synced', color: 'var(--role-student)' };
+  }
+  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
+    return { type: 'mysql', label: 'Laragon MySQL · Connected', color: 'var(--role-student)' };
+  }
+  return { type: 'local', label: 'Browser LocalStorage · Active', color: 'var(--role-personal)' };
+}
+
 // ------------------------------------------------------------------------------
 // LocalStorage Fallback DB Helpers
 // ------------------------------------------------------------------------------
