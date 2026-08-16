@@ -192,3 +192,46 @@
 .input-control::placeholder {
   color: var(--text-muted);
 }
+
+/* ==============================================================================
+   Mobile & Responsive Media Queries (Phones & Tablets <= 768px)
+   ============================================================================== */
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: flex !important;
+  }
+
+  .grid-cols-2,
+  .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .main-workspace-mobile {
+    padding: 1rem 0.85rem 5.5rem !important;
+  }
+
+  .role-hero-mobile {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+  }
+
+  .stats-card-mobile {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    text-align: center !important;
+  }
+}

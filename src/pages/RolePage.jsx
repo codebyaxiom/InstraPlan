@@ -4,7 +4,6 @@ import ProjectList from '../components/projects/ProjectList.jsx';
 import TaskList from '../components/tasks/TaskList.jsx';
 import Badge from '../components/ui/Badge.jsx';
 import Button from '../components/ui/Button.jsx';
-import ProgressBar from '../components/ui/ProgressBar.jsx';
 import {
   GraduationCap,
   BookOpen,
@@ -12,41 +11,40 @@ import {
   Layers,
   FolderPlus,
   ListTodo,
-  TrendingUp,
-  Plus,
   Folder,
   X,
-  Sparkles,
 } from 'lucide-react';
 
 export default function RolePage({
   onOpenNewProject,
-  onEditProject,
   onOpenNewTask,
+  onEditProject,
   onEditTask,
   onSelectTask,
 }) {
   const { roles, projects, tasks, ui, selectProject } = useAppContext();
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'projects' | 'tasks'
 
+  // Selected Role (null means All Roles)
+  const isAllRoles = ui.selectedRoleId === null;
   const selectedRole = roles.find((r) => r.id === ui.selectedRoleId);
-  const isAllRoles = !selectedRole;
 
+  // Filtered Projects based on selected Role
+  const visibleProjects = projects.filter((p) => {
+    if (isAllRoles) return true;
+    return p.role_id === ui.selectedRoleId;
+  });
+
+  // Selected Project (if drilling down into a single project)
   const selectedProject = projects.find((p) => p.id === ui.selectedProjectId);
 
-  // Filter projects by role
-  const visibleProjects = isAllRoles
-    ? projects
-    : projects.filter((p) => p.role_id === selectedRole.id);
-
-  // Filter tasks by role AND optionally by selected project
-  const visibleTasks = (
-    isAllRoles ? tasks : tasks.filter((t) => t.role_id === selectedRole.id)
-  ).filter((t) => {
-    if (selectedProject) {
-      return t.project_id === selectedProject.id;
+  // Filtered Tasks based on Role and Project
+  const visibleTasks = tasks.filter((t) => {
+    if (ui.selectedProjectId) {
+      return t.project_id === ui.selectedProjectId;
     }
-    return true;
+    if (isAllRoles) return true;
+    return t.role_id === ui.selectedRoleId;
   });
 
   const completedTasks = visibleTasks.filter((t) => t.status === 'completed').length;
@@ -68,7 +66,7 @@ export default function RolePage({
     }
   };
 
-  const roleColor = isAllRoles ? 'var(--role-instructor)' : selectedRole.color;
+  const roleColor = isAllRoles ? 'var(--role-instructor)' : (selectedRole?.color || 'var(--role-instructor)');
 
   return (
     <div className="flex flex-col gap-6 w-full animate-fade-in">
@@ -76,70 +74,71 @@ export default function RolePage({
       <section
         className="glass-panel animate-slide-down"
         style={{
-          padding: '1.75rem 2rem',
+          padding: '1.25rem 1.5rem',
           background: isAllRoles
             ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.06) 100%)'
-            : `linear-gradient(135deg, ${selectedRole.color}18 0%, rgba(18, 22, 33, 0.75) 100%)`,
+            : `linear-gradient(135deg, ${roleColor}18 0%, rgba(18, 22, 33, 0.75) 100%)`,
           border: isAllRoles
             ? '1px solid var(--border-medium)'
-            : `1px solid ${selectedRole.color}45`,
-          boxShadow: isAllRoles ? 'var(--shadow-md)' : `0 0 24px ${selectedRole.color}15`,
+            : `1px solid ${roleColor}45`,
+          boxShadow: isAllRoles ? 'var(--shadow-md)' : `0 0 24px ${roleColor}15`,
         }}
       >
-        <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-4">
+        <div className="flex items-center justify-between flex-wrap gap-4 role-hero-mobile">
+          <div className="flex items-center gap-3.5" style={{ minWidth: 0 }}>
             <div
               style={{
-                width: '52px',
-                height: '52px',
+                width: '44px',
+                height: '44px',
                 borderRadius: 'var(--radius-lg)',
-                background: isAllRoles ? 'var(--surface-2)' : `${selectedRole.color}25`,
-                color: isAllRoles ? 'var(--text-primary)' : selectedRole.color,
+                background: isAllRoles ? 'var(--surface-2)' : `${roleColor}25`,
+                color: isAllRoles ? 'var(--text-primary)' : roleColor,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: isAllRoles ? 'none' : `0 4px 16px ${selectedRole.color}40`,
+                boxShadow: isAllRoles ? 'none' : `0 4px 16px ${roleColor}40`,
+                flexShrink: 0,
               }}
             >
-              {isAllRoles ? <Layers size={26} /> : getRoleIcon(selectedRole.icon)}
+              {isAllRoles ? <Layers size={22} /> : getRoleIcon(selectedRole?.icon)}
             </div>
 
-            <div>
-              <div className="flex items-center gap-2.5">
-                <h2 style={{ fontSize: 'var(--text-2xl)', fontWeight: 800 }}>
-                  {isAllRoles ? 'All Workspaces' : `${selectedRole.name} Workspace`}
+            <div style={{ minWidth: 0 }}>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 800 }}>
+                  {isAllRoles ? 'All Workspaces' : `${selectedRole?.name || 'Role'} Workspace`}
                 </h2>
                 <Badge
                   type="role"
-                  color={isAllRoles ? 'var(--text-muted)' : selectedRole.color}
-                  value={isAllRoles ? 'Unified View' : selectedRole.name}
+                  color={isAllRoles ? 'var(--text-muted)' : roleColor}
+                  value={isAllRoles ? 'Unified View' : selectedRole?.name}
                   size="sm"
                 />
               </div>
-              <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: '3px' }}>
+              <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: '2px' }}>
                 {isAllRoles
-                  ? 'Unified view across all your academic, professional, and personal tasks.'
-                  : `Focus workspace for managing ${selectedRole.name.toLowerCase()} projects and tasks.`}
+                  ? 'Unified view across all your academic and personal tasks.'
+                  : `Focus workspace for ${selectedRole?.name?.toLowerCase() || 'role'} projects and tasks.`}
               </p>
             </div>
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="flex items-center gap-3">
-            <div className="surface-card flex items-center gap-4" style={{ padding: '0.65rem 1.25rem' }}>
-              <div className="flex flex-col">
-                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Projects</span>
-                <span style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>{visibleProjects.length}</span>
+          <div className="flex items-center gap-3 stats-card-mobile">
+            <div className="surface-card flex items-center justify-around gap-3 w-full" style={{ padding: '0.5rem 1rem' }}>
+              <div className="flex flex-col items-center">
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Projects</span>
+                <span style={{ fontSize: 'var(--text-base)', fontWeight: 800 }}>{visibleProjects.length}</span>
               </div>
-              <div style={{ width: '1px', height: '28px', background: 'var(--border-subtle)' }} />
-              <div className="flex flex-col">
-                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Tasks</span>
-                <span style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>{visibleTasks.length}</span>
+              <div style={{ width: '1px', height: '22px', background: 'var(--border-subtle)' }} />
+              <div className="flex flex-col items-center">
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Tasks</span>
+                <span style={{ fontSize: 'var(--text-base)', fontWeight: 800 }}>{visibleTasks.length}</span>
               </div>
-              <div style={{ width: '1px', height: '28px', background: 'var(--border-subtle)' }} />
-              <div className="flex flex-col">
-                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Progress</span>
-                <span style={{ fontSize: 'var(--text-lg)', fontWeight: 800, color: roleColor }}>
+              <div style={{ width: '1px', height: '22px', background: 'var(--border-subtle)' }} />
+              <div className="flex flex-col items-center">
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Progress</span>
+                <span style={{ fontSize: 'var(--text-base)', fontWeight: 800, color: roleColor }}>
                   {percentComplete}%
                 </span>
               </div>
@@ -151,18 +150,18 @@ export default function RolePage({
       {/* Selected Project Focused Banner (if filtering by a project) */}
       {selectedProject && (
         <div
-          className="surface-card flex items-center justify-between animate-slide-down"
+          className="surface-card flex items-center justify-between flex-wrap gap-2 animate-slide-down"
           style={{
-            padding: '1rem 1.5rem',
+            padding: '0.85rem 1.25rem',
             background: 'var(--surface-1)',
             borderLeft: `4px solid ${roleColor}`,
           }}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <div
               style={{
-                width: '32px',
-                height: '32px',
+                width: '28px',
+                height: '28px',
                 borderRadius: 'var(--radius-sm)',
                 background: `${roleColor}20`,
                 color: roleColor,
@@ -171,20 +170,17 @@ export default function RolePage({
                 justifyContent: 'center',
               }}
             >
-              <Folder size={16} />
+              <Folder size={14} />
             </div>
             <div>
-              <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                Filtered By Project:
+              <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                Filtered By:
               </span>
-              <h4 style={{ fontSize: 'var(--text-base)', fontWeight: 700 }}>{selectedProject.name}</h4>
+              <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 700 }}>{selectedProject.name}</h4>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
-              {visibleTasks.length} task(s) in this project
-            </span>
+          <div className="flex items-center gap-2">
             <Button
               onClick={() => selectProject(null)}
               variant="secondary"
@@ -198,7 +194,15 @@ export default function RolePage({
       )}
 
       {/* View Switcher Tabs: Overview | Projects Only | Tasks Only */}
-      <div className="flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.75rem' }}>
+      <div
+        className="flex items-center gap-2"
+        style={{
+          borderBottom: '1px solid var(--border-subtle)',
+          paddingBottom: '0.5rem',
+          overflowX: 'auto',
+          whiteSpace: 'nowrap',
+        }}
+      >
         {[
           { id: 'all', label: 'All Overview', icon: Layers },
           { id: 'projects', label: `Projects (${visibleProjects.length})`, icon: FolderPlus },
@@ -211,9 +215,9 @@ export default function RolePage({
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               style={{
-                padding: '0.45rem 1rem',
+                padding: '0.4rem 0.85rem',
                 borderRadius: 'var(--radius-md)',
-                fontSize: 'var(--text-sm)',
+                fontSize: 'var(--text-xs)',
                 fontWeight: 600,
                 display: 'flex',
                 alignItems: 'center',
@@ -223,9 +227,10 @@ export default function RolePage({
                 border: isActive ? '1px solid var(--border-medium)' : '1px solid transparent',
                 cursor: 'pointer',
                 transition: 'all var(--transition-fast)',
+                flexShrink: 0,
               }}
             >
-              <IconComp size={16} color={isActive ? roleColor : 'var(--text-muted)'} />
+              <IconComp size={15} color={isActive ? roleColor : 'var(--text-muted)'} />
               <span>{tab.label}</span>
             </button>
           );
@@ -234,12 +239,12 @@ export default function RolePage({
 
       {/* Main Content Layout based on activeTab */}
       {activeTab === 'all' && (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6">
           {/* Projects Section */}
-          <section className="flex flex-col gap-4">
+          <section className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <FolderPlus size={18} color={roleColor} />
+              <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <FolderPlus size={16} color={roleColor} />
                 Projects ({visibleProjects.length})
               </h3>
             </div>
@@ -253,10 +258,10 @@ export default function RolePage({
           </section>
 
           {/* Tasks Section */}
-          <section className="flex flex-col gap-4">
+          <section className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h3 style={{ fontSize: 'var(--text-base)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <ListTodo size={18} color={roleColor} />
+              <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <ListTodo size={16} color={roleColor} />
                 Tasks & Deliverables ({visibleTasks.length})
               </h3>
             </div>

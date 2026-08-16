@@ -63,13 +63,13 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
 
   return (
     <div className="flex flex-col gap-5 w-full animate-fade-in">
-      {/* Calendar Header Banner */}
+      {/* Top Controls Banner */}
       <section
         className="glass-panel animate-slide-down flex items-center justify-between flex-wrap gap-3"
         style={{
-          padding: '1rem 1.5rem',
-          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(6, 182, 212, 0.06) 100%)',
-          border: '1px solid rgba(99, 102, 241, 0.35)',
+          padding: '1rem 1.25rem',
+          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(6, 182, 212, 0.05) 100%)',
+          border: '1px solid rgba(99, 102, 241, 0.3)',
         }}
       >
         <div className="flex items-center gap-3">
@@ -83,27 +83,29 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 2px 10px rgba(99, 102, 241, 0.35)',
+              flexShrink: 0,
             }}
           >
             <CalendarIcon size={20} />
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
-              <h2 style={{ fontSize: 'var(--text-xl)', fontWeight: 800, lineHeight: 1.2 }}>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>
                 {format(currentMonth, 'MMMM yyyy')}
               </h2>
-              <span className="badge" style={{ background: 'rgba(99, 102, 241, 0.15)', color: 'var(--role-instructor)', padding: '0.15rem 0.5rem', fontSize: '11px' }}>
-                {visibleTasks.filter((t) => t.due_date).length} Dated Tasks
-              </span>
+              <Badge
+                type="neutral"
+                value={`${datedTasksCount} Dated Tasks`}
+                size="sm"
+              />
             </div>
           </div>
         </div>
 
-        {/* Month Navigation, Layer Toggles & Action Buttons */}
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {/* Layer Filter Toggles: Tasks & Classes */}
+        {/* Right Action Bar */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {/* Layer Filter Pills */}
           <div
             className="flex items-center gap-1"
             style={{
@@ -116,8 +118,8 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
             <button
               onClick={() => setShowTasks(!showTasks)}
               style={{
-                padding: '0.3rem 0.65rem',
-                fontSize: 'var(--text-xs)',
+                padding: '0.25rem 0.5rem',
+                fontSize: '11px',
                 fontWeight: 600,
                 borderRadius: 'var(--radius-sm)',
                 background: showTasks ? 'rgba(99, 102, 241, 0.2)' : 'transparent',
@@ -126,18 +128,18 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
+                gap: '3px',
               }}
             >
-              <CheckCircle2 size={13} color={showTasks ? 'var(--role-instructor)' : 'var(--text-muted)'} />
+              <CheckCircle2 size={12} color={showTasks ? 'var(--role-instructor)' : 'var(--text-muted)'} />
               <span>Tasks</span>
             </button>
 
             <button
               onClick={() => setShowClasses(!showClasses)}
               style={{
-                padding: '0.3rem 0.65rem',
-                fontSize: 'var(--text-xs)',
+                padding: '0.25rem 0.5rem',
+                fontSize: '11px',
                 fontWeight: 600,
                 borderRadius: 'var(--radius-sm)',
                 background: showClasses ? 'rgba(6, 182, 212, 0.2)' : 'transparent',
@@ -146,10 +148,10 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
+                gap: '3px',
               }}
             >
-              <Clock size={13} color={showClasses ? 'var(--role-researcher)' : 'var(--text-muted)'} />
+              <Clock size={12} color={showClasses ? 'var(--role-researcher)' : 'var(--text-muted)'} />
               <span>Classes</span>
             </button>
           </div>
@@ -164,12 +166,12 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
               border: '1px solid var(--border-subtle)',
             }}
           >
-            <IconButton icon={ChevronLeft} onClick={prevMonth} title="Previous Month" variant="ghost" size={15} />
+            <IconButton icon={ChevronLeft} onClick={prevMonth} title="Previous Month" variant="ghost" size={14} />
             <button
               onClick={goToToday}
               style={{
-                padding: '0.3rem 0.65rem',
-                fontSize: 'var(--text-xs)',
+                padding: '0.25rem 0.5rem',
+                fontSize: '11px',
                 fontWeight: 600,
                 background: 'transparent',
                 border: 'none',
@@ -179,12 +181,14 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
             >
               Today
             </button>
-            <IconButton icon={ChevronRight} onClick={nextMonth} title="Next Month" variant="ghost" size={15} />
+            <IconButton icon={ChevronRight} onClick={nextMonth} title="Next Month" variant="ghost" size={14} />
           </div>
 
-          <Button onClick={() => onNewTask()} icon={Plus}>
-            New Task
-          </Button>
+          <div className="desktop-only">
+            <Button onClick={() => onNewTask()} icon={Plus} size="sm">
+              New Task
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -195,7 +199,7 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
           background: 'var(--surface-0)',
           border: '1px solid var(--border-medium)',
           borderRadius: 'var(--radius-lg)',
-          overflow: 'hidden',
+          overflowX: 'auto',
         }}
       >
         {/* Day of Week Headers */}
@@ -205,15 +209,16 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
             gridTemplateColumns: 'repeat(7, 1fr)',
             background: 'var(--surface-1)',
             borderBottom: '1px solid var(--border-medium)',
+            minWidth: '320px',
           }}
         >
           {DAY_NAMES.map((name) => (
             <div
               key={name}
               style={{
-                padding: '0.65rem 0.5rem',
+                padding: '0.5rem 0.25rem',
                 textAlign: 'center',
-                fontSize: 'var(--text-xs)',
+                fontSize: '11px',
                 fontWeight: 700,
                 color: 'var(--text-secondary)',
                 letterSpacing: '0.05em',
@@ -225,13 +230,14 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
           ))}
         </div>
 
-        {/* Calendar Day Cells Grid (Uniform Fixed Height Rows) */}
+        {/* Calendar Day Cells Grid */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(7, 1fr)',
             gap: '1px',
             background: 'var(--border-subtle)',
+            minWidth: '320px',
           }}
         >
           {days.map((day) => {
