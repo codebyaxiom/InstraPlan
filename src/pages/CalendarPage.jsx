@@ -60,6 +60,7 @@ export default function CalendarPage({ onNewTask, onSelectTask }) {
   const endDate = endOfWeek(monthEnd, { weekStartsOn: 1 });
 
   const days = eachDayOfInterval({ start: startDate, end: endDate });
+  const datedTasksCount = visibleTasks.filter((t) => t.due_date).length;
 
   return (
     <div className="flex flex-col gap-5 w-full animate-fade-in">
