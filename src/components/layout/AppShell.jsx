@@ -4,7 +4,6 @@ import Sidebar from './Sidebar.jsx';
 import StatusBar from './StatusBar.jsx';
 import MobileNavBar from './MobileNavBar.jsx';
 import ToastContainer from '../ui/ToastContainer.jsx';
-import ConfirmModal from '../ui/ConfirmModal.jsx';
 import { useAppContext } from '../../hooks/useAppContext.js';
 
 export default function AppShell({
@@ -139,16 +138,6 @@ export default function AppShell({
 
       {/* Floating Toast Notification System */}
       <ToastContainer />
-
-      {/* Global Confirmation Dialog Modal */}
-      <ConfirmModal
-        isOpen={confirmState.isOpen}
-        onClose={closeConfirm}
-        onConfirm={confirmState.onConfirm || (() => {})}
-        title={confirmState.title}
-        message={confirmState.message}
-        confirmText={confirmState.confirmText}
-      />
     </div>
   );
 }

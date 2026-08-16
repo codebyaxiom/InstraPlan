@@ -10,9 +10,10 @@ import TaskForm from './components/tasks/TaskForm.jsx';
 import TaskDetailPanel from './components/tasks/TaskDetailPanel.jsx';
 import RoleManager from './components/roles/RoleManager.jsx';
 import ScheduleForm from './components/schedule/ScheduleForm.jsx';
+import ConfirmModal from './components/ui/ConfirmModal.jsx';
 
 function MainApp() {
-  const { ui, setActiveTask } = useAppContext();
+  const { ui, setActiveTask, confirmState, closeConfirm } = useAppContext();
 
   // Modals state
   const [isProjectFormOpen, setIsProjectFormOpen] = useState(false);
@@ -142,6 +143,16 @@ function MainApp() {
           onEditTask={handleEditTask}
         />
       )}
+
+      {/* Global Confirmation Dialog Modal (Top-Most Layer) */}
+      <ConfirmModal
+        isOpen={confirmState.isOpen}
+        onClose={closeConfirm}
+        onConfirm={confirmState.onConfirm || (() => {})}
+        title={confirmState.title}
+        message={confirmState.message}
+        confirmText={confirmState.confirmText}
+      />
     </>
   );
 }

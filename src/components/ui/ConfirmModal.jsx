@@ -20,6 +20,7 @@ export default function ConfirmModal({
       onClose={onClose}
       title={title}
       maxWidth="440px"
+      zIndex={9999}
     >
       <div className="flex flex-col gap-4">
         <div
@@ -27,7 +28,7 @@ export default function ConfirmModal({
             display: 'flex',
             alignItems: 'flex-start',
             gap: '12px',
-            padding: '0.75rem 1rem',
+            padding: '0.85rem 1rem',
             background: 'rgba(239, 68, 68, 0.08)',
             border: '1px solid rgba(239, 68, 68, 0.25)',
             borderRadius: 'var(--radius-md)',

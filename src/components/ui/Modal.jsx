@@ -10,6 +10,7 @@ export default function Modal({
   children,
   maxWidth = '520px',
   showClose = true,
+  zIndex = 100,
 }) {
   // Close on Escape key
   useEffect(() => {
@@ -42,14 +43,14 @@ export default function Modal({
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 100,
+        zIndex,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1.5rem',
-        background: 'rgba(9, 11, 16, 0.75)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
+        padding: '1rem',
+        background: 'rgba(9, 11, 16, 0.82)',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
       }}
       onClick={(e) => {
         if (e.target === e.currentTarget) {
@@ -65,7 +66,7 @@ export default function Modal({
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-medium)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--border-medium)',
           overflow: 'hidden',
           borderRadius: 'var(--radius-xl)',
         }}
