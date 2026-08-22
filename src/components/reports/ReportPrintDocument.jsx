@@ -29,7 +29,10 @@ export default function ReportPrintDocument({
       <style>{`
         @page {
           size: 8.5in 13in; /* Folio (8.5 x 13 in) standard institutional paper */
-          margin: 0; /* 0 margin allows edge-to-edge header and footer banners */
+          margin-top: 36mm;
+          margin-bottom: 27mm;
+          margin-left: 12mm;
+          margin-right: 12mm;
         }
 
         @media print {
@@ -54,13 +57,13 @@ export default function ReportPrintDocument({
             font-family: "Bookman Old Style", Georgia, "Times New Roman", serif !important;
           }
 
-          /* Fixed Repeating Header Banner on EVERY single page */
+          /* Fixed Repeating Header Banner on EVERY single page (Zero Margin Full Bleed) */
           .official-fixed-header {
             position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
+            top: -36mm !important;
+            left: -12mm !important;
+            right: -12mm !important;
+            width: calc(100% + 24mm) !important;
             height: 34mm !important;
             max-height: 34mm !important;
             overflow: hidden !important;
@@ -79,13 +82,13 @@ export default function ReportPrintDocument({
             display: block !important;
           }
 
-          /* Fixed Repeating Footer Banner on EVERY single page */
+          /* Fixed Repeating Footer Banner on EVERY single page (Zero Margin Full Bleed) */
           .official-fixed-footer {
             position: fixed !important;
-            bottom: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
+            bottom: -27mm !important;
+            left: -12mm !important;
+            right: -12mm !important;
+            width: calc(100% + 24mm) !important;
             height: 25mm !important;
             max-height: 25mm !important;
             overflow: hidden !important;
@@ -104,12 +107,10 @@ export default function ReportPrintDocument({
             display: block !important;
           }
 
-          /* Body Content Area strictly padded to never overlap header or footer */
+          /* Body Content Area naturally bounds inside @page margins */
           .report-printable-content {
-            padding-top: 42mm !important;
-            padding-bottom: 28mm !important;
-            padding-left: 14mm !important;
-            padding-right: 14mm !important;
+            padding: 0 !important;
+            margin: 0 !important;
           }
 
           thead {
