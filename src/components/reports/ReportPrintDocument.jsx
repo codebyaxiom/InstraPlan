@@ -29,10 +29,7 @@ export default function ReportPrintDocument({
       <style>{`
         @page {
           size: 8.5in 13in; /* Folio (8.5 x 13 in) standard institutional paper */
-          margin-top: 42mm; /* Reserves exact clearance for top header banner on EVERY page */
-          margin-bottom: 28mm; /* Reserves exact clearance for bottom footer banner on EVERY page */
-          margin-left: 12mm;
-          margin-right: 12mm;
+          margin: 0; /* 0 margin allows edge-to-edge header and footer banners */
         }
 
         @media print {
@@ -57,36 +54,38 @@ export default function ReportPrintDocument({
             font-family: "Bookman Old Style", Georgia, "Times New Roman", serif !important;
           }
 
-          /* Fixed Repeating Header Banner on EVERY single page inside top margin */
+          /* Fixed Repeating Header Banner on EVERY single page */
           .official-fixed-header {
             position: fixed !important;
-            top: -42mm !important;
-            left: -12mm !important;
-            right: -12mm !important;
-            width: 8.5in !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
             height: 38mm !important;
             z-index: 1000 !important;
             background: #FFFFFF !important;
             display: block !important;
           }
 
-          /* Fixed Repeating Footer Banner on EVERY single page inside bottom margin */
+          /* Fixed Repeating Footer Banner on EVERY single page */
           .official-fixed-footer {
             position: fixed !important;
-            bottom: -28mm !important;
-            left: -12mm !important;
-            right: -12mm !important;
-            width: 8.5in !important;
-            height: 26mm !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            height: 25mm !important;
             z-index: 1000 !important;
             background: #FFFFFF !important;
             display: block !important;
           }
 
-          /* Body Content Area strictly constrained between page margins */
+          /* Body Content Area strictly padded to never overlap header or footer */
           .report-printable-content {
-            padding: 0 !important;
-            margin: 0 !important;
+            padding-top: 42mm !important;
+            padding-bottom: 28mm !important;
+            padding-left: 14mm !important;
+            padding-right: 14mm !important;
           }
 
           thead {
