@@ -82,12 +82,12 @@ export default function ReportPrintDocument({
           /* Fixed Repeating Footer Banner on EVERY single page */
           .official-fixed-footer {
             position: fixed !important;
-            bottom: 0 !important;
+            bottom: 4mm !important;
             left: 0 !important;
             right: 0 !important;
             width: 100% !important;
-            height: 22mm !important;
-            max-height: 22mm !important;
+            height: 26mm !important;
+            max-height: 26mm !important;
             overflow: hidden !important;
             z-index: 1000 !important;
             background: #FFFFFF !important;
@@ -100,7 +100,7 @@ export default function ReportPrintDocument({
           .official-fixed-footer img {
             width: 100% !important;
             height: 100% !important;
-            object-fit: cover !important;
+            object-fit: contain !important;
             display: block !important;
           }
 
