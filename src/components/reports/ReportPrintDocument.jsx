@@ -17,14 +17,14 @@ export default function ReportPrintDocument({
         @media print {
           @page {
             size: auto;
-            margin: 10mm 12mm 12mm 12mm;
+            margin: 8mm 12mm 12mm 12mm;
           }
           body {
             background: #FFFFFF !important;
             color: #000000 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
-            font-size: 10pt;
+            font-size: 9.5pt;
             line-height: 1.25;
           }
           .no-print {
@@ -41,12 +41,20 @@ export default function ReportPrintDocument({
             page-break-inside: auto;
           }
           .accomplishment-row {
+            page-break-inside: auto;
+          }
+          .accomplishment-item {
             page-break-inside: avoid !important;
             break-inside: avoid !important;
-            -webkit-column-break-inside: avoid !important;
+            margin-bottom: 6px;
+          }
+          .inner-class-table {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
           }
           .signatures-block {
-            page-break-inside: avoid;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
           }
         }
 
@@ -54,51 +62,50 @@ export default function ReportPrintDocument({
           width: 100%;
           border-collapse: collapse;
           border: 1.5px solid #000000;
-          margin-top: 10px;
-          margin-bottom: 15px;
+          margin-top: 8px;
+          margin-bottom: 12px;
         }
 
         .accomplishment-main-table th {
           border: 1px solid #000000;
-          padding: 5px 8px;
+          padding: 4px 6px;
           text-align: center;
           font-weight: bold;
-          font-size: 10pt;
+          font-size: 9.5pt;
           background-color: #F2F2F2;
           text-transform: uppercase;
         }
 
         .accomplishment-main-table td {
           border: 1px solid #000000 !important;
-          border-bottom: 1px solid #000000 !important;
-          padding: 5px 8px;
+          padding: 4px 6px;
           vertical-align: top;
-          font-size: 9.5pt;
-          line-height: 1.3;
+          font-size: 9pt;
+          line-height: 1.25;
         }
 
         .inner-class-table {
           width: 100%;
           border-collapse: collapse;
-          margin-top: 4px;
-          margin-bottom: 4px;
+          margin-top: 3px;
+          margin-bottom: 3px;
           border: 1px solid #000000;
         }
 
         .inner-class-table th {
           border: 1px solid #000000;
-          padding: 3px 6px;
+          padding: 2px 5px;
           text-align: left;
-          font-size: 8.5pt;
+          font-size: 8pt;
           font-weight: bold;
           background-color: #F8F8F8;
         }
 
         .inner-class-table td {
           border: 1px solid #000000;
-          padding: 3px 6px;
-          font-size: 8.5pt;
-          line-height: 1.2;
+          padding: 2px 5px;
+          font-size: 8pt;
+          line-height: 1.15;
         }
       `}</style>
 
@@ -154,14 +161,14 @@ export default function ReportPrintDocument({
                 <td>
                   {day.accomplishments && day.accomplishments.length > 0 ? (
                     day.accomplishments.map((acc, aIdx) => (
-                      <div key={aIdx} style={{ marginBottom: aIdx < day.accomplishments.length - 1 ? '10px' : '0' }}>
+                      <div key={aIdx} className="accomplishment-item" style={{ marginBottom: aIdx < day.accomplishments.length - 1 ? '6px' : '0' }}>
                         {acc.category && (
-                          <div style={{ fontWeight: 'bold', textDecoration: 'underline', marginBottom: '3px', fontSize: '9.5pt', color: '#111' }}>
+                          <div style={{ fontWeight: 'bold', textDecoration: 'underline', marginBottom: '2px', fontSize: '9pt', color: '#111' }}>
                             {acc.category}
                           </div>
                         )}
                         {acc.narrative && (
-                          <div style={{ marginBottom: acc.classes && acc.classes.length > 0 ? '6px' : '0' }}>
+                          <div style={{ marginBottom: acc.classes && acc.classes.length > 0 ? '4px' : '0' }}>
                             {acc.narrative}
                           </div>
                         )}
