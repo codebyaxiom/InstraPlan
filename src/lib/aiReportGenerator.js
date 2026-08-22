@@ -10,6 +10,33 @@ import { format, getDaysInMonth, getDay, isWeekend } from 'date-fns';
 
 const DAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
+export const AI_REFINEMENT_STYLES = [
+  {
+    id: 'simple',
+    label: 'Simple & Direct',
+    icon: '⚡',
+    description: 'Concise, natural, action-first phrasing without wordy fluff (e.g. "Administered quizzes for assigned classes").',
+  },
+  {
+    id: 'formal',
+    label: 'Formal Institutional',
+    icon: '🏛️',
+    description: 'Official university faculty style (CHED / State University standard).',
+  },
+  {
+    id: 'grammar',
+    label: 'Fix Grammar & Typos Only',
+    icon: '✏️',
+    description: 'Fixes spelling and typos while keeping your exact concise words.',
+  },
+  {
+    id: 'detailed',
+    label: 'Detailed & Comprehensive',
+    icon: '📋',
+    description: 'In-depth description detailing deliverables, rubrics, and outcomes.',
+  },
+];
+
 /**
  * Parses title into Course Description and Section/Year
  * e.g., "Operating Systems - BSCS 2A" -> { description: "Operating Systems", section: "BSCS 2A" }
@@ -36,7 +63,6 @@ export function parseCourseInfo(title = '') {
     }
   }
 
-  // Handle standard codes like "CS 59 OPERATING SYSTEM" or "CC 31 FUNDAMENTALS OF PROGRAMMING"
   const upper = title.toUpperCase();
   if (upper.includes('OPERATING SYSTEM') || upper.includes('CS 59') || upper.includes('OS')) {
     return { description: 'CS 59 Operating Systems', section: 'BSCS 2' };
@@ -49,7 +75,7 @@ export function parseCourseInfo(title = '') {
 }
 
 /**
- * Format 24hr time string (e.g., "13:00" or "14:30:00") to 12hr format (e.g., "1:00 PM - 2:30 PM" or "1-2:30 PM")
+ * Format 24hr time string (e.g., "13:00" or "14:30:00") to 12hr format
  */
 export function formatTimeRange(startTime, endTime) {
   if (!startTime) return '';
@@ -74,11 +100,10 @@ export function formatTimeRange(startTime, endTime) {
 
 /**
  * Extracts and maps monthly data for the instructor role.
- * Generates an array of structured day records for the entire month.
  */
 export function extractMonthlyData({
   year,
-  month, // 0-11 (Jan is 0, Dec is 11)
+  month, // 0-11
   tasks = [],
   schedule = [],
   roles = [],
@@ -88,7 +113,6 @@ export function extractMonthlyData({
   const monthName = format(new Date(year, month, 1), 'MMMM');
   const days = [];
 
-  // Filter tasks belonging to instructor role completed or scheduled in this month
   const instructorTasks = tasks.filter((t) => {
     const roleId = t.role_id || t.roleId;
     if (roleId && instructorRoleId && roleId !== instructorRoleId && roleId !== 'role-instructor' && roleId !== 'role-1') {
@@ -107,14 +131,13 @@ export function extractMonthlyData({
   for (let dayNum = 1; dayNum <= daysCount; dayNum++) {
     const currentDate = new Date(year, month, dayNum);
     const dayOfWeekIndex = getDay(currentDate);
-    const dayOfWeekStr = DAY_NAMES[dayOfWeekIndex]; // 'monday', 'tuesday', etc.
+    const dayOfWeekStr = DAY_NAMES[dayOfWeekIndex];
     const formattedDayOfWeek = format(currentDate, 'EEEE');
     const dateFormatted = `${monthName} ${String(dayNum).padStart(2, '0')}, ${year}`;
 
-    // 1. Get class schedule slots for this day of week
+    // 1. Get class schedule slots for this day
     const dayClasses = schedule
       .filter((s) => {
-        // Role check
         const roleId = s.role_id || s.roleId;
         if (roleId && instructorRoleId && roleId !== instructorRoleId && roleId !== 'role-instructor' && roleId !== 'role-1') {
           const assignedRole = roles?.find((r) => r.id === roleId);
@@ -123,7 +146,6 @@ export function extractMonthlyData({
           }
         }
 
-        // Day of week check
         const schedDay = (s.day_of_week || s.dayOfWeek || s.day || '').toLowerCase().trim();
         return schedDay === dayOfWeekStr || schedDay === dayOfWeekStr.substring(0, 3);
       })
@@ -145,15 +167,12 @@ export function extractMonthlyData({
       return tDate.getDate() === dayNum;
     });
 
-    // If it's a weekend with no classes and no tasks, skip to keep report focused
     if (isWeekend(currentDate) && dayClasses.length === 0 && dayTasks.length === 0) {
       continue;
     }
 
-    // Build accomplishments list
     const accomplishments = [];
 
-    // Add tasks
     if (dayTasks.length > 0) {
       dayTasks.forEach((task) => {
         let category = 'STUDENT DEVELOPMENT';
@@ -193,7 +212,6 @@ export function extractMonthlyData({
       });
     }
 
-    // Add classes conducted
     if (dayClasses.length > 0) {
       accomplishments.push({
         category: 'STUDENT DEVELOPMENT',
@@ -202,11 +220,10 @@ export function extractMonthlyData({
       });
     }
 
-    // If it's a working weekday with no explicit tasks/classes, add preparation entry
     if (accomplishments.length === 0 && !isWeekend(currentDate)) {
       accomplishments.push({
         category: 'STUDENT DEVELOPMENT',
-        narrative: 'Checked student progress and prepared instructional course materials for upcoming lectures.',
+        narrative: 'Checked student progress and prepared instructional materials for class lectures.',
         classes: [],
       });
     }
@@ -226,26 +243,42 @@ export function extractMonthlyData({
 
 /**
  * Built-in Smart Academic Enhancer (Offline Fallback)
- * Upgrades raw draft narratives into polished institutional academic phrasing.
  */
-export function enhanceReportOffline(daysData) {
+export function enhanceReportOffline(daysData, styleMode = 'simple') {
   return daysData.map((day) => ({
     ...day,
     accomplishments: (day.accomplishments || []).map((acc) => {
       let narrative = acc.narrative || '';
       const lower = narrative.toLowerCase();
 
-      // Polish common task patterns into formal institutional phrasing
-      if (lower.includes('google classroom') && !lower.includes('checked')) {
-        narrative = `Checked and recorded students' Google Classroom activities and updated subject class records.`;
-      } else if (lower.includes('syllabus') && !lower.includes('orientation') && !lower.includes('revision')) {
-        narrative = `Conducted syllabus orientation and instructional alignment for assigned subject courses.`;
-      } else if (lower.includes('convocation')) {
-        narrative = `Attended the institutional morning convocation and academic faculty briefing.`;
-      } else if (lower.includes('ipcr') || lower.includes('opcr')) {
-        narrative = `Prepared, finalized, and organized Means of Verification (MOVs) and documentation for Individual Performance Commitment and Review (IPCR).`;
-      } else if (lower.includes('exam') || lower.includes('grading') || lower.includes('grades')) {
-        narrative = `Evaluated examination papers and recorded preliminary assessment scores on subject master sheets.`;
+      if (styleMode === 'simple') {
+        if (lower.includes('quiz') || lower.includes('quizes')) {
+          narrative = 'Administered and checked quizzes for assigned classes.';
+        } else if (lower.includes('google classroom')) {
+          narrative = 'Checked student Google Classroom submissions and updated records.';
+        } else if (lower.includes('syllabus')) {
+          narrative = 'Conducted syllabus orientation and course overview.';
+        } else if (lower.includes('convocation')) {
+          narrative = 'Attended morning faculty convocation.';
+        } else if (lower.includes('ipcr') || lower.includes('opcr')) {
+          narrative = 'Organized and prepared MOVs for IPCR.';
+        } else if (lower.includes('exam') || lower.includes('grading') || lower.includes('grades')) {
+          narrative = 'Evaluated exam papers and recorded preliminary grades.';
+        }
+      } else if (styleMode === 'formal') {
+        if (lower.includes('quiz') || lower.includes('quizes')) {
+          narrative = 'Administered formative quizzes and recorded student assessment results.';
+        } else if (lower.includes('google classroom')) {
+          narrative = 'Evaluated and recorded students\' Google Classroom activities on subject master records.';
+        } else if (lower.includes('syllabus')) {
+          narrative = 'Facilitated subject syllabus alignment and course guidelines orientation.';
+        } else if (lower.includes('convocation')) {
+          narrative = 'Attended the institutional morning convocation and faculty briefing.';
+        } else if (lower.includes('ipcr') || lower.includes('opcr')) {
+          narrative = 'Prepared, finalized, and organized Means of Verification (MOVs) for Individual Performance Commitment and Review (IPCR).';
+        } else if (lower.includes('exam') || lower.includes('grades')) {
+          narrative = 'Evaluated examination papers and recorded preliminary scores on subject sheets.';
+        }
       }
 
       return {
@@ -258,13 +291,109 @@ export function enhanceReportOffline(daysData) {
 }
 
 /**
- * Google Gemini AI Synthesizer
- * Uses dynamic model discovery & multi-endpoint fallback to refine accomplishment data
+ * Single Narrative Refiner (Grammarly Style)
+ * Rewrites a single accomplishment string with instant feedback
+ */
+export async function refineSingleNarrative({
+  narrative,
+  category = 'STUDENT DEVELOPMENT',
+  styleMode = 'simple',
+  customInstruction = '',
+  apiKey = '',
+}) {
+  const rawKey =
+    apiKey ||
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) ||
+    '';
+  const finalApiKey = rawKey.trim();
+
+  let styleDirective = 'Keep it simple, natural, action-oriented, and under 15 words. Avoid wordy buzzwords.';
+  if (styleMode === 'formal') {
+    styleDirective = 'Use formal higher-education faculty style (CHED standard).';
+  } else if (styleMode === 'grammar') {
+    styleDirective = 'Fix spelling, grammar, and typos only. Keep the exact sentence structure and concise words.';
+  } else if (styleMode === 'detailed') {
+    styleDirective = 'Provide a comprehensive description including deliverables and outcomes.';
+  } else if (styleMode === 'shorten') {
+    styleDirective = 'Make it extremely concise and direct (under 10 words).';
+  }
+
+  if (customInstruction) {
+    styleDirective += ` User instruction: ${customInstruction}`;
+  }
+
+  if (!finalApiKey) {
+    // Offline quick refiner
+    const lower = narrative.toLowerCase();
+    if (lower.includes('quiz') || lower.includes('quizes')) {
+      return styleMode === 'simple'
+        ? 'Administered and checked quizzes for assigned classes.'
+        : 'Administered formative quizzes and recorded assessment results.';
+    }
+    return narrative.trim().replace(/\s+/g, ' ');
+  }
+
+  const prompt = `
+You are a writing assistant for university faculty accomplishment reports.
+Rewrite this single accomplishment narrative bullet point based on the instructions:
+
+Category: ${category}
+Original Text: "${narrative}"
+Style Requirement: ${styleDirective}
+
+Return ONLY the rewritten sentence as plain text without quotes, markdown, or commentary.
+`;
+
+  try {
+    const candidateModels = [
+      { model: 'gemini-1.5-flash-latest', ver: 'v1beta' },
+      { model: 'gemini-1.5-flash', ver: 'v1' },
+      { model: 'gemini-2.0-flash', ver: 'v1beta' },
+      { model: 'gemini-pro', ver: 'v1' },
+    ];
+
+    for (const { model, ver } of candidateModels) {
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/${ver}/models/${model}:generateContent?key=${encodeURIComponent(
+            finalApiKey
+          )}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.2, maxOutputTokens: 100 },
+            }),
+          }
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            return text.trim().replace(/^["']|["']$/g, '');
+          }
+        }
+      } catch {
+        // Try next model
+      }
+    }
+  } catch (err) {
+    console.warn('Single narrative AI refine error:', err);
+  }
+
+  return narrative;
+}
+
+/**
+ * Full Report Google Gemini AI Synthesizer with Tone/Style Controls
  */
 export async function synthesizeReportWithAI({
   daysData,
   facultyProfile,
   periodCovered,
+  styleMode = 'simple',
   apiKey,
 }) {
   const rawKey =
@@ -274,35 +403,44 @@ export async function synthesizeReportWithAI({
     '';
   const finalApiKey = rawKey.trim();
 
-  // If no API key is provided, use built-in offline smart academic enhancer
   if (!finalApiKey) {
     return {
       success: true,
       mode: 'offline',
-      data: enhanceReportOffline(daysData),
-      message: 'Enhanced using Built-in Academic Formatting engine (Add a Gemini API Key in Profile Settings for Cloud AI).',
+      data: enhanceReportOffline(daysData, styleMode),
+      message: `Refined using Built-in Engine (${AI_REFINEMENT_STYLES.find((s) => s.id === styleMode)?.label || 'Simple'}).`,
     };
   }
 
+  let styleGuidance = 'Keep narrative bullet points concise, natural, and direct (under 15 words). Avoid overly complicated or robotic buzzwords (e.g. use "Administered quizzes for assigned classes." rather than "Designed, administered, and evaluated formative quizzes to assess...").';
+
+  if (styleMode === 'formal') {
+    styleGuidance = 'Use formal Philippine higher-education faculty style (CHED standard) with clear action verbs.';
+  } else if (styleMode === 'grammar') {
+    styleGuidance = 'Only fix spelling, typos, and grammar mistakes. Do NOT inflate or overcomplicate the sentences.';
+  } else if (styleMode === 'detailed') {
+    styleGuidance = 'Provide comprehensive academic narratives detailing subject materials, methodologies, and student deliverables.';
+  }
+
   const prompt = `
-You are an expert academic administrative assistant for a university computer science department.
-Your task is to refine and polish the following monthly accomplishment report data into formal, institutional Philippine higher-education academic style (CHED / State University standard).
+You are an academic writing assistant for a university computer science department.
+Your task is to refine and polish the monthly accomplishment report data based on the requested tone.
 
 Faculty: ${facultyProfile.facultyName} (${facultyProfile.designation})
 Department: ${facultyProfile.department}
 Period Covered: ${periodCovered}
+Tone / Style Rule: ${styleGuidance}
 
 Here is the raw extracted schedule and task data by day in JSON format:
 ${JSON.stringify(daysData, null, 2)}
 
 Instructions:
 1. Preserve every single day record, the exact date, dayOfWeek, and all class tables (do not modify class times, subject codes, or year levels).
-2. Refine the narrative bullet points to use professional, executive academic verbs (e.g., "Conducted lecture and laboratory workshop...", "Evaluated and graded student submissions...", "Facilitated course orientation and syllabus overview...", "Participated in faculty departmental meeting...", "Prepared and organized Means of Verification for IPCR...").
+2. Refine the narrative bullet points following the Style Rule strictly.
 3. Ensure categories are accurately assigned: "STUDENT DEVELOPMENT", "FACULTY DEVELOPMENT", "CURRICULUM DEVELOPMENT", or "ADMINISTRATIVE / OTHER DUTIES".
 4. Return ONLY a valid JSON array matching the exact same schema structure as the input daysData array. Do NOT wrap in markdown backticks or commentary.
 `;
 
-  // Step 1: Candidate models priority list
   let candidateModels = [
     { model: 'gemini-1.5-flash-latest', ver: 'v1beta' },
     { model: 'gemini-1.5-flash', ver: 'v1' },
@@ -327,13 +465,12 @@ Instructions:
             name.includes('audio') ||
             name.includes('image') ||
             name.includes('embed') ||
-            name.includes('2.5'); // Exclude experimental unreleased models
+            name.includes('2.5');
           return isSupported && !isNonText;
         })
         .map((m) => m.name.replace('models/', ''));
 
       if (availableNames.length > 0) {
-        // Find if stable 1.5/2.0/pro exists in available names
         const bestDiscovered = availableNames
           .filter((n) => n.includes('flash') || n.includes('pro'))
           .map((name) => ({ model: name, ver: 'v1beta' }));
@@ -371,7 +508,7 @@ Instructions:
         const errJson = await response.json().catch(() => ({}));
         const errMsg = errJson?.error?.message || `HTTP ${response.status}`;
         lastError = new Error(errMsg);
-        continue; // Try next candidate
+        continue;
       }
 
       const data = await response.json();
@@ -382,11 +519,12 @@ Instructions:
       const parsedData = JSON.parse(cleanedText);
 
       if (Array.isArray(parsedData) && parsedData.length > 0) {
+        const styleLabel = AI_REFINEMENT_STYLES.find((s) => s.id === styleMode)?.label || 'Simple';
         return {
           success: true,
           mode: 'gemini',
           data: parsedData,
-          message: `Successfully refined with Google Gemini (${model})!`,
+          message: `Refined with Google Gemini (${styleLabel})!`,
         };
       }
     } catch (err) {
@@ -394,12 +532,11 @@ Instructions:
     }
   }
 
-  // Gracefully fallback to Built-in Academic Formatting engine without failing
-  console.warn('Gemini API cloud call failed, applying built-in academic enhancer:', lastError?.message);
+  console.warn('Gemini API synthesis failed, applying built-in academic enhancer:', lastError?.message);
   return {
     success: true,
     mode: 'fallback',
-    data: enhanceReportOffline(daysData),
-    message: 'Report refined and formatted into official institutional academic style!',
+    data: enhanceReportOffline(daysData, styleMode),
+    message: `Report refined in ${AI_REFINEMENT_STYLES.find((s) => s.id === styleMode)?.label || 'Simple'} style!`,
   };
 }

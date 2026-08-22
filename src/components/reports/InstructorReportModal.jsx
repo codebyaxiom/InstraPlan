@@ -1,57 +1,63 @@
+/**
+ * ==============================================================================
+ * InstraPlan Instructor Accomplishment Report Modal
+ * Interactive editor & print preview conforming to institutional SY 2026-2027
+ * templates with Grammarly-style AI Writing Assistant & Tone Controls.
+ * ==============================================================================
+ */
+
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { useAppContext } from '../../hooks/useAppContext.js';
-import {
-  getFacultyProfile,
-  saveFacultyProfile,
-  DEFAULT_REMARKS,
-  ACCOMPLISHMENT_CATEGORIES,
-} from '../../lib/reportTemplate.js';
-import { extractMonthlyData, synthesizeReportWithAI } from '../../lib/aiReportGenerator.js';
-import ReportPrintDocument from './ReportPrintDocument.jsx';
 import {
   X,
   Printer,
   Sparkles,
-  Calendar,
   Settings,
+  Calendar,
   Plus,
   Trash2,
-  Eye,
   Edit3,
-  Check,
+  Eye,
+  CheckCircle,
+  Wand2,
+  ChevronDown,
+  ArrowRight,
+  Send,
+  Zap,
 } from 'lucide-react';
+import { useAppContext } from '../../hooks/useAppContext.js';
+import {
+  getFacultyProfile,
+  saveFacultyProfile,
+  MONTH_OPTIONS,
+  DEFAULT_REMARKS,
+  ACCOMPLISHMENT_CATEGORIES,
+} from '../../lib/reportTemplate.js';
+import {
+  extractMonthlyData,
+  synthesizeReportWithAI,
+  refineSingleNarrative,
+  AI_REFINEMENT_STYLES,
+} from '../../lib/aiReportGenerator.js';
+import ReportPrintDocument from './ReportPrintDocument.jsx';
 import { getDaysInMonth } from 'date-fns';
 
-const MONTH_OPTIONS = [
-  { value: 0, label: 'January' },
-  { value: 1, label: 'February' },
-  { value: 2, label: 'March' },
-  { value: 3, label: 'April' },
-  { value: 4, label: 'May' },
-  { value: 5, label: 'June' },
-  { value: 6, label: 'July' },
-  { value: 7, label: 'August' },
-  { value: 8, label: 'September' },
-  { value: 9, label: 'October' },
-  { value: 10, label: 'November' },
-  { value: 11, label: 'December' },
-];
-
 export default function InstructorReportModal({ isOpen, onClose }) {
-  const { roles, tasks, schedule, showToast } = useAppContext();
+  const { tasks, schedule, roles, showToast } = useAppContext();
 
-  // Find the actual Instructor role ID dynamically
-  const instructorRole = roles?.find((r) => r.name?.toLowerCase().includes('instructor')) || roles?.[0];
-  const instructorRoleId = instructorRole?.id || 'role-1';
-
-  // Selected month & year (defaults to August 2026 or current active date)
-  const [selectedMonth, setSelectedMonth] = useState(7); // August (0-indexed)
+  // Selected Period state (Default: August 2026 for SY 2026-2027 start)
+  const [selectedMonth, setSelectedMonth] = useState(7); // August = 7 (0-indexed)
   const [selectedYear, setSelectedYear] = useState(2026);
 
   // Profile & Settings
   const [profile, setProfile] = useState(getFacultyProfile());
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  // AI Style & Assistant states
+  const [styleMode, setStyleMode] = useState('simple'); // 'simple' | 'formal' | 'grammar' | 'detailed'
+  const [activeRowAssistant, setActiveRowAssistant] = useState(null); // { dayIdx, accIdx }
+  const [customPrompt, setCustomPrompt] = useState('');
+  const [isRefiningSingle, setIsRefiningSingle] = useState(false);
 
   // Report Data state
   const [daysData, setDaysData] = useState([]);
@@ -74,11 +80,10 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         tasks,
         schedule,
         roles,
-        instructorRoleId,
       });
       setDaysData(extracted);
     }
-  }, [isOpen, selectedMonth, selectedYear, tasks, schedule, roles, instructorRoleId]);
+  }, [isOpen, selectedMonth, selectedYear, tasks, schedule, roles]);
 
   // Save profile changes
   const handleSaveProfile = (updatedProfile) => {
@@ -86,14 +91,15 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     saveFacultyProfile(updatedProfile);
   };
 
-  // Trigger AI synthesis with robust fallback & toasts
-  const handleAISynthesize = async () => {
+  // Full Month AI synthesis
+  const handleAISynthesize = async (chosenStyle = styleMode) => {
     setIsGeneratingAI(true);
     try {
       const result = await synthesizeReportWithAI({
         daysData,
         facultyProfile: profile,
         periodCovered,
+        styleMode: chosenStyle,
         apiKey: profile.geminiApiKey,
       });
 
@@ -101,15 +107,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         setDaysData(result.data);
       }
 
-      if (result.success) {
-        showToast(result.message || 'Accomplishment report successfully refined!', 'success', 'AI Synthesis');
-      } else {
-        showToast(
-          result.error ? `Gemini API Error: ${result.error}. Applied local academic polish.` : 'Applied local academic polish.',
-          'warning',
-          'AI Refine'
-        );
-      }
+      showToast(result.message || 'Accomplishment report successfully refined!', 'success', 'AI Synthesis');
     } catch (err) {
       console.error('Error during AI synthesis:', err);
       showToast('Error during AI synthesis: ' + err.message, 'error', 'AI Error');
@@ -118,7 +116,35 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     }
   };
 
-  // 100% Immutable and pure handlers for updating cell contents (Fixes StrictMode multi-add bug)
+  // Single Row Grammarly-Style Refine
+  const handleRefineSingle = async (dayIdx, accIdx, targetMode, userInstruction = '') => {
+    const currentNarrative = daysData[dayIdx]?.accomplishments[accIdx]?.narrative || '';
+    const currentCategory = daysData[dayIdx]?.accomplishments[accIdx]?.category || 'STUDENT DEVELOPMENT';
+    if (!currentNarrative.trim()) return;
+
+    setIsRefiningSingle(true);
+    try {
+      const rewritten = await refineSingleNarrative({
+        narrative: currentNarrative,
+        category: currentCategory,
+        styleMode: targetMode,
+        customInstruction: userInstruction,
+        apiKey: profile.geminiApiKey,
+      });
+
+      handleUpdateNarrative(dayIdx, accIdx, rewritten);
+      setActiveRowAssistant(null);
+      setCustomPrompt('');
+      showToast('Narrative polished with AI!', 'success', 'AI Assistant');
+    } catch (err) {
+      console.error('Error refining single row:', err);
+      showToast('Failed to refine row', 'error');
+    } finally {
+      setIsRefiningSingle(false);
+    }
+  };
+
+  // 100% Immutable handlers for updating cell contents
   const handleUpdateNarrative = useCallback((dayIdx, accIdx, value) => {
     setDaysData((prev) =>
       prev.map((day, dIdx) => {
@@ -160,7 +186,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         return {
           ...day,
           accomplishments: [
-            ...(day.accomplishments || []),
+            ...day.accomplishments,
             {
               category: 'STUDENT DEVELOPMENT',
               narrative: '',
@@ -184,62 +210,72 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     );
   }, []);
 
-  // Trigger Print dialog
+  const handleUpdateClass = useCallback((dayIdx, accIdx, classIdx, field, value) => {
+    setDaysData((prev) =>
+      prev.map((day, dIdx) => {
+        if (dIdx !== dayIdx) return day;
+        return {
+          ...day,
+          accomplishments: day.accomplishments.map((acc, aIdx) => {
+            if (aIdx !== accIdx) return acc;
+            return {
+              ...acc,
+              classes: acc.classes.map((cls, cIdx) =>
+                cIdx === classIdx ? { ...cls, [field]: value } : cls
+              ),
+            };
+          }),
+        };
+      })
+    );
+  }, []);
+
   const handlePrint = () => {
     window.print();
   };
 
+  const totalClassesCount = useMemo(() => {
+    return daysData.reduce((acc, day) => {
+      return (
+        acc +
+        (day.accomplishments || []).reduce((cAcc, a) => cAcc + (a.classes?.length || 0), 0)
+      );
+    }, 0);
+  }, [daysData]);
+
   if (!isOpen) return null;
-
-  // Summary Metrics
-  const totalClassesCount = daysData.reduce(
-    (acc, day) => acc + (day.accomplishments?.reduce((cAcc, a) => cAcc + (a.classes?.length || 0), 0) || 0),
-    0
-  );
-
-  const printPortalRoot = typeof document !== 'undefined' ? document.getElementById('print-portal-root') : null;
 
   return (
     <>
-      {/* 1. Interactive Modal Workspace (Hidden strictly during print) */}
+      {/* 1. Modal Overlay & Container for Interactive Editing */}
       <div
-        className="modal-overlay no-print"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4"
         style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(5, 7, 12, 0.85)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1000,
-          padding: '1.25rem',
+          background: 'rgba(0, 0, 0, 0.75)',
+          backdropFilter: 'blur(8px)',
         }}
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
       >
         <div
-          className="glass-card flex flex-col"
+          className="glass-panel flex flex-col w-full max-w-6xl animate-scale-up"
           style={{
-            width: '100%',
-            maxWidth: '1100px',
-            maxHeight: '92vh',
+            height: '92vh',
             borderRadius: 'var(--radius-xl)',
-            background: 'var(--surface-1)',
-            border: '1px solid var(--border-medium)',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.65)',
+            border: '1px solid rgba(99, 102, 241, 0.3)',
             overflow: 'hidden',
+            boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.7)',
+            background: 'var(--surface-1)',
           }}
         >
-          {/* Top Modal Header */}
+          {/* Header Bar */}
           <div
             className="flex items-center justify-between"
             style={{
               padding: '1.25rem 1.75rem',
               borderBottom: '1px solid var(--border-subtle)',
-              background: 'rgba(255, 255, 255, 0.02)',
+              background: 'linear-gradient(90deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.05) 100%)',
             }}
           >
             <div className="flex items-center gap-3">
@@ -248,22 +284,22 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                   width: '38px',
                   height: '38px',
                   borderRadius: 'var(--radius-md)',
-                  background: 'linear-gradient(135deg, var(--role-instructor), #4338ca)',
+                  background: 'rgba(99, 102, 241, 0.2)',
+                  color: 'var(--role-instructor)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#FFF',
-                  boxShadow: '0 0 15px rgba(99, 102, 241, 0.35)',
                 }}
               >
-                <Printer size={20} />
+                <Sparkles size={20} />
               </div>
+
               <div>
-                <h2 style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  Monthly Accomplishment Report Generator
-                </h2>
+                <h3 style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>
+                  Monthly Accomplishment Report
+                </h3>
                 <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
-                  Official Academic Format (SY 2026-2027) · Bachelor of Science in Computer Science
+                  Institutional Faculty Format (SY 2026-2027) · {periodCovered}
                 </p>
               </div>
             </div>
@@ -271,45 +307,51 @@ export default function InstructorReportModal({ isOpen, onClose }) {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-                className="btn btn-ghost"
-                title="Faculty Profile & Institutional Settings"
+                className={`btn btn-ghost flex items-center gap-1.5 ${
+                  isSettingsOpen ? 'active' : ''
+                }`}
                 style={{
+                  fontSize: 'var(--text-xs)',
                   color: isSettingsOpen ? 'var(--role-instructor)' : 'var(--text-secondary)',
-                  border: isSettingsOpen ? '1px solid var(--role-instructor)' : '1px solid var(--border-subtle)',
                 }}
+                title="Faculty Profile & Institutional Signatories"
               >
-                <Settings size={16} />
-                <span className="hide-on-mobile" style={{ fontSize: 'var(--text-xs)' }}>Faculty Profile</span>
+                <Settings size={15} />
+                <span className="hide-on-mobile">Profile Settings</span>
               </button>
 
               <button
                 onClick={onClose}
                 className="btn btn-ghost"
-                style={{ padding: '8px', color: 'var(--text-muted)' }}
+                style={{ padding: '0.4rem', color: 'var(--text-muted)' }}
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
           </div>
 
-          {/* Profile & Settings Collapsible Drawer */}
+          {/* Profile & Signatory Drawer */}
           {isSettingsOpen && (
             <div
+              className="animate-slide-down"
               style={{
+                background: 'var(--surface-2)',
                 padding: '1.25rem 1.75rem',
-                background: 'rgba(15, 23, 42, 0.65)',
-                borderBottom: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid var(--border-medium)',
               }}
             >
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+              <h4 style={{ fontSize: 'var(--text-xs)', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.75rem', color: 'var(--role-instructor)' }}>
+                Institutional Signatory & Department Configuration
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
-                    Faculty Name
+                  <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                    Faculty Name & Title
                   </label>
                   <input
                     type="text"
                     className="input-field"
-                    value={profile.facultyName}
+                    value={profile.facultyName || ''}
                     onChange={(e) => handleSaveProfile({ ...profile, facultyName: e.target.value })}
                     placeholder="e.g. JERALD C. PALECPEC"
                     style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
@@ -317,35 +359,21 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
-                    Department / College
+                  <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                    Program Chair / Dept Head
                   </label>
                   <input
                     type="text"
                     className="input-field"
-                    value={profile.department}
-                    onChange={(e) => handleSaveProfile({ ...profile, department: e.target.value })}
-                    placeholder="e.g. BACHELOR OF SCIENCE IN COMPUTER SCIENCE"
-                    style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
-                    Program Chair / Noted By
-                  </label>
-                  <input
-                    type="text"
-                    className="input-field"
-                    value={profile.programChairName}
-                    onChange={(e) => handleSaveProfile({ ...profile, programChairName: e.target.value })}
+                    value={profile.chairName || ''}
+                    onChange={(e) => handleSaveProfile({ ...profile, chairName: e.target.value })}
                     placeholder="e.g. MELIDIOSSA V. PAGUDPUD, DIT"
                     style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>
+                  <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
                     Google Gemini API Key (Optional)
                   </label>
                   <input
@@ -365,7 +393,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
           <div
             className="flex items-center justify-between flex-wrap gap-3"
             style={{
-              padding: '1rem 1.75rem',
+              padding: '0.85rem 1.75rem',
               borderBottom: '1px solid var(--border-subtle)',
               background: 'var(--surface-0)',
             }}
@@ -382,7 +410,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                     color: 'var(--text-primary)',
                     border: '1px solid var(--border-medium)',
                     borderRadius: 'var(--radius-md)',
-                    padding: '0.45rem 0.75rem',
+                    padding: '0.4rem 0.7rem',
                     fontSize: 'var(--text-sm)',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -403,7 +431,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                     color: 'var(--text-primary)',
                     border: '1px solid var(--border-medium)',
                     borderRadius: 'var(--radius-md)',
-                    padding: '0.45rem 0.75rem',
+                    padding: '0.4rem 0.7rem',
                     fontSize: 'var(--text-sm)',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -465,28 +493,53 @@ export default function InstructorReportModal({ isOpen, onClose }) {
               </div>
             </div>
 
-            {/* Quick Metrics & Actions */}
+            {/* Quick Metrics, Tone Selector & Actions */}
             <div className="flex items-center gap-3">
-              <div className="hide-on-mobile flex items-center gap-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
+              <div className="hide-on-mobile flex items-center gap-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
                 <span>📅 <strong>{daysData.length}</strong> Days</span>
                 <span>🎓 <strong>{totalClassesCount}</strong> Teaching Slots</span>
               </div>
 
+              {/* Grammarly-Style Tone Mode Selector */}
+              <div className="flex items-center gap-1.5" style={{ background: 'var(--surface-2)', padding: '2px 6px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Tone:</span>
+                <select
+                  value={styleMode}
+                  onChange={(e) => setStyleMode(e.target.value)}
+                  style={{
+                    background: 'transparent',
+                    color: 'var(--text-primary)',
+                    border: 'none',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    outline: 'none',
+                  }}
+                >
+                  {AI_REFINEMENT_STYLES.map((style) => (
+                    <option key={style.id} value={style.id}>
+                      {style.icon} {style.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {/* AI Polish Button */}
               <button
-                onClick={handleAISynthesize}
+                onClick={() => handleAISynthesize(styleMode)}
                 disabled={isGeneratingAI}
                 className="btn btn-secondary flex items-center gap-2"
                 style={{
                   padding: '0.45rem 0.9rem',
                   fontSize: 'var(--text-xs)',
                   borderColor: 'rgba(99, 102, 241, 0.4)',
-                  background: 'rgba(99, 102, 241, 0.1)',
+                  background: 'rgba(99, 102, 241, 0.12)',
                   color: 'var(--role-instructor)',
                 }}
+                title="Refine all tasks using selected tone"
               >
                 <Sparkles size={14} className={isGeneratingAI ? 'animate-spin' : ''} />
-                <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine'}</span>
+                <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine All'}</span>
               </button>
 
               {/* Print / Export Button */}
@@ -502,7 +555,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
           </div>
 
           {/* Main Body: Table Editor vs. Print Preview */}
-          <div style={{ flex: 1, overflowY: 'auto', padding: '1.5rem', background: 'var(--surface-0)' }}>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem', background: 'var(--surface-0)' }}>
             {activeTab === 'preview' ? (
               /* A4 Visual Sheet Preview */
               <div
@@ -522,11 +575,11 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                 />
               </div>
             ) : (
-              /* Interactive Table Editor */
-              <div className="flex flex-col gap-4">
+              /* Interactive Day-by-Day Table Editor */
+              <div className="flex flex-col gap-4 max-w-5xl mx-auto">
                 {daysData.map((day, dIdx) => (
                   <div
-                    key={day.id || dIdx}
+                    key={day.id}
                     className="glass-card"
                     style={{
                       borderRadius: 'var(--radius-lg)',
@@ -587,109 +640,323 @@ export default function InstructorReportModal({ isOpen, onClose }) {
 
                     {/* Accomplishments List for this Day */}
                     <div className="flex flex-col gap-2.5">
-                      {day.accomplishments?.map((acc, aIdx) => (
-                        <div
-                          key={aIdx}
-                          style={{
-                            background: 'var(--surface-2)',
-                            borderRadius: 'var(--radius-md)',
-                            padding: '0.75rem',
-                            border: '1px solid var(--border-subtle)',
-                          }}
-                        >
-                          <div className="flex items-center justify-between" style={{ marginBottom: '6px' }}>
-                            <select
-                              value={acc.category || 'STUDENT DEVELOPMENT'}
-                              onChange={(e) => handleUpdateCategory(dIdx, aIdx, e.target.value)}
-                              style={{
-                                background: 'var(--surface-0)',
-                                color: 'var(--role-instructor)',
-                                border: '1px solid rgba(99, 102, 241, 0.3)',
-                                borderRadius: 'var(--radius-sm)',
-                                padding: '2px 8px',
-                                fontSize: '11px',
-                                fontWeight: 700,
-                              }}
-                            >
-                              {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
-                                <option key={cat.id} value={cat.label}>
-                                  {cat.label}
-                                </option>
-                              ))}
-                            </select>
+                      {day.accomplishments?.map((acc, aIdx) => {
+                        const isAssistantOpen =
+                          activeRowAssistant?.dayIdx === dIdx && activeRowAssistant?.accIdx === aIdx;
 
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveAccomplishment(dIdx, aIdx)}
-                              className="btn btn-ghost"
-                              style={{ padding: '2px 6px', color: 'var(--color-danger)' }}
-                              title="Delete Item"
-                            >
-                              <Trash2 size={13} />
-                            </button>
-                          </div>
-
-                          <textarea
-                            rows={2}
-                            value={acc.narrative || ''}
-                            onChange={(e) => handleUpdateNarrative(dIdx, aIdx, e.target.value)}
-                            placeholder="Describe accomplishment or activity conducted..."
+                        return (
+                          <div
+                            key={aIdx}
                             style={{
-                              width: '100%',
-                              background: 'transparent',
-                              border: '1px solid var(--border-subtle)',
-                              borderRadius: 'var(--radius-sm)',
-                              color: 'var(--text-primary)',
-                              fontSize: 'var(--text-xs)',
-                              padding: '0.5rem',
-                              resize: 'vertical',
+                              background: 'var(--surface-2)',
+                              borderRadius: 'var(--radius-md)',
+                              padding: '0.75rem',
+                              border: isAssistantOpen
+                                ? '1px solid var(--role-instructor)'
+                                : '1px solid var(--border-subtle)',
+                              position: 'relative',
                             }}
-                          />
-
-                          {/* Nested Class Table in Editor */}
-                          {acc.classes && acc.classes.length > 0 && (
-                            <div style={{ marginTop: '6px' }}>
-                              <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                                Class Teaching Schedule Slots ({acc.classes.length}):
-                              </span>
-                              <div className="flex flex-col gap-1" style={{ marginTop: '4px' }}>
-                                {acc.classes.map((cls, cIdx) => (
-                                  <div
-                                    key={cIdx}
-                                    className="flex items-center justify-between text-xs"
-                                    style={{
-                                      background: 'var(--surface-0)',
-                                      padding: '4px 8px',
-                                      borderRadius: 'var(--radius-sm)',
-                                      border: '1px solid var(--border-subtle)',
-                                    }}
-                                  >
-                                    <span style={{ color: 'var(--role-instructor)', fontWeight: 600 }}>{cls.time}</span>
-                                    <span style={{ color: 'var(--text-primary)' }}>{cls.codeAndDesc}</span>
-                                    <span style={{ color: 'var(--text-secondary)' }}>{cls.courseAndYear}</span>
-                                  </div>
+                          >
+                            <div className="flex items-center justify-between" style={{ marginBottom: '6px' }}>
+                              <select
+                                value={acc.category || 'STUDENT DEVELOPMENT'}
+                                onChange={(e) => handleUpdateCategory(dIdx, aIdx, e.target.value)}
+                                style={{
+                                  background: 'var(--surface-0)',
+                                  color: 'var(--role-instructor)',
+                                  border: '1px solid rgba(99, 102, 241, 0.3)',
+                                  borderRadius: 'var(--radius-sm)',
+                                  padding: '2px 8px',
+                                  fontSize: '11px',
+                                  fontWeight: 700,
+                                }}
+                              >
+                                {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
+                                  <option key={cat.id} value={cat.label}>
+                                    {cat.label}
+                                  </option>
                                 ))}
+                              </select>
+
+                              <div className="flex items-center gap-1.5">
+                                {/* Inline Grammarly-Style AI Assistant Trigger */}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveRowAssistant(isAssistantOpen ? null : { dayIdx, accIdx })
+                                  }
+                                  className="btn btn-ghost flex items-center gap-1"
+                                  style={{
+                                    padding: '2px 8px',
+                                    fontSize: '11px',
+                                    fontWeight: 600,
+                                    borderRadius: 'var(--radius-sm)',
+                                    background: isAssistantOpen
+                                      ? 'rgba(99, 102, 241, 0.25)'
+                                      : 'rgba(99, 102, 241, 0.1)',
+                                    color: 'var(--role-instructor)',
+                                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                                  }}
+                                  title="Grammarly-Style AI Assistant"
+                                >
+                                  <Wand2 size={12} />
+                                  <span>AI Rewrite</span>
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveAccomplishment(dIdx, aIdx)}
+                                  className="btn btn-ghost"
+                                  style={{ padding: '2px 6px', color: 'var(--color-danger)' }}
+                                  title="Delete Item"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
                               </div>
                             </div>
-                          )}
-                        </div>
-                      ))}
 
-                      {/* Add Extra Accomplishment Item for this day */}
+                            {/* Grammarly-Style Assistant Floating Popover */}
+                            {isAssistantOpen && (
+                              <div
+                                className="animate-scale-up"
+                                style={{
+                                  background: 'var(--surface-1)',
+                                  border: '1px solid var(--role-instructor)',
+                                  borderRadius: 'var(--radius-md)',
+                                  padding: '0.85rem',
+                                  marginBottom: '0.65rem',
+                                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                                }}
+                              >
+                                <div className="flex items-center justify-between" style={{ marginBottom: '8px' }}>
+                                  <div className="flex items-center gap-1.5">
+                                    <Sparkles size={13} style={{ color: 'var(--role-instructor)' }} />
+                                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                                      AI Writing Assistant
+                                    </span>
+                                  </div>
+                                  <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                                    Select style or type custom prompt
+                                  </span>
+                                </div>
+
+                                {/* Quick Action Chips */}
+                                <div className="flex flex-wrap gap-1.5" style={{ marginBottom: '8px' }}>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'simple')}
+                                    disabled={isRefiningSingle}
+                                    style={{
+                                      padding: '3px 8px',
+                                      fontSize: '11px',
+                                      borderRadius: 'var(--radius-sm)',
+                                      background: 'var(--surface-2)',
+                                      border: '1px solid var(--border-medium)',
+                                      color: 'var(--text-primary)',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    ⚡ Simple & Direct
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'grammar')}
+                                    disabled={isRefiningSingle}
+                                    style={{
+                                      padding: '3px 8px',
+                                      fontSize: '11px',
+                                      borderRadius: 'var(--radius-sm)',
+                                      background: 'var(--surface-2)',
+                                      border: '1px solid var(--border-medium)',
+                                      color: 'var(--text-primary)',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    ✏️ Fix Grammar Only
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'formal')}
+                                    disabled={isRefiningSingle}
+                                    style={{
+                                      padding: '3px 8px',
+                                      fontSize: '11px',
+                                      borderRadius: 'var(--radius-sm)',
+                                      background: 'var(--surface-2)',
+                                      border: '1px solid var(--border-medium)',
+                                      color: 'var(--text-primary)',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    🏛️ Formal Institutional
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'shorten')}
+                                    disabled={isRefiningSingle}
+                                    style={{
+                                      padding: '3px 8px',
+                                      fontSize: '11px',
+                                      borderRadius: 'var(--radius-sm)',
+                                      background: 'var(--surface-2)',
+                                      border: '1px solid var(--border-medium)',
+                                      color: 'var(--text-primary)',
+                                      cursor: 'pointer',
+                                    }}
+                                  >
+                                    ✂️ Shorten / Cut
+                                  </button>
+                                </div>
+
+                                {/* Custom Prompt / Instruction Box */}
+                                <div className="flex items-center gap-2">
+                                  <input
+                                    type="text"
+                                    value={customPrompt}
+                                    onChange={(e) => setCustomPrompt(e.target.value)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter') {
+                                        handleRefineSingle(dIdx, aIdx, 'custom', customPrompt);
+                                      }
+                                    }}
+                                    placeholder="Tell AI to... (e.g. 'make it about lab quiz grading')"
+                                    style={{
+                                      flex: 1,
+                                      background: 'var(--surface-0)',
+                                      border: '1px solid var(--border-medium)',
+                                      borderRadius: 'var(--radius-sm)',
+                                      padding: '4px 8px',
+                                      fontSize: '11px',
+                                      color: 'var(--text-primary)',
+                                    }}
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'custom', customPrompt)}
+                                    disabled={isRefiningSingle}
+                                    className="btn btn-primary flex items-center gap-1"
+                                    style={{ padding: '4px 10px', fontSize: '11px' }}
+                                  >
+                                    <Send size={11} />
+                                    <span>{isRefiningSingle ? '...' : 'Apply'}</span>
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+
+                            <textarea
+                              rows={2}
+                              value={acc.narrative || ''}
+                              onChange={(e) => handleUpdateNarrative(dIdx, aIdx, e.target.value)}
+                              placeholder="Describe accomplishment or activity conducted..."
+                              style={{
+                                width: '100%',
+                                background: 'transparent',
+                                border: '1px solid var(--border-subtle)',
+                                borderRadius: 'var(--radius-sm)',
+                                color: 'var(--text-primary)',
+                                fontSize: 'var(--text-xs)',
+                                padding: '0.5rem',
+                                resize: 'vertical',
+                              }}
+                            />
+
+                            {/* Nested Class Table in Editor */}
+                            {acc.classes && acc.classes.length > 0 && (
+                              <div style={{ marginTop: '8px' }}>
+                                <span
+                                  style={{
+                                    fontSize: '10px',
+                                    fontWeight: 700,
+                                    color: 'var(--text-muted)',
+                                    textTransform: 'uppercase',
+                                    display: 'block',
+                                    marginBottom: '4px',
+                                  }}
+                                >
+                                  Class Teaching Schedule Table:
+                                </span>
+                                <div className="flex flex-col gap-1.5">
+                                  {acc.classes.map((cls, cIdx) => (
+                                    <div
+                                      key={cIdx}
+                                      className="grid grid-cols-1 md:grid-cols-3 gap-2"
+                                      style={{
+                                        background: 'var(--surface-1)',
+                                        padding: '4px 8px',
+                                        borderRadius: 'var(--radius-sm)',
+                                        border: '1px solid var(--border-subtle)',
+                                      }}
+                                    >
+                                      <input
+                                        type="text"
+                                        value={cls.time || ''}
+                                        onChange={(e) =>
+                                          handleUpdateClass(dIdx, aIdx, cIdx, 'time', e.target.value)
+                                        }
+                                        placeholder="Time (e.g. 1 PM - 2:30 PM)"
+                                        style={{
+                                          background: 'transparent',
+                                          border: 'none',
+                                          color: 'var(--role-instructor)',
+                                          fontSize: '11px',
+                                          fontWeight: 600,
+                                        }}
+                                      />
+                                      <input
+                                        type="text"
+                                        value={cls.codeAndDesc || ''}
+                                        onChange={(e) =>
+                                          handleUpdateClass(dIdx, aIdx, cIdx, 'codeAndDesc', e.target.value)
+                                        }
+                                        placeholder="Course Code & Description"
+                                        style={{
+                                          background: 'transparent',
+                                          border: 'none',
+                                          color: 'var(--text-primary)',
+                                          fontSize: '11px',
+                                        }}
+                                      />
+                                      <input
+                                        type="text"
+                                        value={cls.courseAndYear || ''}
+                                        onChange={(e) =>
+                                          handleUpdateClass(dIdx, aIdx, cIdx, 'courseAndYear', e.target.value)
+                                        }
+                                        placeholder="Section (e.g. BSCS 2A)"
+                                        style={{
+                                          background: 'transparent',
+                                          border: 'none',
+                                          color: 'var(--text-secondary)',
+                                          fontSize: '11px',
+                                        }}
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+
+                      {/* Add Activity Button */}
                       <button
                         type="button"
                         onClick={() => handleAddAccomplishment(dIdx)}
-                        className="btn btn-ghost flex items-center gap-1.5 justify-center"
+                        className="btn btn-ghost flex items-center justify-center gap-1.5"
                         style={{
-                          fontSize: '11px',
-                          padding: '6px',
-                          color: 'var(--text-muted)',
-                          border: '1px dashed var(--border-subtle)',
+                          padding: '0.4rem',
+                          fontSize: 'var(--text-xs)',
+                          border: '1px dashed var(--border-medium)',
                           borderRadius: 'var(--radius-md)',
-                          cursor: 'pointer',
+                          color: 'var(--text-secondary)',
                         }}
                       >
-                        <Plus size={12} />
+                        <Plus size={13} />
                         <span>Add Accomplishment Row</span>
                       </button>
                     </div>
@@ -701,18 +968,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         </div>
       </div>
 
-      {/* 2. Pure Print Document Portal (Mounted into #print-portal-root for 100% clean single-job print) */}
-      {printPortalRoot &&
-        createPortal(
-          <div className="print-only-container">
-            <ReportPrintDocument
-              facultyProfile={profile}
-              periodCovered={periodCovered}
-              daysData={daysData}
-            />
-          </div>,
-          printPortalRoot
-        )}
+      {/* 2. Isolated Print Portal Document mounted directly into #print-portal-root */}
+      {createPortal(
+        <div id="instraplan-printable-document" className="print-only-container">
+          <ReportPrintDocument
+            facultyProfile={profile}
+            periodCovered={periodCovered}
+            daysData={daysData}
+          />
+        </div>,
+        document.getElementById('print-portal-root') || document.body
+      )}
     </>
   );
 }
