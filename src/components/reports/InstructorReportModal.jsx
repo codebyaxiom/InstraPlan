@@ -297,6 +297,65 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     [selectedYear, selectedMonth]
   );
 
+  const handleRemoveClass = useCallback(
+    (dayIdx, accIdx, classIdx) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: day.accomplishments.map((acc, aIdx) => {
+              if (aIdx !== accIdx) return acc;
+              return {
+                ...acc,
+                classes: acc.classes.filter((_, cIdx) => cIdx !== classIdx),
+              };
+            }),
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
+
+  const handleAddClass = useCallback(
+    (dayIdx, accIdx) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: day.accomplishments.map((acc, aIdx) => {
+              if (aIdx !== accIdx) return acc;
+              return {
+                ...acc,
+                classes: [
+                  ...(acc.classes || []),
+                  {
+                    time: '1 PM - 2:30 PM',
+                    codeAndDesc: 'CS 59 Operating Systems',
+                    courseAndYear: 'BSCS 2A',
+                  },
+                ],
+              };
+            }),
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
+
   const handleUpdateClass = useCallback(
     (dayIdx, accIdx, classIdx, field, value) => {
       setDaysData((prev) => {
@@ -857,29 +916,29 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                   <div className="flex items-center justify-between" style={{ marginBottom: '8px' }}>
                                     <div className="flex items-center gap-1.5">
                                       <Sparkles size={13} style={{ color: 'var(--role-instructor)' }} />
-                                      <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                                        AI Writing Assistant
+                                      <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                                        Grammarly AI Assistant
                                       </span>
                                     </div>
                                     <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                                      Select style or type custom prompt
+                                      {isRefiningSingle ? '✨ Polishing with AI...' : 'Click any style below for 1-click rewrite'}
                                     </span>
                                   </div>
 
-                                  {/* Quick Action Chips */}
-                                  <div className="flex flex-wrap gap-1.5" style={{ marginBottom: '8px' }}>
+                                  {/* Quick 1-Click Action Chips */}
+                                  <div className="flex flex-wrap gap-1.5" style={{ marginBottom: '10px' }}>
                                     <button
                                       type="button"
                                       onClick={() => handleRefineSingle(dIdx, aIdx, 'simple')}
                                       disabled={isRefiningSingle}
                                       style={{
-                                        padding: '4px 10px',
+                                        padding: '5px 12px',
                                         fontSize: '11px',
-                                        fontWeight: 600,
+                                        fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: 'var(--surface-2)',
-                                        border: '1px solid var(--border-medium)',
-                                        color: 'var(--text-primary)',
+                                        background: 'rgba(99, 102, 241, 0.18)',
+                                        border: '1px solid rgba(99, 102, 241, 0.4)',
+                                        color: '#FFF',
                                         cursor: 'pointer',
                                       }}
                                     >
@@ -891,9 +950,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                       onClick={() => handleRefineSingle(dIdx, aIdx, 'grammar')}
                                       disabled={isRefiningSingle}
                                       style={{
-                                        padding: '4px 10px',
+                                        padding: '5px 12px',
                                         fontSize: '11px',
-                                        fontWeight: 600,
+                                        fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
                                         background: 'var(--surface-2)',
                                         border: '1px solid var(--border-medium)',
@@ -909,9 +968,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                       onClick={() => handleRefineSingle(dIdx, aIdx, 'formal')}
                                       disabled={isRefiningSingle}
                                       style={{
-                                        padding: '4px 10px',
+                                        padding: '5px 12px',
                                         fontSize: '11px',
-                                        fontWeight: 600,
+                                        fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
                                         background: 'var(--surface-2)',
                                         border: '1px solid var(--border-medium)',
@@ -919,7 +978,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         cursor: 'pointer',
                                       }}
                                     >
-                                      🏛️ Formal Institutional
+                                      🏛️ Formal Faculty
                                     </button>
 
                                     <button
@@ -927,9 +986,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                       onClick={() => handleRefineSingle(dIdx, aIdx, 'shorten')}
                                       disabled={isRefiningSingle}
                                       style={{
-                                        padding: '4px 10px',
+                                        padding: '5px 12px',
                                         fontSize: '11px',
-                                        fontWeight: 600,
+                                        fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
                                         background: 'var(--surface-2)',
                                         border: '1px solid var(--border-medium)',
@@ -937,12 +996,12 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         cursor: 'pointer',
                                       }}
                                     >
-                                      ✂️ Shorten / Cut
+                                      ✂️ Shorten Words
                                     </button>
                                   </div>
 
-                                  {/* Custom Prompt / Instruction Box */}
-                                  <div className="flex items-center gap-2">
+                                  {/* Optional Custom Prompt / Instruction Box */}
+                                  <div className="flex items-center gap-2" style={{ paddingTop: '6px', borderTop: '1px solid var(--border-subtle)' }}>
                                     <input
                                       type="text"
                                       value={customPrompt}
@@ -952,13 +1011,13 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                           handleRefineSingle(dIdx, aIdx, 'custom', customPrompt);
                                         }
                                       }}
-                                      placeholder="Tell AI to... (e.g. 'make it about lab quiz grading')"
+                                      placeholder="Optional: Tell AI custom instructions (e.g. 'make it about lab quiz')..."
                                       style={{
                                         flex: 1,
                                         background: 'var(--surface-0)',
                                         border: '1px solid var(--border-medium)',
                                         borderRadius: 'var(--radius-sm)',
-                                        padding: '5px 8px',
+                                        padding: '6px 10px',
                                         fontSize: '11px',
                                         color: 'var(--text-primary)',
                                       }}
@@ -968,9 +1027,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                       onClick={() => handleRefineSingle(dIdx, aIdx, 'custom', customPrompt)}
                                       disabled={isRefiningSingle}
                                       className="btn btn-primary flex items-center gap-1"
-                                      style={{ padding: '5px 12px', fontSize: '11px' }}
+                                      style={{ padding: '6px 14px', fontSize: '11px', fontWeight: 600 }}
                                     >
-                                      <Send size={11} />
+                                      <Send size={12} />
                                       <span>{isRefiningSingle ? '...' : 'Apply'}</span>
                                     </button>
                                   </div>
@@ -995,25 +1054,42 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                               />
 
                               {/* Nested Class Table in Editor */}
-                              {acc.classes && acc.classes.length > 0 && (
+                              {acc.classes && (
                                 <div style={{ marginTop: '8px' }}>
-                                  <span
-                                    style={{
-                                      fontSize: '10px',
-                                      fontWeight: 700,
-                                      color: 'var(--text-muted)',
-                                      textTransform: 'uppercase',
-                                      display: 'block',
-                                      marginBottom: '4px',
-                                    }}
-                                  >
-                                    Class Teaching Schedule Table:
-                                  </span>
+                                  <div className="flex items-center justify-between" style={{ marginBottom: '4px' }}>
+                                    <span
+                                      style={{
+                                        fontSize: '10px',
+                                        fontWeight: 700,
+                                        color: 'var(--text-muted)',
+                                        textTransform: 'uppercase',
+                                      }}
+                                    >
+                                      Class Teaching Schedule Table:
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleAddClass(dIdx, aIdx)}
+                                      className="btn btn-ghost flex items-center gap-1"
+                                      style={{
+                                        fontSize: '11px',
+                                        color: 'var(--role-instructor)',
+                                        padding: '2px 6px',
+                                        borderRadius: 'var(--radius-sm)',
+                                        background: 'rgba(99, 102, 241, 0.1)',
+                                      }}
+                                      title="Add an extra class slot for this day"
+                                    >
+                                      <Plus size={11} />
+                                      <span>Add Class Slot</span>
+                                    </button>
+                                  </div>
+
                                   <div className="flex flex-col gap-1.5">
                                     {acc.classes.map((cls, cIdx) => (
                                       <div
                                         key={cIdx}
-                                        className="grid grid-cols-1 md:grid-cols-3 gap-2"
+                                        className="flex items-center gap-2"
                                         style={{
                                           background: 'var(--surface-1)',
                                           padding: '4px 8px',
@@ -1029,6 +1105,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                           }
                                           placeholder="Time (e.g. 1 PM - 2:30 PM)"
                                           style={{
+                                            flex: '1 1 25%',
                                             background: 'transparent',
                                             border: 'none',
                                             color: 'var(--role-instructor)',
@@ -1044,6 +1121,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                           }
                                           placeholder="Course Code & Description"
                                           style={{
+                                            flex: '2 1 45%',
                                             background: 'transparent',
                                             border: 'none',
                                             color: 'var(--text-primary)',
@@ -1058,14 +1136,30 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                           }
                                           placeholder="Section (e.g. BSCS 2A)"
                                           style={{
+                                            flex: '1 1 20%',
                                             background: 'transparent',
                                             border: 'none',
                                             color: 'var(--text-secondary)',
                                             fontSize: '11px',
                                           }}
                                         />
+                                        <button
+                                          type="button"
+                                          onClick={() => handleRemoveClass(dIdx, aIdx, cIdx)}
+                                          className="btn btn-ghost"
+                                          style={{ padding: '2px 4px', color: 'var(--color-danger)', flexShrink: 0 }}
+                                          title="Remove this class slot (e.g. for half-day / suspended classes)"
+                                        >
+                                          <Trash2 size={12} />
+                                        </button>
                                       </div>
                                     ))}
+
+                                    {acc.classes.length === 0 && (
+                                      <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontStyle: 'italic', padding: '4px 0' }}>
+                                        No classes scheduled for this day (Click "+ Add Class Slot" to add one).
+                                      </p>
+                                    )}
                                   </div>
                                 </div>
                               )}
