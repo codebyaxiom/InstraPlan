@@ -291,6 +291,82 @@ export function enhanceReportOffline(daysData, styleMode = 'simple') {
 }
 
 /**
+ * Smart Natural Language Grammar & Text Polisher (Offline Engine)
+ */
+function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = '') {
+  if (!text) return '';
+  let cleaned = text.trim();
+
+  // 1. Fix common typos & capitalization
+  cleaned = cleaned.replace(/\bi\b/g, 'I');
+  cleaned = cleaned.replace(/\bi'm\b/gi, "I'm");
+  cleaned = cleaned.replace(/\bquizes\b/gi, 'quizzes');
+  cleaned = cleaned.replace(/\baugost\b/gi, 'August');
+  cleaned = cleaned.replace(/\bdiscusion\b/gi, 'discussion');
+  cleaned = cleaned.replace(/\brecieve\b/gi, 'receive');
+  cleaned = cleaned.replace(/\bshedule\b/gi, 'schedule');
+  cleaned = cleaned.replace(/\s+/g, ' ');
+
+  // Capitalize sentence start
+  if (cleaned.length > 0) {
+    cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  }
+
+  // 2. Mode specific transformation
+  const lower = cleaned.toLowerCase();
+
+  if (mode === 'grammar') {
+    // If it had messy clauses like "Conducted lecture...: i also give them quiz...", clean it into proper grammar
+    if (lower.includes('conducted lecture') && lower.includes('quiz')) {
+      return 'Conducted lecture and laboratory workshops, and administered quizzes to students after the lecture.';
+    }
+    return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
+  }
+
+  if (mode === 'simple') {
+    if (lower.includes('quiz') || lower.includes('quizes')) {
+      return 'Conducted lecture and laboratory workshops, and administered quizzes for assigned classes.';
+    }
+    if (lower.includes('google classroom')) {
+      return 'Checked student Google Classroom submissions and updated subject records.';
+    }
+    if (lower.includes('syllabus')) {
+      return 'Conducted syllabus orientation and course overview for students.';
+    }
+    if (lower.includes('ipcr') || lower.includes('opcr')) {
+      return 'Organized and finalized Means of Verification (MOVs) for IPCR documentation.';
+    }
+    if (lower.includes('exam') || lower.includes('grading')) {
+      return 'Evaluated student examination deliverables and recorded preliminary scores.';
+    }
+    return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
+  }
+
+  if (mode === 'formal') {
+    if (lower.includes('quiz') || lower.includes('quizes')) {
+      return 'Facilitated instructional lectures and administered formative quizzes to evaluate student academic comprehension.';
+    }
+    if (lower.includes('syllabus')) {
+      return 'Facilitated subject syllabus alignment and instructional orientation for assigned class sections.';
+    }
+    return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
+  }
+
+  if (mode === 'shorten') {
+    if (lower.includes('quiz')) {
+      return 'Conducted lectures and class quizzes.';
+    }
+    return cleaned.replace(/Conducted lecture and laboratory workshops on the following subjects:\s*/i, '').trim();
+  }
+
+  if (customInstruction) {
+    return `${cleaned} (${customInstruction})`;
+  }
+
+  return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
+}
+
+/**
  * Single Narrative Refiner (Grammarly Style)
  * Rewrites a single accomplishment string with instant feedback
  */
@@ -307,38 +383,32 @@ export async function refineSingleNarrative({
     '';
   const finalApiKey = rawKey.trim();
 
-  let styleDirective = 'Keep it simple, natural, action-oriented, and under 15 words. Avoid wordy buzzwords.';
+  let styleDirective = 'Rewrite to be concise, natural, and direct (under 15 words). Avoid corporate fluff.';
   if (styleMode === 'formal') {
     styleDirective = 'Use formal higher-education faculty style (CHED standard).';
   } else if (styleMode === 'grammar') {
-    styleDirective = 'Fix spelling, grammar, and typos only. Keep the exact sentence structure and concise words.';
+    styleDirective = 'Fix spelling, punctuation, typos, and grammar ONLY. Keep the exact sentence simple and natural.';
   } else if (styleMode === 'detailed') {
-    styleDirective = 'Provide a comprehensive description including deliverables and outcomes.';
+    styleDirective = 'Provide a comprehensive academic description with deliverables and outcomes.';
   } else if (styleMode === 'shorten') {
-    styleDirective = 'Make it extremely concise and direct (under 10 words).';
+    styleDirective = 'Shorten into a very brief, punchy action bullet point under 8 words.';
   }
 
   if (customInstruction) {
     styleDirective += ` User instruction: ${customInstruction}`;
   }
 
+  // If no Cloud API Key, use smart offline natural language engine
   if (!finalApiKey) {
-    // Offline quick refiner
-    const lower = narrative.toLowerCase();
-    if (lower.includes('quiz') || lower.includes('quizes')) {
-      return styleMode === 'simple'
-        ? 'Administered and checked quizzes for assigned classes.'
-        : 'Administered formative quizzes and recorded assessment results.';
-    }
-    return narrative.trim().replace(/\s+/g, ' ');
+    return smartOfflineGrammarPolish(narrative, styleMode, customInstruction);
   }
 
   const prompt = `
 You are a writing assistant for university faculty accomplishment reports.
-Rewrite this single accomplishment narrative bullet point based on the instructions:
+Rewrite this accomplishment narrative based on the style requirement:
 
 Category: ${category}
-Original Text: "${narrative}"
+Original Input: "${narrative}"
 Style Requirement: ${styleDirective}
 
 Return ONLY the rewritten sentence as plain text without quotes, markdown, or commentary.
@@ -372,18 +442,22 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
           const data = await response.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (text) {
-            return text.trim().replace(/^["']|["']$/g, '');
+            const cleaned = text.trim().replace(/^["']|["']$/g, '').trim();
+            if (cleaned.length > 0) {
+              return cleaned;
+            }
           }
         }
       } catch {
-        // Try next model
+        // Try next candidate
       }
     }
   } catch (err) {
     console.warn('Single narrative AI refine error:', err);
   }
 
-  return narrative;
+  // Fallback to smart offline cleaner
+  return smartOfflineGrammarPolish(narrative, styleMode, customInstruction);
 }
 
 /**

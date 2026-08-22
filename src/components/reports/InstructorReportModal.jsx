@@ -163,34 +163,6 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     }
   };
 
-  // Single Row Grammarly-Style Refine
-  const handleRefineSingle = async (dayIdx, accIdx, targetMode, userInstruction = '') => {
-    const currentNarrative = daysData[dayIdx]?.accomplishments[accIdx]?.narrative || '';
-    const currentCategory = daysData[dayIdx]?.accomplishments[accIdx]?.category || 'STUDENT DEVELOPMENT';
-    if (!currentNarrative.trim()) return;
-
-    setIsRefiningSingle(true);
-    try {
-      const rewritten = await refineSingleNarrative({
-        narrative: currentNarrative,
-        category: currentCategory,
-        styleMode: targetMode,
-        customInstruction: userInstruction,
-        apiKey: profile.geminiApiKey,
-      });
-
-      handleUpdateNarrative(dayIdx, accIdx, rewritten);
-      setActiveRowAssistant(null);
-      setCustomPrompt('');
-      showToast('Narrative polished with AI!', 'success', 'AI Assistant');
-    } catch (err) {
-      console.error('Error refining single row:', err);
-      showToast('Failed to refine row', 'error');
-    } finally {
-      setIsRefiningSingle(false);
-    }
-  };
-
   // 100% Immutable handlers with Auto-Save Persistence
   const handleUpdateNarrative = useCallback(
     (dayIdx, accIdx, value) => {
@@ -213,6 +185,36 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     },
     [selectedYear, selectedMonth]
   );
+
+  // Single Row Grammarly-Style Refine
+  const handleRefineSingle = async (dayIdx, accIdx, targetMode, userInstruction = '') => {
+    const currentNarrative = daysData[dayIdx]?.accomplishments[accIdx]?.narrative || '';
+    const currentCategory = daysData[dayIdx]?.accomplishments[accIdx]?.category || 'STUDENT DEVELOPMENT';
+    if (!currentNarrative.trim()) return;
+
+    setIsRefiningSingle(true);
+    try {
+      const rewritten = await refineSingleNarrative({
+        narrative: currentNarrative,
+        category: currentCategory,
+        styleMode: targetMode,
+        customInstruction: userInstruction,
+        apiKey: profile.geminiApiKey,
+      });
+
+      if (rewritten && rewritten.trim()) {
+        handleUpdateNarrative(dayIdx, accIdx, rewritten);
+        setActiveRowAssistant(null);
+        setCustomPrompt('');
+        showToast('Narrative polished with AI!', 'success', 'AI Assistant');
+      }
+    } catch (err) {
+      console.error('Error refining single row:', err);
+      showToast('Failed to refine row', 'error');
+    } finally {
+      setIsRefiningSingle(false);
+    }
+  };
 
   const handleUpdateCategory = useCallback(
     (dayIdx, accIdx, value) => {
