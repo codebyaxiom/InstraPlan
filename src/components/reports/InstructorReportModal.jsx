@@ -3,6 +3,7 @@
  * InstraPlan Instructor Accomplishment Report Modal
  * Interactive editor & print preview conforming to institutional SY 2026-2027
  * templates with Grammarly-style AI Writing Assistant & Tone Controls.
+ * Includes Month-by-Month Auto-Save Persistence & Instant Single-Row AI Rewrite.
  * ==============================================================================
  */
 
@@ -24,6 +25,7 @@ import {
   ArrowRight,
   Send,
   Zap,
+  RotateCcw,
 } from 'lucide-react';
 import { useAppContext } from '../../hooks/useAppContext.js';
 import {
@@ -41,6 +43,8 @@ import {
 } from '../../lib/aiReportGenerator.js';
 import ReportPrintDocument from './ReportPrintDocument.jsx';
 import { getDaysInMonth } from 'date-fns';
+
+const REPORT_STORAGE_KEY_PREFIX = 'instraplan_report_draft';
 
 export default function InstructorReportModal({ isOpen, onClose }) {
   const { tasks, schedule, roles, showToast } = useAppContext();
@@ -71,9 +75,26 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     return `${monthName} 1 - ${lastDay}, ${selectedYear}`;
   }, [selectedMonth, selectedYear]);
 
-  // Load initial data whenever month, year, tasks, or schedule changes
-  useEffect(() => {
-    if (isOpen) {
+  // Load data for selected month (Check LocalStorage first for saved drafts, otherwise extract fresh)
+  const loadMonthData = useCallback(
+    (forceExtract = false) => {
+      const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+      if (!forceExtract) {
+        try {
+          const savedDraft = localStorage.getItem(storageKey);
+          if (savedDraft) {
+            const parsed = JSON.parse(savedDraft);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              setDaysData(parsed);
+              return;
+            }
+          }
+        } catch (err) {
+          console.warn('Error reading saved draft:', err);
+        }
+      }
+
+      // Extract fresh from schedule & tasks
       const extracted = extractMonthlyData({
         year: selectedYear,
         month: selectedMonth,
@@ -82,8 +103,34 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         roles,
       });
       setDaysData(extracted);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(extracted));
+      } catch (err) {
+        console.warn('Error caching draft:', err);
+      }
+    },
+    [selectedYear, selectedMonth, tasks, schedule, roles]
+  );
+
+  useEffect(() => {
+    if (isOpen) {
+      loadMonthData(false);
     }
-  }, [isOpen, selectedMonth, selectedYear, tasks, schedule, roles]);
+  }, [isOpen, selectedMonth, selectedYear, loadMonthData]);
+
+  // Helper to persist state changes to LocalStorage immediately
+  const persistDaysData = useCallback(
+    (newDaysData) => {
+      setDaysData(newDaysData);
+      try {
+        const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+        localStorage.setItem(storageKey, JSON.stringify(newDaysData));
+      } catch (err) {
+        console.warn('Error saving report draft to localStorage:', err);
+      }
+    },
+    [selectedYear, selectedMonth]
+  );
 
   // Save profile changes
   const handleSaveProfile = (updatedProfile) => {
@@ -104,7 +151,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
       });
 
       if (result.data) {
-        setDaysData(result.data);
+        persistDaysData(result.data);
       }
 
       showToast(result.message || 'Accomplishment report successfully refined!', 'success', 'AI Synthesis');
@@ -144,91 +191,146 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     }
   };
 
-  // 100% Immutable handlers for updating cell contents
-  const handleUpdateNarrative = useCallback((dayIdx, accIdx, value) => {
-    setDaysData((prev) =>
-      prev.map((day, dIdx) => {
-        if (dIdx !== dayIdx) return day;
-        return {
-          ...day,
-          accomplishments: day.accomplishments.map((acc, aIdx) =>
-            aIdx === accIdx ? { ...acc, narrative: value } : acc
-          ),
-        };
-      })
-    );
-  }, []);
+  // 100% Immutable handlers with Auto-Save Persistence
+  const handleUpdateNarrative = useCallback(
+    (dayIdx, accIdx, value) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: day.accomplishments.map((acc, aIdx) =>
+              aIdx === accIdx ? { ...acc, narrative: value } : acc
+            ),
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
 
-  const handleUpdateCategory = useCallback((dayIdx, accIdx, value) => {
-    setDaysData((prev) =>
-      prev.map((day, dIdx) => {
-        if (dIdx !== dayIdx) return day;
-        return {
-          ...day,
-          accomplishments: day.accomplishments.map((acc, aIdx) =>
-            aIdx === accIdx ? { ...acc, category: value } : acc
-          ),
-        };
-      })
-    );
-  }, []);
+  const handleUpdateCategory = useCallback(
+    (dayIdx, accIdx, value) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: day.accomplishments.map((acc, aIdx) =>
+              aIdx === accIdx ? { ...acc, category: value } : acc
+            ),
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
 
-  const handleUpdateRemarks = useCallback((dayIdx, value) => {
-    setDaysData((prev) =>
-      prev.map((day, dIdx) => (dIdx === dayIdx ? { ...day, remarks: value } : day))
-    );
-  }, []);
+  const handleUpdateRemarks = useCallback(
+    (dayIdx, value) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => (dIdx === dayIdx ? { ...day, remarks: value } : day));
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
 
-  const handleAddAccomplishment = useCallback((dayIdx) => {
-    setDaysData((prev) =>
-      prev.map((day, dIdx) => {
-        if (dIdx !== dayIdx) return day;
-        return {
-          ...day,
-          accomplishments: [
-            ...day.accomplishments,
-            {
-              category: 'STUDENT DEVELOPMENT',
-              narrative: '',
-              classes: [],
-            },
-          ],
-        };
-      })
-    );
-  }, []);
+  const handleAddAccomplishment = useCallback(
+    (dayIdx) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: [
+              ...day.accomplishments,
+              {
+                category: 'STUDENT DEVELOPMENT',
+                narrative: '',
+                classes: [],
+              },
+            ],
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
 
-  const handleRemoveAccomplishment = useCallback((dayIdx, accIdx) => {
-    setDaysData((prev) =>
-      prev.map((day, dIdx) => {
-        if (dIdx !== dayIdx) return day;
-        return {
-          ...day,
-          accomplishments: day.accomplishments.filter((_, aIdx) => aIdx !== accIdx),
-        };
-      })
-    );
-  }, []);
+  const handleRemoveAccomplishment = useCallback(
+    (dayIdx, accIdx) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: day.accomplishments.filter((_, aIdx) => aIdx !== accIdx),
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
 
-  const handleUpdateClass = useCallback((dayIdx, accIdx, classIdx, field, value) => {
-    setDaysData((prev) =>
-      prev.map((day, dIdx) => {
-        if (dIdx !== dayIdx) return day;
-        return {
-          ...day,
-          accomplishments: day.accomplishments.map((acc, aIdx) => {
-            if (aIdx !== accIdx) return acc;
-            return {
-              ...acc,
-              classes: acc.classes.map((cls, cIdx) =>
-                cIdx === classIdx ? { ...cls, [field]: value } : cls
-              ),
-            };
-          }),
-        };
-      })
-    );
-  }, []);
+  const handleUpdateClass = useCallback(
+    (dayIdx, accIdx, classIdx, field, value) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          return {
+            ...day,
+            accomplishments: day.accomplishments.map((acc, aIdx) => {
+              if (aIdx !== accIdx) return acc;
+              return {
+                ...acc,
+                classes: acc.classes.map((cls, cIdx) =>
+                  cIdx === classIdx ? { ...cls, [field]: value } : cls
+                ),
+              };
+            }),
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [selectedYear, selectedMonth]
+  );
+
+  const handleResetMonth = () => {
+    if (window.confirm(`Reset ${MONTH_OPTIONS[selectedMonth]?.label} ${selectedYear} to fresh schedule extraction? Any manual edits for this month will be refreshed.`)) {
+      loadMonthData(true);
+      showToast(`Refreshed ${MONTH_OPTIONS[selectedMonth]?.label} data from schedule!`, 'info');
+    }
+  };
 
   const handlePrint = () => {
     window.print();
@@ -282,706 +384,721 @@ export default function InstructorReportModal({ isOpen, onClose }) {
               flexDirection: 'column',
             }}
           >
-          {/* Header Bar */}
-          <div
-            className="flex items-center justify-between"
-            style={{
-              padding: '1.25rem 1.75rem',
-              borderBottom: '1px solid var(--border-subtle)',
-              background: 'linear-gradient(90deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.05) 100%)',
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'rgba(99, 102, 241, 0.2)',
-                  color: 'var(--role-instructor)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Sparkles size={20} />
-              </div>
-
-              <div>
-                <h3 style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>
-                  Monthly Accomplishment Report
-                </h3>
-                <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
-                  Institutional Faculty Format (SY 2026-2027) · {periodCovered}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setIsSettingsOpen(!isSettingsOpen)}
-                className={`btn btn-ghost flex items-center gap-1.5 ${
-                  isSettingsOpen ? 'active' : ''
-                }`}
-                style={{
-                  fontSize: 'var(--text-xs)',
-                  color: isSettingsOpen ? 'var(--role-instructor)' : 'var(--text-secondary)',
-                }}
-                title="Faculty Profile & Institutional Signatories"
-              >
-                <Settings size={15} />
-                <span className="hide-on-mobile">Profile Settings</span>
-              </button>
-
-              <button
-                onClick={onClose}
-                className="btn btn-ghost"
-                style={{ padding: '0.4rem', color: 'var(--text-muted)' }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-          </div>
-
-          {/* Profile & Signatory Drawer */}
-          {isSettingsOpen && (
+            {/* Header Bar */}
             <div
-              className="animate-slide-down"
+              className="flex items-center justify-between"
               style={{
-                background: 'var(--surface-2)',
-                padding: '1.25rem 1.75rem',
-                borderBottom: '1px solid var(--border-medium)',
+                padding: '1.15rem 1.75rem',
+                borderBottom: '1px solid var(--border-subtle)',
+                background: 'linear-gradient(90deg, rgba(99, 102, 241, 0.12) 0%, rgba(16, 185, 129, 0.05) 100%)',
               }}
             >
-              <h4 style={{ fontSize: 'var(--text-xs)', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.75rem', color: 'var(--role-instructor)' }}>
-                Institutional Signatory & Department Configuration
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    Faculty Name & Title
-                  </label>
-                  <input
-                    type="text"
-                    className="input-field"
-                    value={profile.facultyName || ''}
-                    onChange={(e) => handleSaveProfile({ ...profile, facultyName: e.target.value })}
-                    placeholder="e.g. JERALD C. PALECPEC"
-                    style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
-                  />
+              <div className="flex items-center gap-3">
+                <div
+                  style={{
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(99, 102, 241, 0.2)',
+                    color: 'var(--role-instructor)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Sparkles size={20} />
                 </div>
 
                 <div>
-                  <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    Program Chair / Dept Head
-                  </label>
-                  <input
-                    type="text"
-                    className="input-field"
-                    value={profile.chairName || ''}
-                    onChange={(e) => handleSaveProfile({ ...profile, chairName: e.target.value })}
-                    placeholder="e.g. MELIDIOSSA V. PAGUDPUD, DIT"
-                    style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    Google Gemini API Key (Optional)
-                  </label>
-                  <input
-                    type="password"
-                    className="input-field"
-                    value={profile.geminiApiKey || ''}
-                    onChange={(e) => handleSaveProfile({ ...profile, geminiApiKey: e.target.value })}
-                    placeholder="AI Key for smart narrative polish"
-                    style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
-                  />
+                  <h3 style={{ fontSize: 'var(--text-lg)', fontWeight: 800 }}>
+                    Monthly Accomplishment Report
+                  </h3>
+                  <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
+                    Institutional Faculty Format (SY 2026-2027) · {periodCovered}
+                  </p>
                 </div>
               </div>
-            </div>
-          )}
 
-          {/* Month Selector & Controls Bar */}
-          <div
-            className="flex items-center justify-between flex-wrap gap-3"
-            style={{
-              padding: '0.85rem 1.75rem',
-              borderBottom: '1px solid var(--border-subtle)',
-              background: 'var(--surface-0)',
-            }}
-          >
-            {/* Month & Year Selectors */}
-            <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
-                <Calendar size={16} style={{ color: 'var(--role-instructor)' }} />
-                <select
-                  value={selectedMonth}
-                  onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
+                <button
+                  onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+                  className={`btn btn-ghost flex items-center gap-1.5 ${
+                    isSettingsOpen ? 'active' : ''
+                  }`}
                   style={{
-                    background: 'var(--surface-2)',
-                    color: 'var(--text-primary)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '0.4rem 0.7rem',
-                    fontSize: 'var(--text-sm)',
-                    fontWeight: 600,
-                    cursor: 'pointer',
+                    fontSize: 'var(--text-xs)',
+                    color: isSettingsOpen ? 'var(--role-instructor)' : 'var(--text-secondary)',
                   }}
+                  title="Faculty Profile & Institutional Signatories"
                 >
-                  {MONTH_OPTIONS.map((m) => (
-                    <option key={m.value} value={m.value}>
-                      {m.label}
-                    </option>
-                  ))}
-                </select>
+                  <Settings size={15} />
+                  <span className="hide-on-mobile">Profile Settings</span>
+                </button>
 
-                <select
-                  value={selectedYear}
-                  onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
-                  style={{
-                    background: 'var(--surface-2)',
-                    color: 'var(--text-primary)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '0.4rem 0.7rem',
-                    fontSize: 'var(--text-sm)',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
+                <button
+                  onClick={onClose}
+                  className="btn btn-ghost"
+                  style={{ padding: '0.4rem', color: 'var(--text-muted)' }}
                 >
-                  <option value={2026}>2026</option>
-                  <option value={2027}>2027</option>
-                </select>
+                  <X size={18} />
+                </button>
               </div>
+            </div>
 
-              {/* View Switcher Tabs */}
+            {/* Profile & Signatory Drawer */}
+            {isSettingsOpen && (
               <div
+                className="animate-slide-down"
                 style={{
-                  display: 'flex',
                   background: 'var(--surface-2)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '3px',
-                  border: '1px solid var(--border-subtle)',
+                  padding: '1.25rem 1.75rem',
+                  borderBottom: '1px solid var(--border-medium)',
                 }}
               >
-                <button
-                  onClick={() => setActiveTab('editor')}
-                  style={{
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    fontSize: 'var(--text-xs)',
-                    fontWeight: 600,
-                    background: activeTab === 'editor' ? 'var(--surface-1)' : 'transparent',
-                    color: activeTab === 'editor' ? 'var(--text-primary)' : 'var(--text-muted)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  <Edit3 size={13} />
-                  <span>Table Editor</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab('preview')}
-                  style={{
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    fontSize: 'var(--text-xs)',
-                    fontWeight: 600,
-                    background: activeTab === 'preview' ? 'var(--surface-1)' : 'transparent',
-                    color: activeTab === 'preview' ? 'var(--text-primary)' : 'var(--text-muted)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
-                  <Eye size={13} />
-                  <span>Print Preview</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Quick Metrics, Tone Selector & Actions */}
-            <div className="flex items-center gap-3">
-              <div className="hide-on-mobile flex items-center gap-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                <span>📅 <strong>{daysData.length}</strong> Days</span>
-                <span>🎓 <strong>{totalClassesCount}</strong> Teaching Slots</span>
-              </div>
-
-              {/* Grammarly-Style Tone Mode Selector */}
-              <div className="flex items-center gap-1.5" style={{ background: 'var(--surface-2)', padding: '2px 6px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Tone:</span>
-                <select
-                  value={styleMode}
-                  onChange={(e) => setStyleMode(e.target.value)}
-                  style={{
-                    background: 'transparent',
-                    color: 'var(--text-primary)',
-                    border: 'none',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    outline: 'none',
-                  }}
-                >
-                  {AI_REFINEMENT_STYLES.map((style) => (
-                    <option key={style.id} value={style.id}>
-                      {style.icon} {style.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* AI Polish Button */}
-              <button
-                onClick={() => handleAISynthesize(styleMode)}
-                disabled={isGeneratingAI}
-                className="btn btn-secondary flex items-center gap-2"
-                style={{
-                  padding: '0.45rem 0.9rem',
-                  fontSize: 'var(--text-xs)',
-                  borderColor: 'rgba(99, 102, 241, 0.4)',
-                  background: 'rgba(99, 102, 241, 0.12)',
-                  color: 'var(--role-instructor)',
-                }}
-                title="Refine all tasks using selected tone"
-              >
-                <Sparkles size={14} className={isGeneratingAI ? 'animate-spin' : ''} />
-                <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine All'}</span>
-              </button>
-
-              {/* Print / Export Button */}
-              <button
-                onClick={handlePrint}
-                className="btn btn-primary flex items-center gap-2"
-                style={{ padding: '0.45rem 1.1rem', fontSize: 'var(--text-xs)', fontWeight: 600 }}
-              >
-                <Printer size={15} />
-                <span>Print / Save PDF</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Main Body: Table Editor vs. Print Preview */}
-          <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem', background: 'var(--surface-0)' }}>
-            {activeTab === 'preview' ? (
-              /* A4 Visual Sheet Preview */
-              <div
-                style={{
-                  maxWidth: '850px',
-                  margin: '0 auto',
-                  background: '#FFF',
-                  borderRadius: '4px',
-                  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
-                  padding: '30px',
-                }}
-              >
-                <ReportPrintDocument
-                  facultyProfile={profile}
-                  periodCovered={periodCovered}
-                  daysData={daysData}
-                />
-              </div>
-            ) : (
-              /* Interactive Day-by-Day Table Editor */
-              <div className="flex flex-col gap-4 max-w-5xl mx-auto">
-                {daysData.map((day, dIdx) => (
-                  <div
-                    key={day.id}
-                    className="glass-card"
-                    style={{
-                      borderRadius: 'var(--radius-lg)',
-                      padding: '1rem 1.25rem',
-                      background: 'var(--surface-1)',
-                      border: '1px solid var(--border-subtle)',
-                    }}
-                  >
-                    {/* Day Header Row */}
-                    <div className="flex items-center justify-between" style={{ marginBottom: '0.75rem' }}>
-                      <div className="flex items-center gap-3">
-                        <span
-                          style={{
-                            fontSize: 'var(--text-sm)',
-                            fontWeight: 700,
-                            color: 'var(--text-primary)',
-                          }}
-                        >
-                          {day.dateFormatted}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: 'var(--text-xs)',
-                            color: 'var(--role-instructor)',
-                            background: 'rgba(99, 102, 241, 0.15)',
-                            padding: '2px 8px',
-                            borderRadius: 'var(--radius-full)',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {day.dayOfWeek}
-                        </span>
-                      </div>
-
-                      {/* Remarks Select */}
-                      <div className="flex items-center gap-2">
-                        <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Remarks:</span>
-                        <select
-                          value={day.remarks || 'Accomplished'}
-                          onChange={(e) => handleUpdateRemarks(dIdx, e.target.value)}
-                          style={{
-                            background: 'var(--surface-2)',
-                            color: 'var(--text-secondary)',
-                            border: '1px solid var(--border-subtle)',
-                            borderRadius: 'var(--radius-sm)',
-                            padding: '2px 6px',
-                            fontSize: 'var(--text-xs)',
-                          }}
-                        >
-                          {DEFAULT_REMARKS.map((r) => (
-                            <option key={r} value={r}>
-                              {r}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* Accomplishments List for this Day */}
-                    <div className="flex flex-col gap-2.5">
-                      {day.accomplishments?.map((acc, aIdx) => {
-                        const isAssistantOpen =
-                          activeRowAssistant?.dayIdx === dIdx && activeRowAssistant?.accIdx === aIdx;
-
-                        return (
-                          <div
-                            key={aIdx}
-                            style={{
-                              background: 'var(--surface-2)',
-                              borderRadius: 'var(--radius-md)',
-                              padding: '0.75rem',
-                              border: isAssistantOpen
-                                ? '1px solid var(--role-instructor)'
-                                : '1px solid var(--border-subtle)',
-                              position: 'relative',
-                            }}
-                          >
-                            <div className="flex items-center justify-between" style={{ marginBottom: '6px' }}>
-                              <select
-                                value={acc.category || 'STUDENT DEVELOPMENT'}
-                                onChange={(e) => handleUpdateCategory(dIdx, aIdx, e.target.value)}
-                                style={{
-                                  background: 'var(--surface-0)',
-                                  color: 'var(--role-instructor)',
-                                  border: '1px solid rgba(99, 102, 241, 0.3)',
-                                  borderRadius: 'var(--radius-sm)',
-                                  padding: '2px 8px',
-                                  fontSize: '11px',
-                                  fontWeight: 700,
-                                }}
-                              >
-                                {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
-                                  <option key={cat.id} value={cat.label}>
-                                    {cat.label}
-                                  </option>
-                                ))}
-                              </select>
-
-                              <div className="flex items-center gap-1.5">
-                                {/* Inline Grammarly-Style AI Assistant Trigger */}
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setActiveRowAssistant(isAssistantOpen ? null : { dayIdx, accIdx })
-                                  }
-                                  className="btn btn-ghost flex items-center gap-1"
-                                  style={{
-                                    padding: '2px 8px',
-                                    fontSize: '11px',
-                                    fontWeight: 600,
-                                    borderRadius: 'var(--radius-sm)',
-                                    background: isAssistantOpen
-                                      ? 'rgba(99, 102, 241, 0.25)'
-                                      : 'rgba(99, 102, 241, 0.1)',
-                                    color: 'var(--role-instructor)',
-                                    border: '1px solid rgba(99, 102, 241, 0.3)',
-                                  }}
-                                  title="Grammarly-Style AI Assistant"
-                                >
-                                  <Wand2 size={12} />
-                                  <span>AI Rewrite</span>
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemoveAccomplishment(dIdx, aIdx)}
-                                  className="btn btn-ghost"
-                                  style={{ padding: '2px 6px', color: 'var(--color-danger)' }}
-                                  title="Delete Item"
-                                >
-                                  <Trash2 size={13} />
-                                </button>
-                              </div>
-                            </div>
-
-                            {/* Grammarly-Style Assistant Floating Popover */}
-                            {isAssistantOpen && (
-                              <div
-                                className="animate-scale-up"
-                                style={{
-                                  background: 'var(--surface-1)',
-                                  border: '1px solid var(--role-instructor)',
-                                  borderRadius: 'var(--radius-md)',
-                                  padding: '0.85rem',
-                                  marginBottom: '0.65rem',
-                                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
-                                }}
-                              >
-                                <div className="flex items-center justify-between" style={{ marginBottom: '8px' }}>
-                                  <div className="flex items-center gap-1.5">
-                                    <Sparkles size={13} style={{ color: 'var(--role-instructor)' }} />
-                                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                                      AI Writing Assistant
-                                    </span>
-                                  </div>
-                                  <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                                    Select style or type custom prompt
-                                  </span>
-                                </div>
-
-                                {/* Quick Action Chips */}
-                                <div className="flex flex-wrap gap-1.5" style={{ marginBottom: '8px' }}>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'simple')}
-                                    disabled={isRefiningSingle}
-                                    style={{
-                                      padding: '3px 8px',
-                                      fontSize: '11px',
-                                      borderRadius: 'var(--radius-sm)',
-                                      background: 'var(--surface-2)',
-                                      border: '1px solid var(--border-medium)',
-                                      color: 'var(--text-primary)',
-                                      cursor: 'pointer',
-                                    }}
-                                  >
-                                    ⚡ Simple & Direct
-                                  </button>
-
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'grammar')}
-                                    disabled={isRefiningSingle}
-                                    style={{
-                                      padding: '3px 8px',
-                                      fontSize: '11px',
-                                      borderRadius: 'var(--radius-sm)',
-                                      background: 'var(--surface-2)',
-                                      border: '1px solid var(--border-medium)',
-                                      color: 'var(--text-primary)',
-                                      cursor: 'pointer',
-                                    }}
-                                  >
-                                    ✏️ Fix Grammar Only
-                                  </button>
-
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'formal')}
-                                    disabled={isRefiningSingle}
-                                    style={{
-                                      padding: '3px 8px',
-                                      fontSize: '11px',
-                                      borderRadius: 'var(--radius-sm)',
-                                      background: 'var(--surface-2)',
-                                      border: '1px solid var(--border-medium)',
-                                      color: 'var(--text-primary)',
-                                      cursor: 'pointer',
-                                    }}
-                                  >
-                                    🏛️ Formal Institutional
-                                  </button>
-
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'shorten')}
-                                    disabled={isRefiningSingle}
-                                    style={{
-                                      padding: '3px 8px',
-                                      fontSize: '11px',
-                                      borderRadius: 'var(--radius-sm)',
-                                      background: 'var(--surface-2)',
-                                      border: '1px solid var(--border-medium)',
-                                      color: 'var(--text-primary)',
-                                      cursor: 'pointer',
-                                    }}
-                                  >
-                                    ✂️ Shorten / Cut
-                                  </button>
-                                </div>
-
-                                {/* Custom Prompt / Instruction Box */}
-                                <div className="flex items-center gap-2">
-                                  <input
-                                    type="text"
-                                    value={customPrompt}
-                                    onChange={(e) => setCustomPrompt(e.target.value)}
-                                    onKeyDown={(e) => {
-                                      if (e.key === 'Enter') {
-                                        handleRefineSingle(dIdx, aIdx, 'custom', customPrompt);
-                                      }
-                                    }}
-                                    placeholder="Tell AI to... (e.g. 'make it about lab quiz grading')"
-                                    style={{
-                                      flex: 1,
-                                      background: 'var(--surface-0)',
-                                      border: '1px solid var(--border-medium)',
-                                      borderRadius: 'var(--radius-sm)',
-                                      padding: '4px 8px',
-                                      fontSize: '11px',
-                                      color: 'var(--text-primary)',
-                                    }}
-                                  />
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRefineSingle(dIdx, aIdx, 'custom', customPrompt)}
-                                    disabled={isRefiningSingle}
-                                    className="btn btn-primary flex items-center gap-1"
-                                    style={{ padding: '4px 10px', fontSize: '11px' }}
-                                  >
-                                    <Send size={11} />
-                                    <span>{isRefiningSingle ? '...' : 'Apply'}</span>
-                                  </button>
-                                </div>
-                              </div>
-                            )}
-
-                            <textarea
-                              rows={2}
-                              value={acc.narrative || ''}
-                              onChange={(e) => handleUpdateNarrative(dIdx, aIdx, e.target.value)}
-                              placeholder="Describe accomplishment or activity conducted..."
-                              style={{
-                                width: '100%',
-                                background: 'transparent',
-                                border: '1px solid var(--border-subtle)',
-                                borderRadius: 'var(--radius-sm)',
-                                color: 'var(--text-primary)',
-                                fontSize: 'var(--text-xs)',
-                                padding: '0.5rem',
-                                resize: 'vertical',
-                              }}
-                            />
-
-                            {/* Nested Class Table in Editor */}
-                            {acc.classes && acc.classes.length > 0 && (
-                              <div style={{ marginTop: '8px' }}>
-                                <span
-                                  style={{
-                                    fontSize: '10px',
-                                    fontWeight: 700,
-                                    color: 'var(--text-muted)',
-                                    textTransform: 'uppercase',
-                                    display: 'block',
-                                    marginBottom: '4px',
-                                  }}
-                                >
-                                  Class Teaching Schedule Table:
-                                </span>
-                                <div className="flex flex-col gap-1.5">
-                                  {acc.classes.map((cls, cIdx) => (
-                                    <div
-                                      key={cIdx}
-                                      className="grid grid-cols-1 md:grid-cols-3 gap-2"
-                                      style={{
-                                        background: 'var(--surface-1)',
-                                        padding: '4px 8px',
-                                        borderRadius: 'var(--radius-sm)',
-                                        border: '1px solid var(--border-subtle)',
-                                      }}
-                                    >
-                                      <input
-                                        type="text"
-                                        value={cls.time || ''}
-                                        onChange={(e) =>
-                                          handleUpdateClass(dIdx, aIdx, cIdx, 'time', e.target.value)
-                                        }
-                                        placeholder="Time (e.g. 1 PM - 2:30 PM)"
-                                        style={{
-                                          background: 'transparent',
-                                          border: 'none',
-                                          color: 'var(--role-instructor)',
-                                          fontSize: '11px',
-                                          fontWeight: 600,
-                                        }}
-                                      />
-                                      <input
-                                        type="text"
-                                        value={cls.codeAndDesc || ''}
-                                        onChange={(e) =>
-                                          handleUpdateClass(dIdx, aIdx, cIdx, 'codeAndDesc', e.target.value)
-                                        }
-                                        placeholder="Course Code & Description"
-                                        style={{
-                                          background: 'transparent',
-                                          border: 'none',
-                                          color: 'var(--text-primary)',
-                                          fontSize: '11px',
-                                        }}
-                                      />
-                                      <input
-                                        type="text"
-                                        value={cls.courseAndYear || ''}
-                                        onChange={(e) =>
-                                          handleUpdateClass(dIdx, aIdx, cIdx, 'courseAndYear', e.target.value)
-                                        }
-                                        placeholder="Section (e.g. BSCS 2A)"
-                                        style={{
-                                          background: 'transparent',
-                                          border: 'none',
-                                          color: 'var(--text-secondary)',
-                                          fontSize: '11px',
-                                        }}
-                                      />
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-
-                      {/* Add Activity Button */}
-                      <button
-                        type="button"
-                        onClick={() => handleAddAccomplishment(dIdx)}
-                        className="btn btn-ghost flex items-center justify-center gap-1.5"
-                        style={{
-                          padding: '0.4rem',
-                          fontSize: 'var(--text-xs)',
-                          border: '1px dashed var(--border-medium)',
-                          borderRadius: 'var(--radius-md)',
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        <Plus size={13} />
-                        <span>Add Accomplishment Row</span>
-                      </button>
-                    </div>
+                <h4 style={{ fontSize: 'var(--text-xs)', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.75rem', color: 'var(--role-instructor)' }}>
+                  Institutional Signatory & Department Configuration
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                      Faculty Name & Title
+                    </label>
+                    <input
+                      type="text"
+                      className="input-field"
+                      value={profile.facultyName || ''}
+                      onChange={(e) => handleSaveProfile({ ...profile, facultyName: e.target.value })}
+                      placeholder="e.g. JERALD C. PALECPEC"
+                      style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
+                    />
                   </div>
-                ))}
+
+                  <div>
+                    <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                      Program Chair / Dept Head
+                    </label>
+                    <input
+                      type="text"
+                      className="input-field"
+                      value={profile.chairName || ''}
+                      onChange={(e) => handleSaveProfile({ ...profile, chairName: e.target.value })}
+                      placeholder="e.g. MELIDIOSSA V. PAGUDPUD, DIT"
+                      style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                      Google Gemini API Key (Optional)
+                    </label>
+                    <input
+                      type="password"
+                      className="input-field"
+                      value={profile.geminiApiKey || ''}
+                      onChange={(e) => handleSaveProfile({ ...profile, geminiApiKey: e.target.value })}
+                      placeholder="AI Key for smart narrative polish"
+                      style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
+                    />
+                  </div>
+                </div>
               </div>
             )}
+
+            {/* Month Selector & Controls Bar */}
+            <div
+              className="flex items-center justify-between flex-wrap gap-3"
+              style={{
+                padding: '0.85rem 1.75rem',
+                borderBottom: '1px solid var(--border-subtle)',
+                background: 'var(--surface-0)',
+              }}
+            >
+              {/* Month & Year Selectors */}
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <Calendar size={16} style={{ color: 'var(--role-instructor)' }} />
+                  <select
+                    value={selectedMonth}
+                    onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
+                    style={{
+                      background: 'var(--surface-2)',
+                      color: 'var(--text-primary)',
+                      border: '1px solid var(--border-medium)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: '0.4rem 0.7rem',
+                      fontSize: 'var(--text-sm)',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {MONTH_OPTIONS.map((m) => (
+                      <option key={m.value} value={m.value} style={{ background: '#1c202e', color: '#FFF' }}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    value={selectedYear}
+                    onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
+                    style={{
+                      background: 'var(--surface-2)',
+                      color: 'var(--text-primary)',
+                      border: '1px solid var(--border-medium)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: '0.4rem 0.7rem',
+                      fontSize: 'var(--text-sm)',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <option value={2026} style={{ background: '#1c202e', color: '#FFF' }}>2026</option>
+                    <option value={2027} style={{ background: '#1c202e', color: '#FFF' }}>2027</option>
+                  </select>
+
+                  <button
+                    type="button"
+                    onClick={handleResetMonth}
+                    title="Reset Month to Fresh Schedule Extraction"
+                    className="btn btn-ghost"
+                    style={{ padding: '4px 6px', color: 'var(--text-muted)' }}
+                  >
+                    <RotateCcw size={13} />
+                  </button>
+                </div>
+
+                {/* View Switcher Tabs */}
+                <div
+                  style={{
+                    display: 'flex',
+                    background: 'var(--surface-2)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '3px',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <button
+                    onClick={() => setActiveTab('editor')}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 'var(--radius-sm)',
+                      fontSize: 'var(--text-xs)',
+                      fontWeight: 600,
+                      background: activeTab === 'editor' ? 'var(--surface-1)' : 'transparent',
+                      color: activeTab === 'editor' ? 'var(--text-primary)' : 'var(--text-muted)',
+                      border: 'none',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                    }}
+                  >
+                    <Edit3 size={13} />
+                    <span>Table Editor</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('preview')}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 'var(--radius-sm)',
+                      fontSize: 'var(--text-xs)',
+                      fontWeight: 600,
+                      background: activeTab === 'preview' ? 'var(--surface-1)' : 'transparent',
+                      color: activeTab === 'preview' ? 'var(--text-primary)' : 'var(--text-muted)',
+                      border: 'none',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                    }}
+                  >
+                    <Eye size={13} />
+                    <span>Print Preview</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Quick Metrics, Tone Selector & Actions */}
+              <div className="flex items-center gap-3">
+                <div className="hide-on-mobile flex items-center gap-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                  <span>📅 <strong>{daysData.length}</strong> Days</span>
+                  <span>🎓 <strong>{totalClassesCount}</strong> Teaching Slots</span>
+                </div>
+
+                {/* Grammarly-Style Tone Mode Selector */}
+                <div className="flex items-center gap-1.5" style={{ background: 'var(--surface-2)', padding: '2px 8px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Tone:</span>
+                  <select
+                    value={styleMode}
+                    onChange={(e) => setStyleMode(e.target.value)}
+                    style={{
+                      background: 'transparent',
+                      color: 'var(--text-primary)',
+                      border: 'none',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      outline: 'none',
+                    }}
+                  >
+                    {AI_REFINEMENT_STYLES.map((style) => (
+                      <option key={style.id} value={style.id} style={{ background: '#1c202e', color: '#FFFFFF' }}>
+                        {style.icon} {style.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* AI Polish Button */}
+                <button
+                  onClick={() => handleAISynthesize(styleMode)}
+                  disabled={isGeneratingAI}
+                  className="btn btn-secondary flex items-center gap-2"
+                  style={{
+                    padding: '0.45rem 0.9rem',
+                    fontSize: 'var(--text-xs)',
+                    borderColor: 'rgba(99, 102, 241, 0.4)',
+                    background: 'rgba(99, 102, 241, 0.12)',
+                    color: 'var(--role-instructor)',
+                  }}
+                  title="Refine all tasks using selected tone"
+                >
+                  <Sparkles size={14} className={isGeneratingAI ? 'animate-spin' : ''} />
+                  <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine All'}</span>
+                </button>
+
+                {/* Print / Export Button */}
+                <button
+                  onClick={handlePrint}
+                  className="btn btn-primary flex items-center gap-2"
+                  style={{ padding: '0.45rem 1.1rem', fontSize: 'var(--text-xs)', fontWeight: 600 }}
+                >
+                  <Printer size={15} />
+                  <span>Print / Save PDF</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Main Body: Table Editor vs. Print Preview */}
+            <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem', background: 'var(--surface-0)' }}>
+              {activeTab === 'preview' ? (
+                /* A4 Visual Sheet Preview */
+                <div
+                  style={{
+                    maxWidth: '850px',
+                    margin: '0 auto',
+                    background: '#FFF',
+                    borderRadius: '4px',
+                    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
+                    padding: '30px',
+                  }}
+                >
+                  <ReportPrintDocument
+                    facultyProfile={profile}
+                    periodCovered={periodCovered}
+                    daysData={daysData}
+                  />
+                </div>
+              ) : (
+                /* Interactive Day-by-Day Table Editor */
+                <div className="flex flex-col gap-4 max-w-5xl mx-auto">
+                  {daysData.map((day, dIdx) => (
+                    <div
+                      key={day.id}
+                      className="glass-card"
+                      style={{
+                        borderRadius: 'var(--radius-lg)',
+                        padding: '1rem 1.25rem',
+                        background: 'var(--surface-1)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
+                    >
+                      {/* Day Header Row */}
+                      <div className="flex items-center justify-between" style={{ marginBottom: '0.75rem' }}>
+                        <div className="flex items-center gap-3">
+                          <span
+                            style={{
+                              fontSize: 'var(--text-sm)',
+                              fontWeight: 700,
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            {day.dateFormatted}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 'var(--text-xs)',
+                              color: 'var(--role-instructor)',
+                              background: 'rgba(99, 102, 241, 0.15)',
+                              padding: '2px 8px',
+                              borderRadius: 'var(--radius-full)',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {day.dayOfWeek}
+                          </span>
+                        </div>
+
+                        {/* Remarks Select */}
+                        <div className="flex items-center gap-2">
+                          <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Remarks:</span>
+                          <select
+                            value={day.remarks || 'Accomplished'}
+                            onChange={(e) => handleUpdateRemarks(dIdx, e.target.value)}
+                            style={{
+                              background: 'var(--surface-2)',
+                              color: 'var(--text-secondary)',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: 'var(--radius-sm)',
+                              padding: '2px 6px',
+                              fontSize: 'var(--text-xs)',
+                            }}
+                          >
+                            {DEFAULT_REMARKS.map((r) => (
+                              <option key={r} value={r} style={{ background: '#1c202e', color: '#FFF' }}>
+                                {r}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      {/* Accomplishments List for this Day */}
+                      <div className="flex flex-col gap-2.5">
+                        {day.accomplishments?.map((acc, aIdx) => {
+                          const isAssistantOpen =
+                            activeRowAssistant?.dayIdx === dIdx && activeRowAssistant?.accIdx === aIdx;
+
+                          return (
+                            <div
+                              key={aIdx}
+                              style={{
+                                background: 'var(--surface-2)',
+                                borderRadius: 'var(--radius-md)',
+                                padding: '0.75rem',
+                                border: isAssistantOpen
+                                  ? '1px solid var(--role-instructor)'
+                                  : '1px solid var(--border-subtle)',
+                                position: 'relative',
+                              }}
+                            >
+                              <div className="flex items-center justify-between" style={{ marginBottom: '6px' }}>
+                                <select
+                                  value={acc.category || 'STUDENT DEVELOPMENT'}
+                                  onChange={(e) => handleUpdateCategory(dIdx, aIdx, e.target.value)}
+                                  style={{
+                                    background: 'var(--surface-0)',
+                                    color: 'var(--role-instructor)',
+                                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                                    borderRadius: 'var(--radius-sm)',
+                                    padding: '2px 8px',
+                                    fontSize: '11px',
+                                    fontWeight: 700,
+                                  }}
+                                >
+                                  {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
+                                    <option key={cat.id} value={cat.label} style={{ background: '#1c202e', color: '#FFF' }}>
+                                      {cat.label}
+                                    </option>
+                                  ))}
+                                </select>
+
+                                <div className="flex items-center gap-1.5">
+                                  {/* Inline Grammarly-Style AI Assistant Trigger */}
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setActiveRowAssistant(isAssistantOpen ? null : { dayIdx: dIdx, accIdx: aIdx })
+                                    }
+                                    className="btn btn-ghost flex items-center gap-1"
+                                    style={{
+                                      padding: '2px 8px',
+                                      fontSize: '11px',
+                                      fontWeight: 600,
+                                      borderRadius: 'var(--radius-sm)',
+                                      background: isAssistantOpen
+                                        ? 'rgba(99, 102, 241, 0.25)'
+                                        : 'rgba(99, 102, 241, 0.1)',
+                                      color: 'var(--role-instructor)',
+                                      border: '1px solid rgba(99, 102, 241, 0.3)',
+                                      cursor: 'pointer',
+                                    }}
+                                    title="Grammarly-Style AI Assistant"
+                                  >
+                                    <Wand2 size={12} />
+                                    <span>AI Rewrite</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveAccomplishment(dIdx, aIdx)}
+                                    className="btn btn-ghost"
+                                    style={{ padding: '2px 6px', color: 'var(--color-danger)' }}
+                                    title="Delete Item"
+                                  >
+                                    <Trash2 size={13} />
+                                  </button>
+                                </div>
+                              </div>
+
+                              {/* Grammarly-Style Assistant Floating Popover */}
+                              {isAssistantOpen && (
+                                <div
+                                  className="animate-scale-up"
+                                  style={{
+                                    background: 'var(--surface-1)',
+                                    border: '1px solid var(--role-instructor)',
+                                    borderRadius: 'var(--radius-md)',
+                                    padding: '0.85rem',
+                                    marginBottom: '0.65rem',
+                                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                                  }}
+                                >
+                                  <div className="flex items-center justify-between" style={{ marginBottom: '8px' }}>
+                                    <div className="flex items-center gap-1.5">
+                                      <Sparkles size={13} style={{ color: 'var(--role-instructor)' }} />
+                                      <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary)' }}>
+                                        AI Writing Assistant
+                                      </span>
+                                    </div>
+                                    <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                                      Select style or type custom prompt
+                                    </span>
+                                  </div>
+
+                                  {/* Quick Action Chips */}
+                                  <div className="flex flex-wrap gap-1.5" style={{ marginBottom: '8px' }}>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRefineSingle(dIdx, aIdx, 'simple')}
+                                      disabled={isRefiningSingle}
+                                      style={{
+                                        padding: '4px 10px',
+                                        fontSize: '11px',
+                                        fontWeight: 600,
+                                        borderRadius: 'var(--radius-sm)',
+                                        background: 'var(--surface-2)',
+                                        border: '1px solid var(--border-medium)',
+                                        color: 'var(--text-primary)',
+                                        cursor: 'pointer',
+                                      }}
+                                    >
+                                      ⚡ Simple & Direct
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRefineSingle(dIdx, aIdx, 'grammar')}
+                                      disabled={isRefiningSingle}
+                                      style={{
+                                        padding: '4px 10px',
+                                        fontSize: '11px',
+                                        fontWeight: 600,
+                                        borderRadius: 'var(--radius-sm)',
+                                        background: 'var(--surface-2)',
+                                        border: '1px solid var(--border-medium)',
+                                        color: 'var(--text-primary)',
+                                        cursor: 'pointer',
+                                      }}
+                                    >
+                                      ✏️ Fix Grammar Only
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRefineSingle(dIdx, aIdx, 'formal')}
+                                      disabled={isRefiningSingle}
+                                      style={{
+                                        padding: '4px 10px',
+                                        fontSize: '11px',
+                                        fontWeight: 600,
+                                        borderRadius: 'var(--radius-sm)',
+                                        background: 'var(--surface-2)',
+                                        border: '1px solid var(--border-medium)',
+                                        color: 'var(--text-primary)',
+                                        cursor: 'pointer',
+                                      }}
+                                    >
+                                      🏛️ Formal Institutional
+                                    </button>
+
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRefineSingle(dIdx, aIdx, 'shorten')}
+                                      disabled={isRefiningSingle}
+                                      style={{
+                                        padding: '4px 10px',
+                                        fontSize: '11px',
+                                        fontWeight: 600,
+                                        borderRadius: 'var(--radius-sm)',
+                                        background: 'var(--surface-2)',
+                                        border: '1px solid var(--border-medium)',
+                                        color: 'var(--text-primary)',
+                                        cursor: 'pointer',
+                                      }}
+                                    >
+                                      ✂️ Shorten / Cut
+                                    </button>
+                                  </div>
+
+                                  {/* Custom Prompt / Instruction Box */}
+                                  <div className="flex items-center gap-2">
+                                    <input
+                                      type="text"
+                                      value={customPrompt}
+                                      onChange={(e) => setCustomPrompt(e.target.value)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter') {
+                                          handleRefineSingle(dIdx, aIdx, 'custom', customPrompt);
+                                        }
+                                      }}
+                                      placeholder="Tell AI to... (e.g. 'make it about lab quiz grading')"
+                                      style={{
+                                        flex: 1,
+                                        background: 'var(--surface-0)',
+                                        border: '1px solid var(--border-medium)',
+                                        borderRadius: 'var(--radius-sm)',
+                                        padding: '5px 8px',
+                                        fontSize: '11px',
+                                        color: 'var(--text-primary)',
+                                      }}
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRefineSingle(dIdx, aIdx, 'custom', customPrompt)}
+                                      disabled={isRefiningSingle}
+                                      className="btn btn-primary flex items-center gap-1"
+                                      style={{ padding: '5px 12px', fontSize: '11px' }}
+                                    >
+                                      <Send size={11} />
+                                      <span>{isRefiningSingle ? '...' : 'Apply'}</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+
+                              <textarea
+                                rows={2}
+                                value={acc.narrative || ''}
+                                onChange={(e) => handleUpdateNarrative(dIdx, aIdx, e.target.value)}
+                                placeholder="Describe accomplishment or activity conducted..."
+                                style={{
+                                  width: '100%',
+                                  background: 'transparent',
+                                  border: '1px solid var(--border-subtle)',
+                                  borderRadius: 'var(--radius-sm)',
+                                  color: 'var(--text-primary)',
+                                  fontSize: 'var(--text-xs)',
+                                  padding: '0.5rem',
+                                  resize: 'vertical',
+                                }}
+                              />
+
+                              {/* Nested Class Table in Editor */}
+                              {acc.classes && acc.classes.length > 0 && (
+                                <div style={{ marginTop: '8px' }}>
+                                  <span
+                                    style={{
+                                      fontSize: '10px',
+                                      fontWeight: 700,
+                                      color: 'var(--text-muted)',
+                                      textTransform: 'uppercase',
+                                      display: 'block',
+                                      marginBottom: '4px',
+                                    }}
+                                  >
+                                    Class Teaching Schedule Table:
+                                  </span>
+                                  <div className="flex flex-col gap-1.5">
+                                    {acc.classes.map((cls, cIdx) => (
+                                      <div
+                                        key={cIdx}
+                                        className="grid grid-cols-1 md:grid-cols-3 gap-2"
+                                        style={{
+                                          background: 'var(--surface-1)',
+                                          padding: '4px 8px',
+                                          borderRadius: 'var(--radius-sm)',
+                                          border: '1px solid var(--border-subtle)',
+                                        }}
+                                      >
+                                        <input
+                                          type="text"
+                                          value={cls.time || ''}
+                                          onChange={(e) =>
+                                            handleUpdateClass(dIdx, aIdx, cIdx, 'time', e.target.value)
+                                          }
+                                          placeholder="Time (e.g. 1 PM - 2:30 PM)"
+                                          style={{
+                                            background: 'transparent',
+                                            border: 'none',
+                                            color: 'var(--role-instructor)',
+                                            fontSize: '11px',
+                                            fontWeight: 600,
+                                          }}
+                                        />
+                                        <input
+                                          type="text"
+                                          value={cls.codeAndDesc || ''}
+                                          onChange={(e) =>
+                                            handleUpdateClass(dIdx, aIdx, cIdx, 'codeAndDesc', e.target.value)
+                                          }
+                                          placeholder="Course Code & Description"
+                                          style={{
+                                            background: 'transparent',
+                                            border: 'none',
+                                            color: 'var(--text-primary)',
+                                            fontSize: '11px',
+                                          }}
+                                        />
+                                        <input
+                                          type="text"
+                                          value={cls.courseAndYear || ''}
+                                          onChange={(e) =>
+                                            handleUpdateClass(dIdx, aIdx, cIdx, 'courseAndYear', e.target.value)
+                                          }
+                                          placeholder="Section (e.g. BSCS 2A)"
+                                          style={{
+                                            background: 'transparent',
+                                            border: 'none',
+                                            color: 'var(--text-secondary)',
+                                            fontSize: '11px',
+                                          }}
+                                        />
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+
+                        {/* Add Activity Button */}
+                        <button
+                          type="button"
+                          onClick={() => handleAddAccomplishment(dIdx)}
+                          className="btn btn-ghost flex items-center justify-center gap-1.5"
+                          style={{
+                            padding: '0.4rem',
+                            fontSize: 'var(--text-xs)',
+                            border: '1px dashed var(--border-medium)',
+                            borderRadius: 'var(--radius-md)',
+                            color: 'var(--text-secondary)',
+                          }}
+                        >
+                          <Plus size={13} />
+                          <span>Add Accomplishment Row</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </div>,
-      document.body
-    )}
+        </div>,
+        document.body
+      )}
 
       {/* 2. Isolated Print Portal Document mounted directly into #print-portal-root */}
       {createPortal(

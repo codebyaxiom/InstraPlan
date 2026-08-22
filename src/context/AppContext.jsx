@@ -17,11 +17,14 @@ export function useAppContext() {
   return context;
 }
 
+const savedRoleId = typeof window !== 'undefined' ? localStorage.getItem('instraplan_active_role_id') : null;
+const savedView = typeof window !== 'undefined' ? localStorage.getItem('instraplan_active_view') : 'list';
+
 const initialUIState = {
-  selectedRoleId: null, // null means "All Roles"
+  selectedRoleId: savedRoleId || null, // Persisted role
   selectedProjectId: null,
   activeTaskId: null,
-  view: 'list', // 'list' | 'calendar' | 'schedule'
+  view: savedView || 'list', // Persisted view
   theme: 'dark',
   isLoading: true,
   error: null,
@@ -348,6 +351,10 @@ export function AppProvider({ children }) {
   const selectRole = (roleId) => {
     dispatch({ type: ACTIONS.SET_SELECTED_ROLE, payload: roleId });
     dispatch({ type: ACTIONS.SET_SELECTED_PROJECT, payload: null });
+    if (typeof window !== 'undefined') {
+      if (roleId) localStorage.setItem('instraplan_active_role_id', roleId);
+      else localStorage.removeItem('instraplan_active_role_id');
+    }
   };
 
   const selectProject = (projectId) => {
@@ -360,6 +367,9 @@ export function AppProvider({ children }) {
 
   const setView = (viewName) => {
     dispatch({ type: ACTIONS.SET_VIEW, payload: viewName });
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('instraplan_active_view', viewName);
+    }
   };
 
   const toggleTheme = () => {
