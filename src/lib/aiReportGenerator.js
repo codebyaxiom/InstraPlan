@@ -297,14 +297,38 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
   if (!text) return '';
   let cleaned = text.trim();
 
-  // 1. Fix common typos & capitalization
+  // 1. Common spelling & typo fixes
   cleaned = cleaned.replace(/\bi\b/g, 'I');
   cleaned = cleaned.replace(/\bi'm\b/gi, "I'm");
+  cleaned = cleaned.replace(/\bgoogleclassroom\b/gi, 'Google Classroom');
+  cleaned = cleaned.replace(/\bgoogle classroom\b/gi, 'Google Classroom');
+  cleaned = cleaned.replace(/\bmsteams\b/gi, 'Microsoft Teams');
+  cleaned = cleaned.replace(/\bms teams\b/gi, 'Microsoft Teams');
   cleaned = cleaned.replace(/\bquizes\b/gi, 'quizzes');
+  cleaned = cleaned.replace(/\bquizs\b/gi, 'quizzes');
   cleaned = cleaned.replace(/\baugost\b/gi, 'August');
   cleaned = cleaned.replace(/\bdiscusion\b/gi, 'discussion');
+  cleaned = cleaned.replace(/\bdiscus\b/gi, 'discuss');
   cleaned = cleaned.replace(/\brecieve\b/gi, 'receive');
   cleaned = cleaned.replace(/\bshedule\b/gi, 'schedule');
+  cleaned = cleaned.replace(/\basignment\b/gi, 'assignment');
+  cleaned = cleaned.replace(/\basignments\b/gi, 'assignments');
+  cleaned = cleaned.replace(/\bsubmision\b/gi, 'submission');
+  cleaned = cleaned.replace(/\bsubmisions\b/gi, 'submissions');
+  cleaned = cleaned.replace(/\blaboratori\b/gi, 'laboratory');
+  cleaned = cleaned.replace(/\bevaluat\b/gi, 'evaluate');
+  cleaned = cleaned.replace(/\bmidterms\b/gi, 'midterm exams');
+  cleaned = cleaned.replace(/\bprelims\b/gi, 'prelim exams');
+  cleaned = cleaned.replace(/\bfinals\b/gi, 'final exams');
+
+  // 2. Grammar / Article agreement fixes (e.g. "an online classes" -> "online classes")
+  cleaned = cleaned.replace(/\ban\s+online\s+classes\b/gi, 'online classes');
+  cleaned = cleaned.replace(/\ba\s+online\s+classes\b/gi, 'online classes');
+  cleaned = cleaned.replace(/\ba\s+classes\b/gi, 'classes');
+  cleaned = cleaned.replace(/\ban\s+quizzes\b/gi, 'quizzes');
+  cleaned = cleaned.replace(/\ban\s+lectures\b/gi, 'lectures');
+  cleaned = cleaned.replace(/\bon the following subject\b/gi, 'for assigned class sections');
+  cleaned = cleaned.replace(/\bon the following subjects\b/gi, 'for assigned class sections');
   cleaned = cleaned.replace(/\s+/g, ' ');
 
   // Capitalize sentence start
@@ -312,22 +336,22 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
     cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
   }
 
-  // 2. Mode specific transformation
+  // 3. Mode-specific transformations
   const lower = cleaned.toLowerCase();
 
   if (mode === 'grammar') {
-    // If it had messy clauses like "Conducted lecture...: i also give them quiz...", clean it into proper grammar
-    if (lower.includes('conducted lecture') && lower.includes('quiz')) {
-      return 'Conducted lecture and laboratory workshops, and administered quizzes to students after the lecture.';
-    }
+    // Keep sentence as close to user input as possible with perfect grammar
     return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
   }
 
   if (mode === 'simple') {
-    if (lower.includes('quiz') || lower.includes('quizes')) {
-      return 'Conducted lecture and laboratory workshops, and administered quizzes for assigned classes.';
+    if (lower.includes('online class') || lower.includes('google classroom')) {
+      return 'Conducted online lecture sessions via Google Classroom for assigned class sections.';
     }
-    if (lower.includes('google classroom')) {
+    if (lower.includes('quiz') || lower.includes('quizes')) {
+      return 'Conducted lecture sessions and administered quizzes for assigned classes.';
+    }
+    if (lower.includes('google classroom') || lower.includes('submission')) {
       return 'Checked student Google Classroom submissions and updated subject records.';
     }
     if (lower.includes('syllabus')) {
@@ -336,13 +360,16 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
     if (lower.includes('ipcr') || lower.includes('opcr')) {
       return 'Organized and finalized Means of Verification (MOVs) for IPCR documentation.';
     }
-    if (lower.includes('exam') || lower.includes('grading')) {
+    if (lower.includes('exam') || lower.includes('grading') || lower.includes('grade')) {
       return 'Evaluated student examination deliverables and recorded preliminary scores.';
     }
     return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
   }
 
   if (mode === 'formal') {
+    if (lower.includes('online class') || lower.includes('google classroom')) {
+      return 'Facilitated synchronous and asynchronous online instructional classes using Google Classroom.';
+    }
     if (lower.includes('quiz') || lower.includes('quizes')) {
       return 'Facilitated instructional lectures and administered formative quizzes to evaluate student academic comprehension.';
     }
@@ -353,6 +380,9 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
   }
 
   if (mode === 'shorten') {
+    if (lower.includes('online class') || lower.includes('google classroom')) {
+      return 'Conducted online classes via Google Classroom.';
+    }
     if (lower.includes('quiz')) {
       return 'Conducted lectures and class quizzes.';
     }
@@ -385,9 +415,9 @@ export async function refineSingleNarrative({
 
   let styleDirective = 'Rewrite to be concise, natural, and direct (under 15 words). Avoid corporate fluff.';
   if (styleMode === 'formal') {
-    styleDirective = 'Use formal higher-education faculty style (CHED standard).';
+    styleDirective = 'Use formal Philippine higher-education faculty style (CHED standard).';
   } else if (styleMode === 'grammar') {
-    styleDirective = 'Fix spelling, punctuation, typos, and grammar ONLY. Keep the exact sentence simple and natural.';
+    styleDirective = 'Fix spelling, punctuation, typos, and grammar ONLY. Keep the exact user phrasing simple and natural.';
   } else if (styleMode === 'detailed') {
     styleDirective = 'Provide a comprehensive academic description with deliverables and outcomes.';
   } else if (styleMode === 'shorten') {
@@ -414,49 +444,79 @@ Style Requirement: ${styleDirective}
 Return ONLY the rewritten sentence as plain text without quotes, markdown, or commentary.
 `;
 
+  let candidateModels = [
+    { model: 'gemini-1.5-flash-latest', ver: 'v1beta' },
+    { model: 'gemini-1.5-flash', ver: 'v1' },
+    { model: 'gemini-2.0-flash', ver: 'v1beta' },
+    { model: 'gemini-1.5-pro-latest', ver: 'v1beta' },
+    { model: 'gemini-pro', ver: 'v1' },
+  ];
+
   try {
-    const candidateModels = [
-      { model: 'gemini-1.5-flash-latest', ver: 'v1beta' },
-      { model: 'gemini-1.5-flash', ver: 'v1' },
-      { model: 'gemini-2.0-flash', ver: 'v1beta' },
-      { model: 'gemini-pro', ver: 'v1' },
-    ];
+    const modelListRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(finalApiKey)}`
+    );
+    if (modelListRes.ok) {
+      const modelListData = await modelListRes.json();
+      const availableNames = (modelListData.models || [])
+        .filter((m) => {
+          const name = (m.name || '').toLowerCase();
+          const isSupported = m.supportedGenerationMethods?.includes('generateContent');
+          const isNonText =
+            name.includes('tts') ||
+            name.includes('audio') ||
+            name.includes('image') ||
+            name.includes('embed') ||
+            name.includes('2.5');
+          return isSupported && !isNonText;
+        })
+        .map((m) => m.name.replace('models/', ''));
 
-    for (const { model, ver } of candidateModels) {
-      try {
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/${ver}/models/${model}:generateContent?key=${encodeURIComponent(
-            finalApiKey
-          )}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.2, maxOutputTokens: 100 },
-            }),
-          }
-        );
-
-        if (response.ok) {
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            const cleaned = text.trim().replace(/^["']|["']$/g, '').trim();
-            if (cleaned.length > 0) {
-              return cleaned;
-            }
-          }
+      if (availableNames.length > 0) {
+        const bestDiscovered = availableNames
+          .filter((n) => n.includes('flash') || n.includes('pro'))
+          .map((name) => ({ model: name, ver: 'v1beta' }));
+        if (bestDiscovered.length > 0) {
+          candidateModels = [...bestDiscovered, ...candidateModels];
         }
-      } catch {
-        // Try next candidate
       }
     }
-  } catch (err) {
-    console.warn('Single narrative AI refine error:', err);
+  } catch (discErr) {
+    console.log('Single refiner model discovery note:', discErr.message);
   }
 
-  // Fallback to smart offline cleaner
+  for (const { model, ver } of candidateModels) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/${ver}/models/${model}:generateContent?key=${encodeURIComponent(
+          finalApiKey
+        )}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.2, maxOutputTokens: 100 },
+          }),
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) {
+          const cleaned = text.trim().replace(/^["']|["']$/g, '').trim();
+          if (cleaned.length > 0) {
+            return cleaned;
+          }
+        }
+      }
+    } catch {
+      // Try next candidate
+    }
+  }
+
+  // Fallback to smart offline cleaner if API call fails
   return smartOfflineGrammarPolish(narrative, styleMode, customInstruction);
 }
 

@@ -549,15 +549,20 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                   </div>
 
                   <div>
-                    <label className="block text-2xs uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                      Google Gemini API Key (Optional)
-                    </label>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-2xs uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                        Google Gemini API Key (Optional)
+                      </label>
+                      <span style={{ fontSize: '10px', color: profile.geminiApiKey ? 'var(--color-success)' : 'var(--text-muted)', fontWeight: 600 }}>
+                        {profile.geminiApiKey ? '🟢 Live AI Active' : '⚡ Built-in Engine'}
+                      </span>
+                    </div>
                     <input
                       type="password"
                       className="input-field"
                       value={profile.geminiApiKey || ''}
                       onChange={(e) => handleSaveProfile({ ...profile, geminiApiKey: e.target.value })}
-                      placeholder="AI Key for smart narrative polish"
+                      placeholder="Paste AI key for unlimited dynamic rewrites"
                       style={{ width: '100%', fontSize: 'var(--text-xs)', padding: '0.5rem 0.75rem' }}
                     />
                   </div>
@@ -916,10 +921,22 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                   }}
                                 >
                                   <div className="flex items-center justify-between" style={{ marginBottom: '8px' }}>
-                                    <div className="flex items-center gap-1.5">
+                                    <div className="flex items-center gap-2">
                                       <Sparkles size={13} style={{ color: 'var(--role-instructor)' }} />
                                       <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary)' }}>
                                         Grammarly AI Assistant
+                                      </span>
+                                      <span
+                                        style={{
+                                          fontSize: '10px',
+                                          padding: '1px 6px',
+                                          borderRadius: 'var(--radius-full)',
+                                          background: profile.geminiApiKey ? 'rgba(16, 185, 129, 0.15)' : 'rgba(99, 102, 241, 0.15)',
+                                          color: profile.geminiApiKey ? 'var(--color-success)' : 'var(--role-instructor)',
+                                          fontWeight: 600,
+                                        }}
+                                      >
+                                        {profile.geminiApiKey ? '🟢 Gemini Live AI' : '⚡ Built-in Engine'}
                                       </span>
                                     </div>
                                     <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
