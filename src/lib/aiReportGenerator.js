@@ -396,6 +396,8 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
   return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
 }
 
+let CACHED_WORKING_MODEL = null;
+
 /**
  * Single Narrative Refiner (Grammarly Style)
  * Rewrites a single accomplishment string with instant feedback
@@ -448,47 +450,20 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
     { model: 'gemini-1.5-flash-latest', ver: 'v1beta' },
     { model: 'gemini-1.5-flash', ver: 'v1' },
     { model: 'gemini-2.0-flash', ver: 'v1beta' },
-    { model: 'gemini-1.5-pro-latest', ver: 'v1beta' },
     { model: 'gemini-pro', ver: 'v1' },
   ];
 
-  try {
-    const modelListRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(finalApiKey)}`
-    );
-    if (modelListRes.ok) {
-      const modelListData = await modelListRes.json();
-      const availableNames = (modelListData.models || [])
-        .filter((m) => {
-          const name = (m.name || '').toLowerCase();
-          const isSupported = m.supportedGenerationMethods?.includes('generateContent');
-          const isNonText =
-            name.includes('tts') ||
-            name.includes('audio') ||
-            name.includes('image') ||
-            name.includes('embed') ||
-            name.includes('2.5');
-          return isSupported && !isNonText;
-        })
-        .map((m) => m.name.replace('models/', ''));
-
-      if (availableNames.length > 0) {
-        const bestDiscovered = availableNames
-          .filter((n) => n.includes('flash') || n.includes('pro'))
-          .map((name) => ({ model: name, ver: 'v1beta' }));
-        if (bestDiscovered.length > 0) {
-          candidateModels = [...bestDiscovered, ...candidateModels];
-        }
-      }
-    }
-  } catch (discErr) {
-    console.log('Single refiner model discovery note:', discErr.message);
+  if (CACHED_WORKING_MODEL) {
+    candidateModels = [CACHED_WORKING_MODEL, ...candidateModels];
   }
 
-  for (const { model, ver } of candidateModels) {
+  for (const item of candidateModels) {
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/${ver}/models/${model}:generateContent?key=${encodeURIComponent(
+        `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(
           finalApiKey
         )}`,
         {
@@ -498,8 +473,11 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: { temperature: 0.2, maxOutputTokens: 100 },
           }),
+          signal: controller.signal,
         }
       );
+
+      clearTimeout(timeoutId);
 
       if (response.ok) {
         const data = await response.json();
@@ -507,16 +485,17 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
         if (text) {
           const cleaned = text.trim().replace(/^["']|["']$/g, '').trim();
           if (cleaned.length > 0) {
+            CACHED_WORKING_MODEL = item;
             return cleaned;
           }
         }
       }
-    } catch {
-      // Try next candidate
+    } catch (err) {
+      // Proceed to next candidate or fallback
     }
   }
 
-  // Fallback to smart offline cleaner if API call fails
+  // Fallback to smart offline cleaner if API call fails or times out
   return smartOfflineGrammarPolish(narrative, styleMode, customInstruction);
 }
 

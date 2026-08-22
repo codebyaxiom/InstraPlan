@@ -62,6 +62,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
   const [activeRowAssistant, setActiveRowAssistant] = useState(null); // { dayIdx, accIdx }
   const [customPrompt, setCustomPrompt] = useState('');
   const [isRefiningSingle, setIsRefiningSingle] = useState(false);
+  const [refiningMode, setRefiningMode] = useState(null); // 'simple' | 'grammar' | 'formal' | 'shorten' | 'custom' | null
 
   // Report Data state
   const [daysData, setDaysData] = useState([]);
@@ -193,6 +194,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     if (!currentNarrative.trim()) return;
 
     setIsRefiningSingle(true);
+    setRefiningMode(targetMode);
     try {
       const rewritten = await refineSingleNarrative({
         narrative: currentNarrative,
@@ -213,6 +215,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
       showToast('Failed to refine row', 'error');
     } finally {
       setIsRefiningSingle(false);
+      setRefiningMode(null);
     }
   };
 
@@ -955,13 +958,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: 'rgba(99, 102, 241, 0.18)',
-                                        border: '1px solid rgba(99, 102, 241, 0.4)',
+                                        background: refiningMode === 'simple' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
+                                        border: refiningMode === 'simple' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
                                         color: '#FFF',
-                                        cursor: 'pointer',
+                                        cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
                                       }}
                                     >
-                                      ⚡ Simple & Direct
+                                      {refiningMode === 'simple' ? <Sparkles size={11} className="animate-spin" /> : <span>⚡</span>}
+                                      <span>Simple & Direct</span>
                                     </button>
 
                                     <button
@@ -973,13 +980,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: 'var(--surface-2)',
-                                        border: '1px solid var(--border-medium)',
-                                        color: 'var(--text-primary)',
-                                        cursor: 'pointer',
+                                        background: refiningMode === 'grammar' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
+                                        border: refiningMode === 'grammar' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        color: '#FFF',
+                                        cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
                                       }}
                                     >
-                                      ✏️ Fix Grammar Only
+                                      {refiningMode === 'grammar' ? <Sparkles size={11} className="animate-spin" /> : <span>✏️</span>}
+                                      <span>Fix Grammar Only</span>
                                     </button>
 
                                     <button
@@ -991,13 +1002,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: 'var(--surface-2)',
-                                        border: '1px solid var(--border-medium)',
-                                        color: 'var(--text-primary)',
-                                        cursor: 'pointer',
+                                        background: refiningMode === 'formal' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
+                                        border: refiningMode === 'formal' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        color: '#FFF',
+                                        cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
                                       }}
                                     >
-                                      🏛️ Formal Faculty
+                                      {refiningMode === 'formal' ? <Sparkles size={11} className="animate-spin" /> : <span>🏛️</span>}
+                                      <span>Formal Faculty</span>
                                     </button>
 
                                     <button
@@ -1009,13 +1024,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: 'var(--surface-2)',
-                                        border: '1px solid var(--border-medium)',
-                                        color: 'var(--text-primary)',
-                                        cursor: 'pointer',
+                                        background: refiningMode === 'shorten' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
+                                        border: refiningMode === 'shorten' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        color: '#FFF',
+                                        cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
                                       }}
                                     >
-                                      ✂️ Shorten Words
+                                      {refiningMode === 'shorten' ? <Sparkles size={11} className="animate-spin" /> : <span>✂️</span>}
+                                      <span>Shorten Words</span>
                                     </button>
                                   </div>
 
