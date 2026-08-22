@@ -17,13 +17,15 @@ export default function ReportPrintDocument({
         @media print {
           @page {
             size: auto;
-            margin: 10mm 12mm 15mm 12mm;
+            margin: 10mm 12mm 12mm 12mm;
           }
           body {
             background: #FFFFFF !important;
             color: #000000 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            font-size: 10pt;
+            line-height: 1.25;
           }
           .no-print {
             display: none !important;
@@ -32,12 +34,14 @@ export default function ReportPrintDocument({
             padding: 0 !important;
             width: 100% !important;
           }
-          .accomplishment-main-table {
+          thead {
+            display: table-header-group;
+          }
+          tr {
             page-break-inside: auto;
           }
           .accomplishment-row {
-            page-break-inside: avoid;
-            page-break-after: auto;
+            page-break-inside: auto;
           }
           .signatures-block {
             page-break-inside: avoid;
@@ -48,48 +52,50 @@ export default function ReportPrintDocument({
           width: 100%;
           border-collapse: collapse;
           border: 1.5px solid #000000;
-          margin-top: 15px;
-          margin-bottom: 25px;
+          margin-top: 10px;
+          margin-bottom: 15px;
         }
 
         .accomplishment-main-table th {
           border: 1px solid #000000;
-          padding: 8px 10px;
+          padding: 5px 8px;
           text-align: center;
           font-weight: bold;
-          font-size: 10.5pt;
+          font-size: 10pt;
           background-color: #F2F2F2;
           text-transform: uppercase;
         }
 
         .accomplishment-main-table td {
           border: 1px solid #000000;
-          padding: 8px 10px;
+          padding: 5px 8px;
           vertical-align: top;
-          font-size: 10pt;
+          font-size: 9.5pt;
+          line-height: 1.3;
         }
 
         .inner-class-table {
           width: 100%;
           border-collapse: collapse;
-          margin-top: 6px;
-          margin-bottom: 6px;
-          border: 1px solid #333333;
+          margin-top: 4px;
+          margin-bottom: 4px;
+          border: 1px solid #000000;
         }
 
         .inner-class-table th {
-          border: 1px solid #333333;
-          padding: 4px 6px;
+          border: 1px solid #000000;
+          padding: 3px 6px;
           text-align: left;
-          font-size: 9pt;
+          font-size: 8.5pt;
           font-weight: bold;
-          background-color: #FAFAFA;
+          background-color: #F8F8F8;
         }
 
         .inner-class-table td {
-          border: 1px solid #333333;
-          padding: 4px 6px;
-          font-size: 9pt;
+          border: 1px solid #000000;
+          padding: 3px 6px;
+          font-size: 8.5pt;
+          line-height: 1.2;
         }
       `}</style>
 
