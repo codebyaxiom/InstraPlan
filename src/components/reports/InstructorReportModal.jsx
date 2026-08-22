@@ -247,28 +247,41 @@ export default function InstructorReportModal({ isOpen, onClose }) {
 
   return (
     <>
-      {/* 1. Modal Overlay & Container for Interactive Editing */}
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        style={{
-          background: 'rgba(0, 0, 0, 0.75)',
-          backdropFilter: 'blur(8px)',
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) onClose();
-        }}
-      >
+      {/* 1. Modal Overlay & Container for Interactive Editing (Portaled to document.body) */}
+      {createPortal(
         <div
-          className="glass-panel flex flex-col w-full max-w-6xl animate-scale-up"
+          className="animate-fade-in"
           style={{
-            height: '92vh',
-            borderRadius: 'var(--radius-xl)',
-            border: '1px solid rgba(99, 102, 241, 0.3)',
-            overflow: 'hidden',
-            boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.7)',
-            background: 'var(--surface-1)',
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+            background: 'rgba(9, 11, 16, 0.85)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
           }}
         >
+          <div
+            className="glass-panel animate-scale-up"
+            style={{
+              width: '100%',
+              maxWidth: '1200px',
+              height: '92vh',
+              borderRadius: 'var(--radius-xl)',
+              border: '1px solid rgba(99, 102, 241, 0.3)',
+              overflow: 'hidden',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.7)',
+              background: 'var(--surface-1)',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
           {/* Header Bar */}
           <div
             className="flex items-center justify-between"
@@ -966,7 +979,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
             )}
           </div>
         </div>
-      </div>
+      </div>,
+      document.body
+    )}
 
       {/* 2. Isolated Print Portal Document mounted directly into #print-portal-root */}
       {createPortal(
