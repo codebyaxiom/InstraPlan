@@ -408,7 +408,10 @@ export async function refineSingleNarrative({
   styleMode = 'simple',
   customInstruction = '',
   apiKey = '',
+  signal = null,
 }) {
+  if (signal?.aborted) return narrative;
+
   const rawKey =
     apiKey ||
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) ||
@@ -458,9 +461,16 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
   }
 
   for (const item of candidateModels) {
+    if (signal?.aborted) return narrative;
+
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+      // Listen to external parent abort signal
+      if (signal) {
+        signal.addEventListener('abort', () => controller.abort(), { once: true });
+      }
 
       const response = await fetch(
         `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(
@@ -491,9 +501,12 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
         }
       }
     } catch (err) {
+      if (signal?.aborted) return narrative;
       // Proceed to next candidate or fallback
     }
   }
+
+  if (signal?.aborted) return narrative;
 
   // Fallback to smart offline cleaner if API call fails or times out
   return smartOfflineGrammarPolish(narrative, styleMode, customInstruction);

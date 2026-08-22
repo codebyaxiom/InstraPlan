@@ -7,7 +7,7 @@
  * ==============================================================================
  */
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -20,6 +20,8 @@ import {
   Edit3,
   Eye,
   CheckCircle,
+  Check,
+  Undo2,
   Wand2,
   ChevronDown,
   ArrowRight,
@@ -187,35 +189,59 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     [selectedYear, selectedMonth]
   );
 
-  // Single Row Grammarly-Style Refine
+  // Single Row Grammarly-Style Refine with Cancellation and Base Text Stability
+  const singleRefineAbortRef = useRef(null);
+
   const handleRefineSingle = async (dayIdx, accIdx, targetMode, userInstruction = '') => {
-    const currentNarrative = daysData[dayIdx]?.accomplishments[accIdx]?.narrative || '';
+    const rawNarrative = daysData[dayIdx]?.accomplishments[accIdx]?.narrative || '';
     const currentCategory = daysData[dayIdx]?.accomplishments[accIdx]?.category || 'STUDENT DEVELOPMENT';
-    if (!currentNarrative.trim()) return;
+    const baseNarrative = activeRowAssistant?.originalText || rawNarrative;
+    if (!baseNarrative.trim()) return;
+
+    // Abort any ongoing in-flight requests from previous fast clicks
+    if (singleRefineAbortRef.current) {
+      singleRefineAbortRef.current.abort();
+    }
+    const abortController = new AbortController();
+    singleRefineAbortRef.current = abortController;
 
     setIsRefiningSingle(true);
     setRefiningMode(targetMode);
     try {
       const rewritten = await refineSingleNarrative({
-        narrative: currentNarrative,
+        narrative: baseNarrative,
         category: currentCategory,
         styleMode: targetMode,
         customInstruction: userInstruction,
         apiKey: profile.geminiApiKey,
+        signal: abortController.signal,
       });
 
-      if (rewritten && rewritten.trim()) {
+      if (rewritten && rewritten.trim() && !abortController.signal.aborted) {
         handleUpdateNarrative(dayIdx, accIdx, rewritten);
-        setActiveRowAssistant(null);
-        setCustomPrompt('');
-        showToast('Narrative polished with AI!', 'success', 'AI Assistant');
+        setActiveRowAssistant((prev) =>
+          prev ? { ...prev, activeStyle: targetMode } : null
+        );
+        showToast(`Polished in ${targetMode} style!`, 'success', 'AI Assistant');
       }
     } catch (err) {
-      console.error('Error refining single row:', err);
-      showToast('Failed to refine row', 'error');
+      if (err.name !== 'AbortError') {
+        console.error('Error refining single row:', err);
+        showToast('Failed to refine row', 'error');
+      }
     } finally {
-      setIsRefiningSingle(false);
-      setRefiningMode(null);
+      if (!abortController.signal.aborted) {
+        setIsRefiningSingle(false);
+        setRefiningMode(null);
+      }
+    }
+  };
+
+  const handleRevertOriginal = (dayIdx, accIdx) => {
+    if (activeRowAssistant?.originalText) {
+      handleUpdateNarrative(dayIdx, accIdx, activeRowAssistant.originalText);
+      setActiveRowAssistant((prev) => (prev ? { ...prev, activeStyle: null } : null));
+      showToast('Restored original draft', 'info');
     }
   };
 
@@ -876,9 +902,18 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                   {/* Inline Grammarly-Style AI Assistant Trigger */}
                                   <button
                                     type="button"
-                                    onClick={() =>
-                                      setActiveRowAssistant(isAssistantOpen ? null : { dayIdx: dIdx, accIdx: aIdx })
-                                    }
+                                    onClick={() => {
+                                      if (isAssistantOpen) {
+                                        setActiveRowAssistant(null);
+                                      } else {
+                                        setActiveRowAssistant({
+                                          dayIdx: dIdx,
+                                          accIdx: aIdx,
+                                          originalText: acc.narrative || '',
+                                          activeStyle: null,
+                                        });
+                                      }
+                                    }}
                                     className="btn btn-ghost flex items-center gap-1"
                                     style={{
                                       padding: '2px 8px',
@@ -942,13 +977,25 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         {profile.geminiApiKey ? '🟢 Gemini Live AI' : '⚡ Built-in Engine'}
                                       </span>
                                     </div>
-                                    <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
-                                      {isRefiningSingle ? '✨ Polishing with AI...' : 'Click any style below for 1-click rewrite'}
-                                    </span>
+
+                                    <div className="flex items-center gap-2">
+                                      <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                                        {isRefiningSingle ? '✨ Polishing...' : 'Click any style to preview'}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setActiveRowAssistant(null)}
+                                        className="btn btn-ghost flex items-center gap-1"
+                                        style={{ padding: '2px 6px', fontSize: '10px', color: 'var(--text-secondary)' }}
+                                      >
+                                        <Check size={11} />
+                                        <span>Done</span>
+                                      </button>
+                                    </div>
                                   </div>
 
                                   {/* Quick 1-Click Action Chips */}
-                                  <div className="flex flex-wrap gap-1.5" style={{ marginBottom: '10px' }}>
+                                  <div className="flex flex-wrap items-center gap-1.5" style={{ marginBottom: '10px' }}>
                                     <button
                                       type="button"
                                       onClick={() => handleRefineSingle(dIdx, aIdx, 'simple')}
@@ -958,8 +1005,14 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: refiningMode === 'simple' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
-                                        border: refiningMode === 'simple' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        background:
+                                          activeRowAssistant?.activeStyle === 'simple' || refiningMode === 'simple'
+                                            ? 'rgba(99, 102, 241, 0.35)'
+                                            : 'var(--surface-2)',
+                                        border:
+                                          activeRowAssistant?.activeStyle === 'simple' || refiningMode === 'simple'
+                                            ? '1px solid var(--role-instructor)'
+                                            : '1px solid var(--border-medium)',
                                         color: '#FFF',
                                         cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
                                         display: 'flex',
@@ -980,8 +1033,14 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: refiningMode === 'grammar' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
-                                        border: refiningMode === 'grammar' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        background:
+                                          activeRowAssistant?.activeStyle === 'grammar' || refiningMode === 'grammar'
+                                            ? 'rgba(99, 102, 241, 0.35)'
+                                            : 'var(--surface-2)',
+                                        border:
+                                          activeRowAssistant?.activeStyle === 'grammar' || refiningMode === 'grammar'
+                                            ? '1px solid var(--role-instructor)'
+                                            : '1px solid var(--border-medium)',
                                         color: '#FFF',
                                         cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
                                         display: 'flex',
@@ -1002,8 +1061,14 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: refiningMode === 'formal' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
-                                        border: refiningMode === 'formal' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        background:
+                                          activeRowAssistant?.activeStyle === 'formal' || refiningMode === 'formal'
+                                            ? 'rgba(99, 102, 241, 0.35)'
+                                            : 'var(--surface-2)',
+                                        border:
+                                          activeRowAssistant?.activeStyle === 'formal' || refiningMode === 'formal'
+                                            ? '1px solid var(--role-instructor)'
+                                            : '1px solid var(--border-medium)',
                                         color: '#FFF',
                                         cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
                                         display: 'flex',
@@ -1024,8 +1089,14 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                         fontSize: '11px',
                                         fontWeight: 700,
                                         borderRadius: 'var(--radius-sm)',
-                                        background: refiningMode === 'shorten' ? 'rgba(99, 102, 241, 0.35)' : 'var(--surface-2)',
-                                        border: refiningMode === 'shorten' ? '1px solid var(--role-instructor)' : '1px solid var(--border-medium)',
+                                        background:
+                                          activeRowAssistant?.activeStyle === 'shorten' || refiningMode === 'shorten'
+                                            ? 'rgba(99, 102, 241, 0.35)'
+                                            : 'var(--surface-2)',
+                                        border:
+                                          activeRowAssistant?.activeStyle === 'shorten' || refiningMode === 'shorten'
+                                            ? '1px solid var(--role-instructor)'
+                                            : '1px solid var(--border-medium)',
                                         color: '#FFF',
                                         cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
                                         display: 'flex',
@@ -1036,6 +1107,32 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                                       {refiningMode === 'shorten' ? <Sparkles size={11} className="animate-spin" /> : <span>✂️</span>}
                                       <span>Shorten Words</span>
                                     </button>
+
+                                    {/* Revert to Original Draft Button */}
+                                    {activeRowAssistant?.originalText && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRevertOriginal(dIdx, aIdx)}
+                                        disabled={isRefiningSingle}
+                                        style={{
+                                          padding: '5px 10px',
+                                          fontSize: '11px',
+                                          fontWeight: 600,
+                                          borderRadius: 'var(--radius-sm)',
+                                          background: 'transparent',
+                                          border: '1px dashed var(--border-medium)',
+                                          color: 'var(--text-muted)',
+                                          cursor: isRefiningSingle ? 'not-allowed' : 'pointer',
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                          gap: '4px',
+                                        }}
+                                        title="Revert back to your original unedited text"
+                                      >
+                                        <Undo2 size={11} />
+                                        <span>Original</span>
+                                      </button>
+                                    )}
                                   </div>
 
                                   {/* Optional Custom Prompt / Instruction Box */}
