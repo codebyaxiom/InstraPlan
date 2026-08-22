@@ -143,6 +143,26 @@ export default function ReportPrintDocument({
 
           .accomplishment-main-table {
             page-break-inside: auto;
+            border-collapse: collapse !important;
+            border: 1.5px solid #000000 !important;
+          }
+
+          .accomplishment-main-table thead {
+            display: table-header-group !important;
+          }
+
+          .accomplishment-main-table tfoot {
+            display: table-footer-group !important;
+          }
+
+          .accomplishment-main-table tfoot td {
+            height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            border-top: 1.5px solid #000000 !important;
+            line-height: 0 !important;
+            font-size: 0 !important;
           }
 
           .accomplishment-row {
@@ -335,6 +355,22 @@ export default function ReportPrintDocument({
                     <th style={{ width: '15%' }}>REMARKS</th>
                   </tr>
                 </thead>
+                <tfoot>
+                  <tr>
+                    <td
+                      colSpan={3}
+                      style={{
+                        height: '0px',
+                        padding: '0',
+                        margin: '0',
+                        border: 'none',
+                        borderTop: '1.5px solid #000000',
+                        lineHeight: '0',
+                        fontSize: '0',
+                      }}
+                    />
+                  </tr>
+                </tfoot>
                 <tbody>
                   {daysData && daysData.length > 0 ? (
                     daysData.map((day) => (
