@@ -1,13 +1,16 @@
 {
-  "0": "Community 0",
-  "1": "Community 1",
-  "2": "Community 2",
-  "3": "Community 3",
-  "4": "Community 4",
-  "5": "Community 5",
-  "6": "Community 6",
-  "7": "Community 7",
-  "8": "Community 8",
-  "9": "Community 9",
-  "10": "Community 10"
+  "version": 1,
+  "labels": {
+    "0": "Backend REST API Routes & DB Pool",
+    "1": "AI Accomplishment Report & Narrative Refinement",
+    "2": "Academic Schedule Cards & Timetable Views",
+    "3": "App Shell, Navigation & Entity Forms",
+    "4": "Official QSU Letterhead & Master Print Engine",
+    "5": "Modal System & Academic Calendar Timeline",
+    "6": "Global State Management, Context & Reducers",
+    "7": "Universal API Client & Local Storage Cache",
+    "8": "Express Server Bootstrap & DB Seeder",
+    "9": "MySQL Relational Database Schema",
+    "10": "Supabase Cloud PostgreSQL Schema"
+  }
 }

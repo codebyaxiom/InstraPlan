@@ -2,7 +2,7 @@
   "schema": "graphify_workspace_manifest_v1",
   "schema_version": 1,
   "contract": "workspace-bundle-contract-v1",
-  "generated_at": "2026-08-22T16:18:01.463Z",
+  "generated_at": "2026-08-22T16:22:21.559Z",
   "graph_hash": null,
   "present_count": 4,
   "artifacts": [
@@ -20,8 +20,8 @@
       "path": "graph.json",
       "schema": null,
       "present": true,
-      "sha256": "93dcb3bb500457883f3f2005b0824bed82f174dc4dc5fa45f5618285c1604208",
-      "size_bytes": 322709,
+      "sha256": "6bb210ce872a0978e93e6c1b45bf5b860c6a74b56b51d676b1334f1ba34afece",
+      "size_bytes": 323309,
       "role": "graph"
     },
     {

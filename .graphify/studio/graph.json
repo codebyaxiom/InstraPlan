@@ -7323,5 +7323,18 @@
       "confidence_score": 1
     }
   ],
-  "hyperedges": []
+  "hyperedges": [],
+  "community_labels": {
+    "0": "Backend REST API Routes & DB Pool",
+    "1": "AI Accomplishment Report & Narrative Refinement",
+    "2": "Academic Schedule Cards & Timetable Views",
+    "3": "App Shell, Navigation & Entity Forms",
+    "4": "Official QSU Letterhead & Master Print Engine",
+    "5": "Modal System & Academic Calendar Timeline",
+    "6": "Global State Management, Context & Reducers",
+    "7": "Universal API Client & Local Storage Cache",
+    "8": "Express Server Bootstrap & DB Seeder",
+    "9": "MySQL Relational Database Schema",
+    "10": "Supabase Cloud PostgreSQL Schema"
+  }
 }
