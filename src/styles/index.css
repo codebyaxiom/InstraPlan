@@ -259,3 +259,63 @@ input, textarea, select {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--surface-hover);
 }
+
+/* ==============================================================================
+   Print Isolation Stylesheet — Zero App Shell Leakage
+   ============================================================================== */
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Completely suppress all web application chrome, layouts, and sidebars */
+  #root,
+  .app-shell,
+  aside,
+  header,
+  nav,
+  main,
+  footer,
+  .status-bar,
+  .mobile-only,
+  .modal-overlay,
+  .no-print,
+  .toast-container {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  /* Display ONLY the print document */
+  .print-only-container,
+  #print-portal-root {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .print-only-container *,
+  #print-portal-root * {
+    visibility: visible !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 12mm 12mm;
+  }
+}
+

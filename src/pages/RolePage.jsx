@@ -13,6 +13,7 @@ import {
   ListTodo,
   Folder,
   X,
+  FileText,
 } from 'lucide-react';
 
 export default function RolePage({
@@ -21,6 +22,7 @@ export default function RolePage({
   onEditProject,
   onEditTask,
   onSelectTask,
+  onOpenAccomplishmentReport,
 }) {
   const { roles, projects, tasks, ui, selectProject } = useAppContext();
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'projects' | 'tasks'
@@ -67,6 +69,8 @@ export default function RolePage({
   };
 
   const roleColor = isAllRoles ? 'var(--role-instructor)' : (selectedRole?.color || 'var(--role-instructor)');
+
+  const isInstructorRole = selectedRole?.name?.toLowerCase().includes('instructor') || selectedRole?.id === 'role-1';
 
   return (
     <div className="flex flex-col gap-6 w-full animate-fade-in">
@@ -123,9 +127,9 @@ export default function RolePage({
             </div>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="flex items-center gap-3 stats-card-mobile">
-            <div className="surface-card flex items-center justify-around gap-3 w-full" style={{ padding: '0.5rem 1rem' }}>
+          {/* Quick Metrics & Actions Bar */}
+          <div className="flex items-center gap-3 stats-card-mobile flex-wrap">
+            <div className="surface-card flex items-center justify-around gap-3" style={{ padding: '0.5rem 1rem' }}>
               <div className="flex flex-col items-center">
                 <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Projects</span>
                 <span style={{ fontSize: 'var(--text-base)', fontWeight: 800 }}>{visibleProjects.length}</span>
@@ -143,6 +147,29 @@ export default function RolePage({
                 </span>
               </div>
             </div>
+
+            {/* Instructor-Only Accomplishment Report Action */}
+            {isInstructorRole && onOpenAccomplishmentReport && (
+              <button
+                onClick={onOpenAccomplishmentReport}
+                className="btn flex items-center gap-1.5"
+                style={{
+                  padding: '0.55rem 1rem',
+                  fontSize: 'var(--text-xs)',
+                  fontWeight: 700,
+                  background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(79, 70, 229, 0.15))',
+                  color: '#FFF',
+                  border: '1px solid rgba(99, 102, 241, 0.5)',
+                  boxShadow: '0 4px 14px rgba(99, 102, 241, 0.25)',
+                  borderRadius: 'var(--radius-md)',
+                  cursor: 'pointer',
+                  transition: 'all var(--transition-fast)',
+                }}
+              >
+                <FileText size={15} color="var(--role-instructor)" />
+                <span>Accomplishment Report</span>
+              </button>
+            )}
           </div>
         </div>
       </section>
