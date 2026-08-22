@@ -261,9 +261,43 @@ input, textarea, select {
 }
 
 /* ==============================================================================
-   Print Isolation Stylesheet — Zero App Shell Leakage
+   Print Isolation & Document Export Engine
+   Ensures 100% clean white paper output without dark app shell or modal bleed
    ============================================================================== */
+.print-only-container,
+#print-portal-root {
+  display: none;
+}
+
 @media print {
+  /* 1. Hide every single element in document.body EXCEPT #print-portal-root */
+  body > *:not(#print-portal-root) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #root,
+  .animate-fade-in,
+  .glass-panel,
+  .modal-overlay,
+  .app-shell,
+  aside,
+  header,
+  nav,
+  main,
+  footer,
+  .no-print,
+  .toast-container {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* 2. Display ONLY the clean printable document */
   html, body {
     background: #FFFFFF !important;
     color: #000000 !important;
@@ -272,32 +306,13 @@ input, textarea, select {
     width: 100% !important;
     height: auto !important;
     overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-  /* Completely suppress all web application chrome, layouts, and sidebars */
-  #root,
-  .app-shell,
-  aside,
-  header,
-  nav,
-  main,
-  footer,
-  .status-bar,
-  .mobile-only,
-  .modal-overlay,
-  .no-print,
-  .toast-container {
-    display: none !important;
-    visibility: hidden !important;
-    height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-  }
-
-  /* Display ONLY the print document */
+  #print-portal-root,
   .print-only-container,
-  #print-portal-root {
+  #instraplan-printable-document {
     display: block !important;
     visibility: visible !important;
     position: static !important;
@@ -308,14 +323,16 @@ input, textarea, select {
     color: #000000 !important;
   }
 
-  .print-only-container *,
   #print-portal-root * {
     visibility: visible !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
   }
 
   @page {
-    size: A4 portrait;
-    margin: 10mm 12mm 12mm 12mm;
+    size: auto; /* Adapts seamlessly to A4, Folio (8.5x13 in), or Letter */
+    margin: 10mm 12mm 15mm 12mm;
   }
 }
 

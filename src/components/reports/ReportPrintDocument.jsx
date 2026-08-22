@@ -16,8 +16,8 @@ export default function ReportPrintDocument({
       <style>{`
         @media print {
           @page {
-            size: A4 portrait;
-            margin: 12mm 12mm 15mm 12mm;
+            size: auto;
+            margin: 10mm 12mm 15mm 12mm;
           }
           body {
             background: #FFFFFF !important;
