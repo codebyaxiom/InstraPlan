@@ -65,6 +65,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
   const [customPrompt, setCustomPrompt] = useState('');
   const [isRefiningSingle, setIsRefiningSingle] = useState(false);
   const [refiningMode, setRefiningMode] = useState(null); // 'simple' | 'grammar' | 'formal' | 'shorten' | 'custom' | null
+  const [includeLetterhead, setIncludeLetterhead] = useState(true);
 
   // Report Data state
   const [daysData, setDaysData] = useState([]);
@@ -762,6 +763,26 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                   <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine All'}</span>
                 </button>
 
+                {/* QSU University Letterhead Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setIncludeLetterhead(!includeLetterhead)}
+                  className="btn btn-ghost flex items-center gap-1.5"
+                  style={{
+                    padding: '0.45rem 0.85rem',
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 700,
+                    borderRadius: 'var(--radius-md)',
+                    background: includeLetterhead ? 'rgba(16, 185, 129, 0.15)' : 'var(--surface-2)',
+                    border: includeLetterhead ? '1px solid var(--color-success)' : '1px solid var(--border-medium)',
+                    color: includeLetterhead ? 'var(--color-success)' : 'var(--text-muted)',
+                  }}
+                  title="Toggle official Quirino State University (QSU) letterhead banner, seal, and footer"
+                >
+                  <span>🏛️</span>
+                  <span>QSU Letterhead: {includeLetterhead ? 'ON' : 'OFF'}</span>
+                </button>
+
                 {/* Print / Export Button */}
                 <button
                   onClick={handlePrint}
@@ -792,6 +813,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                     facultyProfile={profile}
                     periodCovered={periodCovered}
                     daysData={daysData}
+                    includeLetterhead={includeLetterhead}
                   />
                 </div>
               ) : (
@@ -1336,6 +1358,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
             facultyProfile={profile}
             periodCovered={periodCovered}
             daysData={daysData}
+            includeLetterhead={includeLetterhead}
           />
         </div>,
         document.getElementById('print-portal-root') || document.body

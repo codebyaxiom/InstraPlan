@@ -9,6 +9,7 @@ export default function ReportPrintDocument({
   facultyProfile,
   periodCovered,
   daysData = [],
+  includeLetterhead = true,
 }) {
   return (
     <div className="report-print-container" style={{ background: '#FFFFFF', color: '#000000', padding: '20px', fontFamily: 'Arial, "Helvetica Neue", sans-serif', fontSize: '11pt', lineHeight: 1.4 }}>
@@ -17,7 +18,7 @@ export default function ReportPrintDocument({
         @media print {
           @page {
             size: auto;
-            margin: 8mm 12mm 12mm 12mm;
+            margin: 6mm 12mm 10mm 12mm;
           }
           body {
             background: #FFFFFF !important;
@@ -53,6 +54,10 @@ export default function ReportPrintDocument({
             break-inside: avoid !important;
           }
           .signatures-block {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+          }
+          .official-footer-block {
             page-break-inside: avoid !important;
             break-inside: avoid !important;
           }
@@ -109,19 +114,40 @@ export default function ReportPrintDocument({
         }
       `}</style>
 
+      {/* 0. Official University Letterhead Banner & College Seal */}
+      {includeLetterhead && (
+        <div style={{ marginBottom: '10px' }}>
+          <img
+            src="/brand/header_banner.png"
+            alt="Quirino State University"
+            style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '6px' }}
+          />
+          <div style={{ textAlign: 'center', marginBottom: '6px' }}>
+            <img
+              src="/brand/image2.png"
+              alt="College of Information Technology and Computing Sciences"
+              style={{ width: '54px', height: 'auto', margin: '0 auto 3px auto', display: 'block' }}
+            />
+            <div style={{ fontWeight: 'bold', fontSize: '10.5pt', color: '#0B6623', letterSpacing: '0.04em' }}>
+              {facultyProfile?.department || 'BACHELOR OF SCIENCE IN COMPUTER SCIENCE'}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 1. Header Block */}
-      <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-        <h1 style={{ fontSize: '14pt', fontWeight: 'bold', margin: '0 0 14px 0', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+      <div style={{ textAlign: 'center', marginBottom: '14px' }}>
+        <h1 style={{ fontSize: '13pt', fontWeight: 'bold', margin: '0 0 10px 0', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
           ACCOMPLISHMENT REPORT
         </h1>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontSize: '10.5pt', marginTop: '6px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontSize: '10pt', marginTop: '4px' }}>
           <div style={{ textAlign: 'left' }}>
             <div>
               <span style={{ fontWeight: 'bold' }}>Name: </span>
               <span style={{ textTransform: 'uppercase' }}>{facultyProfile?.facultyName || 'JERALD C. PALECPEC'}</span>
             </div>
-            <div style={{ marginTop: '3px' }}>
+            <div style={{ marginTop: '2px' }}>
               <span style={{ fontWeight: 'bold' }}>Department: </span>
               <span style={{ textTransform: 'uppercase' }}>{facultyProfile?.department || 'BACHELOR OF SCIENCE IN COMPUTER SCIENCE'}</span>
             </div>
@@ -218,29 +244,57 @@ export default function ReportPrintDocument({
       </table>
 
       {/* 3. Signatures Block */}
-      <div className="signatures-block" style={{ marginTop: '30px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontSize: '10.5pt' }}>
+      <div className="signatures-block" style={{ marginTop: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontSize: '10pt' }}>
         {/* Prepared by */}
         <div style={{ width: '45%' }}>
-          <div style={{ marginBottom: '35px' }}>Prepared by:</div>
+          <div style={{ marginBottom: '30px' }}>Prepared by:</div>
           <div style={{ fontWeight: 'bold', textTransform: 'uppercase', textDecoration: 'underline' }}>
             {facultyProfile?.facultyName || 'JERALD C. PALECPEC'}
           </div>
-          <div style={{ fontSize: '9.5pt', color: '#333333' }}>
+          <div style={{ fontSize: '9pt', color: '#333333' }}>
             {facultyProfile?.designation || 'Instructor'}
           </div>
         </div>
 
         {/* Noted by */}
         <div style={{ width: '45%' }}>
-          <div style={{ marginBottom: '35px' }}>Noted:</div>
+          <div style={{ marginBottom: '30px' }}>Noted:</div>
           <div style={{ fontWeight: 'bold', textTransform: 'uppercase', textDecoration: 'underline' }}>
             {facultyProfile?.programChairName || 'MELIDIOSSA V. PAGUDPUD, DIT'}
           </div>
-          <div style={{ fontSize: '9.5pt', color: '#333333' }}>
+          <div style={{ fontSize: '9pt', color: '#333333' }}>
             {facultyProfile?.programChairTitle || 'BSCS, Program Chair'}
           </div>
         </div>
       </div>
+
+      {/* 4. Official University Footer Banner & Contact Info */}
+      {includeLetterhead && (
+        <div className="official-footer-block" style={{ marginTop: '20px' }}>
+          <img
+            src="/brand/footer_banner.png"
+            alt="Quirino State University Acculturizing Innovation"
+            style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '4px' }}
+          />
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              background: '#0B6623',
+              color: '#FFFFFF',
+              padding: '4px 14px',
+              fontSize: '8pt',
+              fontWeight: 600,
+              borderRadius: '2px',
+            }}
+          >
+            <span>🌐 www.qsu.edu.ph</span>
+            <span>✉️ info@qsu.edu.ph</span>
+            <span>📞 09539041335</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
