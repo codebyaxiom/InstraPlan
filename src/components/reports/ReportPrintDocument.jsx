@@ -12,7 +12,17 @@ export default function ReportPrintDocument({
   includeLetterhead = true,
 }) {
   return (
-    <div className="report-print-container" style={{ background: '#FFFFFF', color: '#000000', padding: '20px', fontFamily: 'Arial, "Helvetica Neue", sans-serif', fontSize: '11pt', lineHeight: 1.4 }}>
+    <div
+      className="report-print-container"
+      style={{
+        background: '#FFFFFF',
+        color: '#000000',
+        padding: '24px 20px',
+        fontFamily: '"Bookman Old Style", Georgia, "Times New Roman", serif',
+        fontSize: '10pt',
+        lineHeight: 1.3,
+      }}
+    >
       {/* Print Stylesheet injection */}
       <style>{`
         @media print {
@@ -25,6 +35,7 @@ export default function ReportPrintDocument({
             color: #000000 !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+            font-family: "Bookman Old Style", Georgia, "Times New Roman", serif !important;
             font-size: 9.5pt;
             line-height: 1.25;
           }
@@ -34,6 +45,7 @@ export default function ReportPrintDocument({
           .report-print-container {
             padding: 0 !important;
             width: 100% !important;
+            font-family: "Bookman Old Style", Georgia, "Times New Roman", serif !important;
           }
           thead {
             display: table-header-group;
@@ -67,39 +79,43 @@ export default function ReportPrintDocument({
           width: 100%;
           border-collapse: collapse;
           border: 1.5px solid #000000;
-          margin-top: 8px;
-          margin-bottom: 12px;
+          margin-top: 10px;
+          margin-bottom: 14px;
+          font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
         }
 
         .accomplishment-main-table th {
           border: 1px solid #000000;
-          padding: 4px 6px;
+          padding: 6px 8px;
           text-align: center;
           font-weight: bold;
           font-size: 9.5pt;
           background-color: #F2F2F2;
           text-transform: uppercase;
+          font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
         }
 
         .accomplishment-main-table td {
           border: 1px solid #000000 !important;
-          padding: 4px 6px;
+          padding: 5px 8px;
           vertical-align: top;
           font-size: 9pt;
           line-height: 1.25;
+          font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
         }
 
         .inner-class-table {
           width: 100%;
           border-collapse: collapse;
-          margin-top: 3px;
-          margin-bottom: 3px;
+          margin-top: 4px;
+          margin-bottom: 4px;
           border: 1px solid #000000;
+          font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
         }
 
         .inner-class-table th {
           border: 1px solid #000000;
-          padding: 2px 5px;
+          padding: 3px 6px;
           text-align: left;
           font-size: 8pt;
           font-weight: bold;
@@ -108,7 +124,7 @@ export default function ReportPrintDocument({
 
         .inner-class-table td {
           border: 1px solid #000000;
-          padding: 2px 5px;
+          padding: 3px 6px;
           font-size: 8pt;
           line-height: 1.15;
         }
