@@ -61,9 +61,21 @@ export default function ReportPrintDocument({
             left: 0 !important;
             right: 0 !important;
             width: 100% !important;
-            height: 38mm !important;
+            height: 34mm !important;
+            max-height: 34mm !important;
+            overflow: hidden !important;
             z-index: 1000 !important;
             background: #FFFFFF !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+          }
+
+          .official-fixed-header img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
             display: block !important;
           }
 
@@ -74,9 +86,21 @@ export default function ReportPrintDocument({
             left: 0 !important;
             right: 0 !important;
             width: 100% !important;
-            height: 25mm !important;
+            height: 22mm !important;
+            max-height: 22mm !important;
+            overflow: hidden !important;
             z-index: 1000 !important;
             background: #FFFFFF !important;
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+          }
+
+          .official-fixed-footer img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
             display: block !important;
           }
 
