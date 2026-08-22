@@ -37,11 +37,13 @@ export default function ReportPrintDocument({
           thead {
             display: table-header-group;
           }
-          tr {
+          .accomplishment-main-table {
             page-break-inside: auto;
           }
           .accomplishment-row {
-            page-break-inside: auto;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            -webkit-column-break-inside: avoid !important;
           }
           .signatures-block {
             page-break-inside: avoid;
@@ -67,7 +69,8 @@ export default function ReportPrintDocument({
         }
 
         .accomplishment-main-table td {
-          border: 1px solid #000000;
+          border: 1px solid #000000 !important;
+          border-bottom: 1px solid #000000 !important;
           padding: 5px 8px;
           vertical-align: top;
           font-size: 9.5pt;
