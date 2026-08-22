@@ -1,0 +1,5261 @@
+{
+  "nodes": [
+    {
+      "id": "server_db",
+      "label": "db.js",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_db_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "server_db_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L8"
+    },
+    {
+      "id": "server_db_dbconfig",
+      "label": "dbConfig",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L12"
+    },
+    {
+      "id": "server_db_initdatabase",
+      "label": "initDatabase()",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L26"
+    },
+    {
+      "id": "server_db_seeddefaultdata",
+      "label": "seedDefaultData()",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L71"
+    },
+    {
+      "id": "server_db_getpool",
+      "label": "getPool()",
+      "file_type": "code",
+      "source_file": "server/db.js",
+      "source_location": "L150"
+    },
+    {
+      "id": "server_index",
+      "label": "index.js",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_index_filename",
+      "label": "__filename",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L14"
+    },
+    {
+      "id": "server_index_dirname",
+      "label": "__dirname",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L15"
+    },
+    {
+      "id": "server_index_app",
+      "label": "app",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L19"
+    },
+    {
+      "id": "server_index_startserver",
+      "label": "startServer()",
+      "file_type": "code",
+      "source_file": "server/index.js",
+      "source_location": "L54"
+    },
+    {
+      "id": "routes_projects",
+      "label": "projects.js",
+      "file_type": "code",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "routes_projects_router",
+      "label": "router",
+      "file_type": "code",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "routes_roles",
+      "label": "roles.js",
+      "file_type": "code",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "routes_roles_router",
+      "label": "router",
+      "file_type": "code",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "routes_schedule",
+      "label": "schedule.js",
+      "file_type": "code",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "routes_schedule_router",
+      "label": "router",
+      "file_type": "code",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "routes_subtasks",
+      "label": "subtasks.js",
+      "file_type": "code",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "routes_subtasks_router",
+      "label": "router",
+      "file_type": "code",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "routes_tasks",
+      "label": "tasks.js",
+      "file_type": "code",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "routes_tasks_router",
+      "label": "router",
+      "file_type": "code",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "server_schema",
+      "label": "schema.sql",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_schema_roles",
+      "label": "roles",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L9"
+    },
+    {
+      "id": "server_schema_projects",
+      "label": "projects",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L20"
+    },
+    {
+      "id": "server_schema_tasks",
+      "label": "tasks",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L34"
+    },
+    {
+      "id": "server_schema_subtasks",
+      "label": "subtasks",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L54"
+    },
+    {
+      "id": "server_schema_schedule",
+      "label": "schedule",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L66"
+    },
+    {
+      "id": "server_schema_reminders",
+      "label": "reminders",
+      "file_type": "code",
+      "source_file": "server/schema.sql",
+      "source_location": "L84"
+    },
+    {
+      "id": "server_supabase_schema",
+      "label": "supabase_schema.sql",
+      "file_type": "code",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L1"
+    },
+    {
+      "id": "server_supabase_schema_public_roles",
+      "label": "public.roles",
+      "file_type": "code",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L7"
+    },
+    {
+      "id": "server_supabase_schema_public_projects",
+      "label": "public.projects",
+      "file_type": "code",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L18"
+    },
+    {
+      "id": "server_supabase_schema_public_tasks",
+      "label": "public.tasks",
+      "file_type": "code",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L31"
+    },
+    {
+      "id": "server_supabase_schema_public_subtasks",
+      "label": "public.subtasks",
+      "file_type": "code",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L47"
+    },
+    {
+      "id": "server_supabase_schema_public_schedule",
+      "label": "public.schedule",
+      "file_type": "code",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L57"
+    },
+    {
+      "id": "src_app",
+      "label": "App.jsx",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_app_mainapp",
+      "label": "MainApp()",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L16"
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "src/App.jsx",
+      "source_location": "L171"
+    },
+    {
+      "id": "layout_appshell",
+      "label": "AppShell.jsx",
+      "file_type": "code",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "layout_appshell_appshell",
+      "label": "AppShell()",
+      "file_type": "code",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "layout_header",
+      "label": "Header.jsx",
+      "file_type": "code",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "layout_header_header",
+      "label": "Header()",
+      "file_type": "code",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L17"
+    },
+    {
+      "id": "layout_mobilenavbar",
+      "label": "MobileNavBar.jsx",
+      "file_type": "code",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "layout_mobilenavbar_mobilenavbar",
+      "label": "MobileNavBar()",
+      "file_type": "code",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "layout_sidebar",
+      "label": "Sidebar.jsx",
+      "file_type": "code",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "layout_sidebar_sidebar",
+      "label": "Sidebar()",
+      "file_type": "code",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L16"
+    },
+    {
+      "id": "layout_statusbar",
+      "label": "StatusBar.jsx",
+      "file_type": "code",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "layout_statusbar_statusbar",
+      "label": "StatusBar()",
+      "file_type": "code",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "projects_projectcard",
+      "label": "ProjectCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "projects_projectcard_projectcard",
+      "label": "ProjectCard()",
+      "file_type": "code",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L16"
+    },
+    {
+      "id": "projects_projectform",
+      "label": "ProjectForm.jsx",
+      "file_type": "code",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "projects_projectform_projectform",
+      "label": "ProjectForm()",
+      "file_type": "code",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "projects_projectlist",
+      "label": "ProjectList.jsx",
+      "file_type": "code",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "projects_projectlist_projectlist",
+      "label": "ProjectList()",
+      "file_type": "code",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "reports_instructorreportmodal",
+      "label": "InstructorReportModal.jsx",
+      "file_type": "code",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "reports_instructorreportmodal_instructorreportmodal",
+      "label": "InstructorReportModal()",
+      "file_type": "code",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L51"
+    },
+    {
+      "id": "reports_reportprintdocument",
+      "label": "ReportPrintDocument.jsx",
+      "file_type": "code",
+      "source_file": "src/components/reports/ReportPrintDocument.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "reports_reportprintdocument_reportprintdocument",
+      "label": "ReportPrintDocument()",
+      "file_type": "code",
+      "source_file": "src/components/reports/ReportPrintDocument.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "roles_rolemanager",
+      "label": "RoleManager.jsx",
+      "file_type": "code",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "roles_rolemanager_icon_options",
+      "label": "ICON_OPTIONS",
+      "file_type": "code",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L23"
+    },
+    {
+      "id": "roles_rolemanager_color_presets",
+      "label": "COLOR_PRESETS",
+      "file_type": "code",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L34"
+    },
+    {
+      "id": "roles_rolemanager_rolemanager",
+      "label": "RoleManager()",
+      "file_type": "code",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L45"
+    },
+    {
+      "id": "roles_rolenavitem",
+      "label": "RoleNavItem.jsx",
+      "file_type": "code",
+      "source_file": "src/components/roles/RoleNavItem.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "roles_rolenavitem_rolenavitem",
+      "label": "RoleNavItem()",
+      "file_type": "code",
+      "source_file": "src/components/roles/RoleNavItem.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "schedule_schedulecard",
+      "label": "ScheduleCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "schedule_schedulecard_schedulecard",
+      "label": "ScheduleCard()",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "schedule_scheduleform",
+      "label": "ScheduleForm.jsx",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "schedule_scheduleform_days_of_week",
+      "label": "DAYS_OF_WEEK",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "schedule_scheduleform_scheduleform",
+      "label": "ScheduleForm()",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L17"
+    },
+    {
+      "id": "schedule_schedulelist",
+      "label": "ScheduleList.jsx",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "schedule_schedulelist_days_of_week",
+      "label": "DAYS_OF_WEEK",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L8"
+    },
+    {
+      "id": "schedule_schedulelist_schedulelist",
+      "label": "ScheduleList()",
+      "file_type": "code",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L18"
+    },
+    {
+      "id": "schedule_upnextchip",
+      "label": "UpNextChip.jsx",
+      "file_type": "code",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "schedule_upnextchip_upnextchip",
+      "label": "UpNextChip()",
+      "file_type": "code",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "schedule_weeklygrid",
+      "label": "WeeklyGrid.jsx",
+      "file_type": "code",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "schedule_weeklygrid_days",
+      "label": "DAYS",
+      "file_type": "code",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "schedule_weeklygrid_weeklygrid",
+      "label": "WeeklyGrid()",
+      "file_type": "code",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L23"
+    },
+    {
+      "id": "tasks_subtaskitem",
+      "label": "SubtaskItem.jsx",
+      "file_type": "code",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "tasks_subtaskitem_subtaskitem",
+      "label": "SubtaskItem()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "tasks_subtasklist",
+      "label": "SubtaskList.jsx",
+      "file_type": "code",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "tasks_subtasklist_subtasklist",
+      "label": "SubtaskList()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L7"
+    },
+    {
+      "id": "tasks_taskcard",
+      "label": "TaskCard.jsx",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "tasks_taskcard_taskcard",
+      "label": "TaskCard()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L17"
+    },
+    {
+      "id": "tasks_taskdetailpanel",
+      "label": "TaskDetailPanel.jsx",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "tasks_taskdetailpanel_taskdetailpanel",
+      "label": "TaskDetailPanel()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L22"
+    },
+    {
+      "id": "tasks_taskform",
+      "label": "TaskForm.jsx",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "tasks_taskform_minutestounit",
+      "label": "minutesToUnit()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L11"
+    },
+    {
+      "id": "tasks_taskform_unittominutes",
+      "label": "unitToMinutes()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L23"
+    },
+    {
+      "id": "tasks_tasklist",
+      "label": "TaskList.jsx",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "tasks_tasklist_tasklist",
+      "label": "TaskList()",
+      "file_type": "code",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "ui_badge",
+      "label": "Badge.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/Badge.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_badge_badge",
+      "label": "Badge()",
+      "file_type": "code",
+      "source_file": "src/components/ui/Badge.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "ui_button",
+      "label": "Button.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/Button.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_button_button",
+      "label": "Button()",
+      "file_type": "code",
+      "source_file": "src/components/ui/Button.jsx",
+      "source_location": "L4"
+    },
+    {
+      "id": "ui_confirmmodal",
+      "label": "ConfirmModal.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_confirmmodal_confirmmodal",
+      "label": "ConfirmModal()",
+      "file_type": "code",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L6"
+    },
+    {
+      "id": "ui_emptystate",
+      "label": "EmptyState.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/EmptyState.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_emptystate_emptystate",
+      "label": "EmptyState()",
+      "file_type": "code",
+      "source_file": "src/components/ui/EmptyState.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "ui_iconbutton",
+      "label": "IconButton.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/IconButton.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_iconbutton_iconbutton",
+      "label": "IconButton()",
+      "file_type": "code",
+      "source_file": "src/components/ui/IconButton.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "ui_modal",
+      "label": "Modal.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/Modal.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_modal_modal",
+      "label": "Modal()",
+      "file_type": "code",
+      "source_file": "src/components/ui/Modal.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "ui_progressbar",
+      "label": "ProgressBar.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/ProgressBar.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_progressbar_progressbar",
+      "label": "ProgressBar()",
+      "file_type": "code",
+      "source_file": "src/components/ui/ProgressBar.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "ui_toastcontainer",
+      "label": "ToastContainer.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_toastcontainer_toastcontainer",
+      "label": "ToastContainer()",
+      "file_type": "code",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L5"
+    },
+    {
+      "id": "ui_tooltip",
+      "label": "Tooltip.jsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/Tooltip.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_tooltip_tooltip",
+      "label": "Tooltip()",
+      "file_type": "code",
+      "source_file": "src/components/ui/Tooltip.jsx",
+      "source_location": "L3"
+    },
+    {
+      "id": "context_appcontext",
+      "label": "AppContext.jsx",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "context_appcontext_appcontext",
+      "label": "AppContext",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L10"
+    },
+    {
+      "id": "context_appcontext_useappcontext",
+      "label": "useAppContext()",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L12"
+    },
+    {
+      "id": "context_appcontext_initialuistate",
+      "label": "initialUIState",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L23"
+    },
+    {
+      "id": "context_appcontext_rootreducer",
+      "label": "rootReducer()",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L33"
+    },
+    {
+      "id": "context_appcontext_initialstate",
+      "label": "initialState",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L44"
+    },
+    {
+      "id": "context_appcontext_appprovider",
+      "label": "AppProvider()",
+      "file_type": "code",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L53"
+    },
+    {
+      "id": "context_actions",
+      "label": "actions.js",
+      "file_type": "code",
+      "source_file": "src/context/actions.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "context_actions_actions",
+      "label": "ACTIONS",
+      "file_type": "code",
+      "source_file": "src/context/actions.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "reducers_projectsreducer",
+      "label": "projectsReducer.js",
+      "file_type": "code",
+      "source_file": "src/context/reducers/projectsReducer.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "reducers_projectsreducer_projectsreducer",
+      "label": "projectsReducer()",
+      "file_type": "code",
+      "source_file": "src/context/reducers/projectsReducer.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "reducers_rolesreducer",
+      "label": "rolesReducer.js",
+      "file_type": "code",
+      "source_file": "src/context/reducers/rolesReducer.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "reducers_rolesreducer_rolesreducer",
+      "label": "rolesReducer()",
+      "file_type": "code",
+      "source_file": "src/context/reducers/rolesReducer.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "reducers_schedulereducer",
+      "label": "scheduleReducer.js",
+      "file_type": "code",
+      "source_file": "src/context/reducers/scheduleReducer.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "reducers_schedulereducer_schedulereducer",
+      "label": "scheduleReducer()",
+      "file_type": "code",
+      "source_file": "src/context/reducers/scheduleReducer.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "reducers_tasksreducer",
+      "label": "tasksReducer.js",
+      "file_type": "code",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "reducers_tasksreducer_tasksreducer",
+      "label": "tasksReducer()",
+      "file_type": "code",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "reducers_tasksreducer_subtasksreducer",
+      "label": "subtasksReducer()",
+      "file_type": "code",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L27"
+    },
+    {
+      "id": "reducers_uireducer",
+      "label": "uiReducer.js",
+      "file_type": "code",
+      "source_file": "src/context/reducers/uiReducer.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "reducers_uireducer_uireducer",
+      "label": "uiReducer()",
+      "file_type": "code",
+      "source_file": "src/context/reducers/uiReducer.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "hooks_useappcontext",
+      "label": "useAppContext.js",
+      "file_type": "code",
+      "source_file": "src/hooks/useAppContext.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "hooks_useappcontext_useappcontext",
+      "label": "useAppContext()",
+      "file_type": "code",
+      "source_file": "src/hooks/useAppContext.js",
+      "source_location": "L4"
+    },
+    {
+      "id": "hooks_useupnext",
+      "label": "useUpNext.js",
+      "file_type": "code",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "hooks_useupnext_day_order",
+      "label": "DAY_ORDER",
+      "file_type": "code",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L5"
+    },
+    {
+      "id": "hooks_useupnext_useupnext",
+      "label": "useUpNext()",
+      "file_type": "code",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L7"
+    },
+    {
+      "id": "lib_aireportgenerator",
+      "label": "aiReportGenerator.js",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_aireportgenerator_day_names",
+      "label": "DAY_NAMES",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L11"
+    },
+    {
+      "id": "lib_aireportgenerator_ai_refinement_styles",
+      "label": "AI_REFINEMENT_STYLES",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L13"
+    },
+    {
+      "id": "lib_aireportgenerator_parsecourseinfo",
+      "label": "parseCourseInfo()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L45"
+    },
+    {
+      "id": "lib_aireportgenerator_formattimerange",
+      "label": "formatTimeRange()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L80"
+    },
+    {
+      "id": "lib_aireportgenerator_extractmonthlydata",
+      "label": "extractMonthlyData()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L104"
+    },
+    {
+      "id": "lib_aireportgenerator_enhancereportoffline",
+      "label": "enhanceReportOffline()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L247"
+    },
+    {
+      "id": "lib_aireportgenerator_smartofflinegrammarpolish",
+      "label": "smartOfflineGrammarPolish()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L296"
+    },
+    {
+      "id": "lib_aireportgenerator_refinesinglenarrative",
+      "label": "refineSingleNarrative()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L405"
+    },
+    {
+      "id": "lib_aireportgenerator_synthesizereportwithai",
+      "label": "synthesizeReportWithAI()",
+      "file_type": "code",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L518"
+    },
+    {
+      "id": "lib_api",
+      "label": "api.js",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_api_getdatabasestatus",
+      "label": "getDatabaseStatus()",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L11"
+    },
+    {
+      "id": "lib_api_ls_keys",
+      "label": "LS_KEYS",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L24"
+    },
+    {
+      "id": "lib_api_default_roles",
+      "label": "DEFAULT_ROLES",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L32"
+    },
+    {
+      "id": "lib_api_default_schedule",
+      "label": "DEFAULT_SCHEDULE",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L39"
+    },
+    {
+      "id": "lib_api_default_tasks",
+      "label": "DEFAULT_TASKS",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L57"
+    },
+    {
+      "id": "lib_api_getls",
+      "label": "getLS()",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L65"
+    },
+    {
+      "id": "lib_api_setls",
+      "label": "setLS()",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L74"
+    },
+    {
+      "id": "lib_api_expressrequest",
+      "label": "expressRequest()",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L92"
+    },
+    {
+      "id": "lib_api_api",
+      "label": "api",
+      "file_type": "code",
+      "source_file": "src/lib/api.js",
+      "source_location": "L112"
+    },
+    {
+      "id": "lib_dateutils",
+      "label": "dateUtils.js",
+      "file_type": "code",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_dateutils_formatduedate",
+      "label": "formatDueDate()",
+      "file_type": "code",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L18"
+    },
+    {
+      "id": "lib_dateutils_formattimeslot",
+      "label": "formatTimeSlot()",
+      "file_type": "code",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L59"
+    },
+    {
+      "id": "lib_dateutils_getcurrentdayofweek",
+      "label": "getCurrentDayOfWeek()",
+      "file_type": "code",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L73"
+    },
+    {
+      "id": "lib_dateutils_timetominutes",
+      "label": "timeToMinutes()",
+      "file_type": "code",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L81"
+    },
+    {
+      "id": "lib_dateutils_formatduration",
+      "label": "formatDuration()",
+      "file_type": "code",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L91"
+    },
+    {
+      "id": "lib_priorityutils",
+      "label": "priorityUtils.js",
+      "file_type": "code",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_priorityutils_priority_config",
+      "label": "PRIORITY_CONFIG",
+      "file_type": "code",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L3"
+    },
+    {
+      "id": "lib_priorityutils_suggestpriorityfromduedate",
+      "label": "suggestPriorityFromDueDate()",
+      "file_type": "code",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L37"
+    },
+    {
+      "id": "lib_priorityutils_sorttasks",
+      "label": "sortTasks()",
+      "file_type": "code",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L53"
+    },
+    {
+      "id": "lib_reporttemplate",
+      "label": "reportTemplate.js",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_reporttemplate_default_faculty_profile",
+      "label": "DEFAULT_FACULTY_PROFILE",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L9"
+    },
+    {
+      "id": "lib_reporttemplate_getfacultyprofile",
+      "label": "getFacultyProfile()",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L20"
+    },
+    {
+      "id": "lib_reporttemplate_savefacultyprofile",
+      "label": "saveFacultyProfile()",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L29"
+    },
+    {
+      "id": "lib_reporttemplate_month_options",
+      "label": "MONTH_OPTIONS",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L37"
+    },
+    {
+      "id": "lib_reporttemplate_accomplishment_categories",
+      "label": "ACCOMPLISHMENT_CATEGORIES",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L52"
+    },
+    {
+      "id": "lib_reporttemplate_default_remarks",
+      "label": "DEFAULT_REMARKS",
+      "file_type": "code",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L59"
+    },
+    {
+      "id": "lib_supabase",
+      "label": "supabase.js",
+      "file_type": "code",
+      "source_file": "src/lib/supabase.js",
+      "source_location": "L1"
+    },
+    {
+      "id": "lib_supabase_issupabaseconfigured",
+      "label": "isSupabaseConfigured",
+      "file_type": "code",
+      "source_file": "src/lib/supabase.js",
+      "source_location": "L14"
+    },
+    {
+      "id": "src_main",
+      "label": "main.jsx",
+      "file_type": "code",
+      "source_file": "src/main.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_calendarpage",
+      "label": "CalendarPage.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_calendarpage_day_names",
+      "label": "DAY_NAMES",
+      "file_type": "code",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L33"
+    },
+    {
+      "id": "pages_calendarpage_calendarpage",
+      "label": "CalendarPage()",
+      "file_type": "code",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L36"
+    },
+    {
+      "id": "pages_rolepage",
+      "label": "RolePage.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_rolepage_rolepage",
+      "label": "RolePage()",
+      "file_type": "code",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L19"
+    },
+    {
+      "id": "pages_schedulepage",
+      "label": "SchedulePage.jsx",
+      "file_type": "code",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "pages_schedulepage_day_tabs",
+      "label": "DAY_TABS",
+      "file_type": "code",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L9"
+    },
+    {
+      "id": "pages_schedulepage_schedulepage",
+      "label": "SchedulePage()",
+      "file_type": "code",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L20"
+    },
+    {
+      "id": "vite_config",
+      "label": "vite.config.js",
+      "file_type": "code",
+      "source_file": "vite.config.js",
+      "source_location": "L1"
+    }
+  ],
+  "edges": [
+    {
+      "source": "server_db",
+      "target": "promise",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "dotenv",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "fs",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "path",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "url",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "server_db_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "server_db_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "server_db_dbconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L12",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "server_db_initdatabase",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L26",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "server_db_seeddefaultdata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L71",
+      "weight": 1
+    },
+    {
+      "source": "server_db",
+      "target": "server_db_getpool",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L150",
+      "weight": 1
+    },
+    {
+      "source": "server_db_initdatabase",
+      "target": "server_db_seeddefaultdata",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "server/db.js",
+      "source_location": "L57",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "express",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "cors",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "dotenv",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "path",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "url",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "d_projects_web_projects_instraplan_server_db_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "server_db_initdatabase",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "d_projects_web_projects_instraplan_server_routes_roles_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "d_projects_web_projects_instraplan_server_routes_projects_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "d_projects_web_projects_instraplan_server_routes_tasks_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L10",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "d_projects_web_projects_instraplan_server_routes_subtasks_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L11",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "d_projects_web_projects_instraplan_server_routes_schedule_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L12",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_filename",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L14",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_dirname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L15",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L19",
+      "weight": 1
+    },
+    {
+      "source": "server_index",
+      "target": "server_index_startserver",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/index.js",
+      "source_location": "L54",
+      "weight": 1
+    },
+    {
+      "source": "routes_projects",
+      "target": "express",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "routes_projects",
+      "target": "uuid",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "routes_projects",
+      "target": "d_projects_web_projects_instraplan_server_db_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_projects",
+      "target": "server_db_getpool",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_projects",
+      "target": "routes_projects_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/projects.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "routes_roles",
+      "target": "express",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "routes_roles",
+      "target": "uuid",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "routes_roles",
+      "target": "d_projects_web_projects_instraplan_server_db_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_roles",
+      "target": "server_db_getpool",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_roles",
+      "target": "routes_roles_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/roles.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "routes_schedule",
+      "target": "express",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "routes_schedule",
+      "target": "uuid",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "routes_schedule",
+      "target": "d_projects_web_projects_instraplan_server_db_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_schedule",
+      "target": "server_db_getpool",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_schedule",
+      "target": "routes_schedule_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/schedule.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "routes_subtasks",
+      "target": "express",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "routes_subtasks",
+      "target": "uuid",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "routes_subtasks",
+      "target": "d_projects_web_projects_instraplan_server_db_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_subtasks",
+      "target": "server_db_getpool",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_subtasks",
+      "target": "routes_subtasks_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/subtasks.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "routes_tasks",
+      "target": "express",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "routes_tasks",
+      "target": "uuid",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "routes_tasks",
+      "target": "d_projects_web_projects_instraplan_server_db_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_tasks",
+      "target": "server_db_getpool",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "routes_tasks",
+      "target": "routes_tasks_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/routes/tasks.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "server_schema",
+      "target": "server_schema_roles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "server_schema",
+      "target": "server_schema_projects",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L20",
+      "weight": 1
+    },
+    {
+      "source": "server_schema_projects",
+      "target": "server_schema_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L30",
+      "weight": 1
+    },
+    {
+      "source": "server_schema",
+      "target": "server_schema_tasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L34",
+      "weight": 1
+    },
+    {
+      "source": "server_schema_tasks",
+      "target": "server_schema_projects",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L49",
+      "weight": 1
+    },
+    {
+      "source": "server_schema_tasks",
+      "target": "server_schema_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L50",
+      "weight": 1
+    },
+    {
+      "source": "server_schema",
+      "target": "server_schema_subtasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L54",
+      "weight": 1
+    },
+    {
+      "source": "server_schema_subtasks",
+      "target": "server_schema_tasks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L62",
+      "weight": 1
+    },
+    {
+      "source": "server_schema",
+      "target": "server_schema_schedule",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L66",
+      "weight": 1
+    },
+    {
+      "source": "server_schema_schedule",
+      "target": "server_schema_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L80",
+      "weight": 1
+    },
+    {
+      "source": "server_schema",
+      "target": "server_schema_reminders",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L84",
+      "weight": 1
+    },
+    {
+      "source": "server_schema_reminders",
+      "target": "server_schema_tasks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/schema.sql",
+      "source_location": "L91",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema",
+      "target": "server_supabase_schema_public_roles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema",
+      "target": "server_supabase_schema_public_projects",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L18",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema_public_projects",
+      "target": "server_supabase_schema_public_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L20",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema",
+      "target": "server_supabase_schema_public_tasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L31",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema_public_tasks",
+      "target": "server_supabase_schema_public_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema_public_tasks",
+      "target": "server_supabase_schema_public_projects",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L34",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema",
+      "target": "server_supabase_schema_public_subtasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L47",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema_public_subtasks",
+      "target": "server_supabase_schema_public_tasks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L49",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema",
+      "target": "server_supabase_schema_public_schedule",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L57",
+      "weight": 1
+    },
+    {
+      "source": "server_supabase_schema_public_schedule",
+      "target": "server_supabase_schema_public_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "server/supabase_schema.sql",
+      "source_location": "L59",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_context_appcontext_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "context_appcontext_appprovider",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_layout_appshell_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_pages_rolepage_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_pages_calendarpage_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_pages_schedulepage_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_projects_projectform_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_tasks_taskform_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_tasks_taskdetailpanel_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L10",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_roles_rolemanager_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L11",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_schedule_scheduleform_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L12",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_confirmmodal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L13",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "d_projects_web_projects_instraplan_src_components_reports_instructorreportmodal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L14",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "src_app_mainapp",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L16",
+      "weight": 1
+    },
+    {
+      "source": "src_app",
+      "target": "src_app_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/App.jsx",
+      "source_location": "L171",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "d_projects_web_projects_instraplan_src_components_layout_header_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "d_projects_web_projects_instraplan_src_components_layout_sidebar_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "d_projects_web_projects_instraplan_src_components_layout_statusbar_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "d_projects_web_projects_instraplan_src_components_layout_mobilenavbar_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_toastcontainer_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "layout_appshell",
+      "target": "layout_appshell_appshell",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/AppShell.jsx",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useupnext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "hooks_useupnext_useupnext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "layout_header",
+      "target": "layout_header_header",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Header.jsx",
+      "source_location": "L17",
+      "weight": 1
+    },
+    {
+      "source": "layout_mobilenavbar",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "layout_mobilenavbar",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_mobilenavbar",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_mobilenavbar",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "layout_mobilenavbar",
+      "target": "layout_mobilenavbar_mobilenavbar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/MobileNavBar.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "layout_sidebar",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "layout_sidebar",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_sidebar",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_sidebar",
+      "target": "d_projects_web_projects_instraplan_src_components_roles_rolenavitem_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "layout_sidebar",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "layout_sidebar",
+      "target": "layout_sidebar_sidebar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/Sidebar.jsx",
+      "source_location": "L16",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "d_projects_web_projects_instraplan_src_lib_api_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "lib_api_getdatabasestatus",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "layout_statusbar",
+      "target": "layout_statusbar_statusbar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/layout/StatusBar.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L14",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "lib_dateutils_formatduedate",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L14",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectcard",
+      "target": "projects_projectcard_projectcard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectCard.jsx",
+      "source_location": "L16",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_modal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectform",
+      "target": "projects_projectform_projectform",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectForm.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectlist",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectlist",
+      "target": "d_projects_web_projects_instraplan_src_components_projects_projectcard_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectlist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_emptystate_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectlist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectlist",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "projects_projectlist",
+      "target": "projects_projectlist_projectlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/projects/ProjectList.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L10",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "react_dom",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L11",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L12",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L32",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L32",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "d_projects_web_projects_instraplan_src_lib_reporttemplate_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_reporttemplate_getfacultyprofile",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_reporttemplate_savefacultyprofile",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_reporttemplate_month_options",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_reporttemplate_default_remarks",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_reporttemplate_accomplishment_categories",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "d_projects_web_projects_instraplan_src_lib_aireportgenerator_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L40",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_aireportgenerator_extractmonthlydata",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L40",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_aireportgenerator_synthesizereportwithai",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L40",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_aireportgenerator_refinesinglenarrative",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L40",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "lib_aireportgenerator_ai_refinement_styles",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L40",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "d_projects_web_projects_instraplan_src_components_reports_reportprintdocument_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L46",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "date_fns",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L47",
+      "weight": 1
+    },
+    {
+      "source": "reports_instructorreportmodal",
+      "target": "reports_instructorreportmodal_instructorreportmodal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/InstructorReportModal.jsx",
+      "source_location": "L51",
+      "weight": 1
+    },
+    {
+      "source": "reports_reportprintdocument",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/ReportPrintDocument.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reports_reportprintdocument",
+      "target": "reports_reportprintdocument_reportprintdocument",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/reports/ReportPrintDocument.jsx",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_modal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "roles_rolemanager_icon_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L23",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "roles_rolemanager_color_presets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L34",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolemanager",
+      "target": "roles_rolemanager_rolemanager",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleManager.jsx",
+      "source_location": "L45",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolenavitem",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleNavItem.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolenavitem",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleNavItem.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "roles_rolenavitem",
+      "target": "roles_rolenavitem_rolenavitem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/roles/RoleNavItem.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "lib_dateutils_formattimeslot",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulecard",
+      "target": "schedule_schedulecard_schedulecard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleCard.jsx",
+      "source_location": "L15",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_modal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "schedule_scheduleform_days_of_week",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "schedule_scheduleform",
+      "target": "schedule_scheduleform_scheduleform",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleForm.jsx",
+      "source_location": "L17",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "d_projects_web_projects_instraplan_src_components_schedule_schedulecard_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_emptystate_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "lib_dateutils_timetominutes",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "schedule_schedulelist_days_of_week",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "schedule_schedulelist",
+      "target": "schedule_schedulelist_schedulelist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/ScheduleList.jsx",
+      "source_location": "L18",
+      "weight": 1
+    },
+    {
+      "source": "schedule_upnextchip",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "schedule_upnextchip",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useupnext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_upnextchip",
+      "target": "hooks_useupnext_useupnext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_upnextchip",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_upnextchip",
+      "target": "schedule_upnextchip_upnextchip",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/UpNextChip.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "lib_dateutils_formattimeslot",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "lib_dateutils_timetominutes",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "schedule_weeklygrid_days",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "schedule_weeklygrid",
+      "target": "schedule_weeklygrid_weeklygrid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/schedule/WeeklyGrid.jsx",
+      "source_location": "L23",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtaskitem",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtaskitem",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtaskitem",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtaskitem",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtaskitem",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtaskitem",
+      "target": "tasks_subtaskitem_subtaskitem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskItem.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "d_projects_web_projects_instraplan_src_components_tasks_subtaskitem_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_progressbar_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_subtasklist",
+      "target": "tasks_subtasklist_subtasklist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/SubtaskList.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "lib_dateutils_formatduedate",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "lib_dateutils_formatduration",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskcard",
+      "target": "tasks_taskcard_taskcard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskCard.jsx",
+      "source_location": "L17",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "d_projects_web_projects_instraplan_src_components_tasks_subtasklist_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "lib_dateutils_formatduedate",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "lib_dateutils_formattimeslot",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskdetailpanel",
+      "target": "tasks_taskdetailpanel_taskdetailpanel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskDetailPanel.jsx",
+      "source_location": "L22",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_modal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "d_projects_web_projects_instraplan_src_lib_priorityutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "lib_priorityutils_suggestpriorityfromduedate",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "tasks_taskform_minutestounit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L11",
+      "weight": 1
+    },
+    {
+      "source": "tasks_taskform",
+      "target": "tasks_taskform_unittominutes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskForm.jsx",
+      "source_location": "L23",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "d_projects_web_projects_instraplan_src_components_tasks_taskcard_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_emptystate_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "d_projects_web_projects_instraplan_src_lib_priorityutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "lib_priorityutils_sorttasks",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "tasks_tasklist",
+      "target": "tasks_tasklist_tasklist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/tasks/TaskList.jsx",
+      "source_location": "L15",
+      "weight": 1
+    },
+    {
+      "source": "ui_badge",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Badge.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_badge",
+      "target": "d_projects_web_projects_instraplan_src_lib_priorityutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Badge.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_badge",
+      "target": "lib_priorityutils_priority_config",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Badge.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_badge",
+      "target": "ui_badge_badge",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Badge.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "ui_button",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Button.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_button",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Button.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_button",
+      "target": "ui_button_button",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Button.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "ui_confirmmodal",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_confirmmodal",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_modal_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_confirmmodal",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "ui_confirmmodal",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "ui_confirmmodal",
+      "target": "ui_confirmmodal_confirmmodal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ConfirmModal.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "ui_emptystate",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/EmptyState.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_emptystate",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/EmptyState.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_emptystate",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/EmptyState.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "ui_emptystate",
+      "target": "ui_emptystate_emptystate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/EmptyState.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "ui_iconbutton",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/IconButton.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_iconbutton",
+      "target": "ui_iconbutton_iconbutton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/IconButton.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "ui_modal",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Modal.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_modal",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Modal.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_modal",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Modal.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "ui_modal",
+      "target": "ui_modal_modal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Modal.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "ui_progressbar",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ProgressBar.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_progressbar",
+      "target": "ui_progressbar_progressbar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ProgressBar.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "ui_toastcontainer",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_toastcontainer",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_toastcontainer",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "ui_toastcontainer",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "ui_toastcontainer",
+      "target": "ui_toastcontainer_toastcontainer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/ToastContainer.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "ui_tooltip",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Tooltip.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "ui_tooltip",
+      "target": "ui_tooltip_tooltip",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Tooltip.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_actions_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_actions_actions",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_reducers_rolesreducer_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "reducers_rolesreducer_rolesreducer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_reducers_projectsreducer_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "reducers_projectsreducer_projectsreducer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_reducers_tasksreducer_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "reducers_tasksreducer_tasksreducer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "reducers_tasksreducer_subtasksreducer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_reducers_schedulereducer_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "reducers_schedulereducer_schedulereducer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_reducers_uireducer_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "reducers_uireducer_uireducer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "d_projects_web_projects_instraplan_src_lib_api_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "lib_api_api",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_appcontext_appcontext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L10",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_appcontext_useappcontext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L12",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_appcontext_initialuistate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L23",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_appcontext_rootreducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_appcontext_initialstate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L44",
+      "weight": 1
+    },
+    {
+      "source": "context_appcontext",
+      "target": "context_appcontext_appprovider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/AppContext.jsx",
+      "source_location": "L53",
+      "weight": 1
+    },
+    {
+      "source": "context_actions",
+      "target": "context_actions_actions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/actions.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "reducers_projectsreducer",
+      "target": "d_projects_web_projects_instraplan_src_context_actions_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/projectsReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_projectsreducer",
+      "target": "context_actions_actions",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/projectsReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_projectsreducer",
+      "target": "reducers_projectsreducer_projectsreducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/projectsReducer.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "reducers_rolesreducer",
+      "target": "d_projects_web_projects_instraplan_src_context_actions_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/rolesReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_rolesreducer",
+      "target": "context_actions_actions",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/rolesReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_rolesreducer",
+      "target": "reducers_rolesreducer_rolesreducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/rolesReducer.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "reducers_schedulereducer",
+      "target": "d_projects_web_projects_instraplan_src_context_actions_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/scheduleReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_schedulereducer",
+      "target": "context_actions_actions",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/scheduleReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_schedulereducer",
+      "target": "reducers_schedulereducer_schedulereducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/scheduleReducer.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "reducers_tasksreducer",
+      "target": "d_projects_web_projects_instraplan_src_context_actions_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_tasksreducer",
+      "target": "context_actions_actions",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_tasksreducer",
+      "target": "reducers_tasksreducer_tasksreducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "reducers_tasksreducer",
+      "target": "reducers_tasksreducer_subtasksreducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/tasksReducer.js",
+      "source_location": "L27",
+      "weight": 1
+    },
+    {
+      "source": "reducers_uireducer",
+      "target": "d_projects_web_projects_instraplan_src_context_actions_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/uiReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_uireducer",
+      "target": "context_actions_actions",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/uiReducer.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "reducers_uireducer",
+      "target": "reducers_uireducer_uireducer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/context/reducers/uiReducer.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useappcontext",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAppContext.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useappcontext",
+      "target": "d_projects_web_projects_instraplan_src_context_appcontext_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAppContext.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useappcontext",
+      "target": "context_appcontext_appcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAppContext.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useappcontext",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useAppContext.js",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "lib_dateutils_getcurrentdayofweek",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "lib_dateutils_timetominutes",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "lib_dateutils_formattimeslot",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "hooks_useupnext_day_order",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "hooks_useupnext",
+      "target": "hooks_useupnext_useupnext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hooks/useUpNext.js",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "date_fns",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_day_names",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L11",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_ai_refinement_styles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L13",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_parsecourseinfo",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L45",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_formattimerange",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L80",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_extractmonthlydata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L104",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_enhancereportoffline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L247",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_smartofflinegrammarpolish",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L296",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_refinesinglenarrative",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L405",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator",
+      "target": "lib_aireportgenerator_synthesizereportwithai",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L518",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator_refinesinglenarrative",
+      "target": "lib_aireportgenerator_smartofflinegrammarpolish",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L438",
+      "weight": 1
+    },
+    {
+      "source": "lib_aireportgenerator_synthesizereportwithai",
+      "target": "lib_aireportgenerator_enhancereportoffline",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/aiReportGenerator.js",
+      "source_location": "L536",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "d_projects_web_projects_instraplan_src_lib_supabase_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_supabase_supabase",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_supabase_issupabaseconfigured",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_getdatabasestatus",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L11",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_ls_keys",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L24",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_default_roles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L32",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_default_schedule",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L39",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_default_tasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L57",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_getls",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L65",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_setls",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L74",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_expressrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L92",
+      "weight": 1
+    },
+    {
+      "source": "lib_api",
+      "target": "lib_api_api",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/api.js",
+      "source_location": "L112",
+      "weight": 1
+    },
+    {
+      "source": "lib_dateutils",
+      "target": "date_fns",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "lib_dateutils",
+      "target": "lib_dateutils_formatduedate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L18",
+      "weight": 1
+    },
+    {
+      "source": "lib_dateutils",
+      "target": "lib_dateutils_formattimeslot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L59",
+      "weight": 1
+    },
+    {
+      "source": "lib_dateutils",
+      "target": "lib_dateutils_getcurrentdayofweek",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L73",
+      "weight": 1
+    },
+    {
+      "source": "lib_dateutils",
+      "target": "lib_dateutils_timetominutes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L81",
+      "weight": 1
+    },
+    {
+      "source": "lib_dateutils",
+      "target": "lib_dateutils_formatduration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/dateUtils.js",
+      "source_location": "L91",
+      "weight": 1
+    },
+    {
+      "source": "lib_priorityutils",
+      "target": "date_fns",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "lib_priorityutils",
+      "target": "lib_priorityutils_priority_config",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "lib_priorityutils",
+      "target": "lib_priorityutils_suggestpriorityfromduedate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L37",
+      "weight": 1
+    },
+    {
+      "source": "lib_priorityutils",
+      "target": "lib_priorityutils_sorttasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/priorityUtils.js",
+      "source_location": "L53",
+      "weight": 1
+    },
+    {
+      "source": "lib_reporttemplate",
+      "target": "lib_reporttemplate_default_faculty_profile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "lib_reporttemplate",
+      "target": "lib_reporttemplate_getfacultyprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L20",
+      "weight": 1
+    },
+    {
+      "source": "lib_reporttemplate",
+      "target": "lib_reporttemplate_savefacultyprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L29",
+      "weight": 1
+    },
+    {
+      "source": "lib_reporttemplate",
+      "target": "lib_reporttemplate_month_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L37",
+      "weight": 1
+    },
+    {
+      "source": "lib_reporttemplate",
+      "target": "lib_reporttemplate_accomplishment_categories",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L52",
+      "weight": 1
+    },
+    {
+      "source": "lib_reporttemplate",
+      "target": "lib_reporttemplate_default_remarks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/reportTemplate.js",
+      "source_location": "L59",
+      "weight": 1
+    },
+    {
+      "source": "lib_supabase",
+      "target": "supabase_js",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/supabase.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "lib_supabase",
+      "target": "lib_supabase_issupabaseconfigured",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/lib/supabase.js",
+      "source_location": "L14",
+      "weight": 1
+    },
+    {
+      "source": "src_main",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "src_main",
+      "target": "client",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "src_main",
+      "target": "d_projects_web_projects_instraplan_src_app_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "src_main",
+      "target": "d_projects_web_projects_instraplan_src_styles_index_css",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "src_main",
+      "target": "d_projects_web_projects_instraplan_src_styles_animations_css",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "src_main",
+      "target": "d_projects_web_projects_instraplan_src_styles_utilities_css",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/main.jsx",
+      "source_location": "L8",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_iconbutton_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "d_projects_web_projects_instraplan_src_lib_dateutils_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "lib_dateutils_formatduedate",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "lib_dateutils_formattimeslot",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "date_fns",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L19",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "pages_calendarpage_day_names",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L33",
+      "weight": 1
+    },
+    {
+      "source": "pages_calendarpage",
+      "target": "pages_calendarpage_calendarpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/CalendarPage.jsx",
+      "source_location": "L36",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "d_projects_web_projects_instraplan_src_components_projects_projectlist_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "d_projects_web_projects_instraplan_src_components_tasks_tasklist_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_badge_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "pages_rolepage",
+      "target": "pages_rolepage_rolepage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/RolePage.jsx",
+      "source_location": "L19",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "d_projects_web_projects_instraplan_src_hooks_useappcontext_ts",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "hooks_useappcontext_useappcontext",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L2",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "d_projects_web_projects_instraplan_src_components_schedule_schedulelist_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L3",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "d_projects_web_projects_instraplan_src_components_schedule_weeklygrid_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L4",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "d_projects_web_projects_instraplan_src_components_schedule_upnextchip_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L5",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "d_projects_web_projects_instraplan_src_components_ui_button_tsx",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L6",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "lucide_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L7",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "pages_schedulepage_day_tabs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L9",
+      "weight": 1
+    },
+    {
+      "source": "pages_schedulepage",
+      "target": "pages_schedulepage_schedulepage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/SchedulePage.jsx",
+      "source_location": "L20",
+      "weight": 1
+    },
+    {
+      "source": "vite_config",
+      "target": "vite",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "vite_config",
+      "target": "plugin_react",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "vite.config.js",
+      "source_location": "L2",
+      "weight": 1
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "hyperedges": []
+}
