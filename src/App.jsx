@@ -83,6 +83,7 @@ function MainApp() {
         onOpenNewProject={handleOpenNewProject}
         onOpenNewTask={handleOpenNewTask}
         onOpenRoleManager={handleOpenRoleManager}
+        onOpenAccomplishmentReport={() => setIsAccomplishmentReportOpen(true)}
       >
         {ui.view === 'calendar' ? (
           <CalendarPage
