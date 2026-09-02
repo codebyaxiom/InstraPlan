@@ -201,8 +201,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
   const handleRefineSingle = async (dayIdx, accIdx, targetMode, userInstruction = '') => {
     const rawNarrative = daysData[dayIdx]?.accomplishments[accIdx]?.narrative || '';
     const currentCategory = daysData[dayIdx]?.accomplishments[accIdx]?.category || 'STUDENT DEVELOPMENT';
-    const baseNarrative = activeRowAssistant?.originalText || rawNarrative;
-    if (!baseNarrative.trim()) return;
+    const baseNarrative = rawNarrative.trim() || activeRowAssistant?.originalText || '';
+
+    if (!baseNarrative.trim()) {
+      showToast('Please type a brief accomplishment description first.', 'warning', 'AI Assistant');
+      return;
+    }
+
+    // Save snapshot of original text if not already saved
+    if (!activeRowAssistant?.originalText) {
+      setActiveRowAssistant((prev) => (prev ? { ...prev, originalText: baseNarrative } : null));
+    }
 
     // Abort any ongoing in-flight requests from previous fast clicks
     if (singleRefineAbortRef.current) {
@@ -226,7 +235,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
       if (rewritten && rewritten.trim() && !abortController.signal.aborted) {
         handleUpdateNarrative(dayIdx, accIdx, rewritten);
         setActiveRowAssistant((prev) =>
-          prev ? { ...prev, activeStyle: targetMode } : null
+          prev ? { ...prev, activeStyle: targetMode, originalText: prev.originalText || baseNarrative } : null
         );
         showToast(`Polished in ${targetMode} style!`, 'success', 'AI Assistant');
       }

@@ -297,31 +297,52 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
   if (!text) return '';
   let cleaned = text.trim();
 
-  // 1. Common spelling & typo fixes
-  cleaned = cleaned.replace(/\bi\b/g, 'I');
-  cleaned = cleaned.replace(/\bi'm\b/gi, "I'm");
-  cleaned = cleaned.replace(/\bgoogleclassroom\b/gi, 'Google Classroom');
-  cleaned = cleaned.replace(/\bgoogle classroom\b/gi, 'Google Classroom');
-  cleaned = cleaned.replace(/\bmsteams\b/gi, 'Microsoft Teams');
-  cleaned = cleaned.replace(/\bms teams\b/gi, 'Microsoft Teams');
-  cleaned = cleaned.replace(/\bquizes\b/gi, 'quizzes');
-  cleaned = cleaned.replace(/\bquizs\b/gi, 'quizzes');
-  cleaned = cleaned.replace(/\baugost\b/gi, 'August');
-  cleaned = cleaned.replace(/\bdiscusion\b/gi, 'discussion');
-  cleaned = cleaned.replace(/\bdiscus\b/gi, 'discuss');
-  cleaned = cleaned.replace(/\brecieve\b/gi, 'receive');
-  cleaned = cleaned.replace(/\bshedule\b/gi, 'schedule');
-  cleaned = cleaned.replace(/\basignment\b/gi, 'assignment');
-  cleaned = cleaned.replace(/\basignments\b/gi, 'assignments');
-  cleaned = cleaned.replace(/\bsubmision\b/gi, 'submission');
-  cleaned = cleaned.replace(/\bsubmisions\b/gi, 'submissions');
-  cleaned = cleaned.replace(/\blaboratori\b/gi, 'laboratory');
-  cleaned = cleaned.replace(/\bevaluat\b/gi, 'evaluate');
-  cleaned = cleaned.replace(/\bmidterms\b/gi, 'midterm exams');
-  cleaned = cleaned.replace(/\bprelims\b/gi, 'prelim exams');
-  cleaned = cleaned.replace(/\bfinals\b/gi, 'final exams');
+  // Strip leading bullet points or quotes if present
+  cleaned = cleaned.replace(/^[•\-\*\s]+/, '').replace(/^["']|["']$/g, '').trim();
 
-  // 2. Grammar / Article agreement fixes (e.g. "an online classes" -> "online classes")
+  // 1. Common spelling & typo fixes
+  const typos = [
+    [/\bi\b/g, 'I'],
+    [/\bi'm\b/gi, "I'm"],
+    [/\bgoogleclassroom\b/gi, 'Google Classroom'],
+    [/\bgoogle classroom\b/gi, 'Google Classroom'],
+    [/\bmsteams\b/gi, 'Microsoft Teams'],
+    [/\bms teams\b/gi, 'Microsoft Teams'],
+    [/\bquizes\b/gi, 'quizzes'],
+    [/\bquizs\b/gi, 'quizzes'],
+    [/\baugost\b/gi, 'August'],
+    [/\bdiscusion\b/gi, 'discussion'],
+    [/\bdiscus\b/gi, 'discuss'],
+    [/\bdiscused\b/gi, 'discussed'],
+    [/\brecieve\b/gi, 'receive'],
+    [/\bshedule\b/gi, 'schedule'],
+    [/\basignment\b/gi, 'assignment'],
+    [/\basignments\b/gi, 'assignments'],
+    [/\bsubmision\b/gi, 'submission'],
+    [/\bsubmisions\b/gi, 'submissions'],
+    [/\blaboratori\b/gi, 'laboratory'],
+    [/\bevaluat\b/gi, 'evaluate'],
+    [/\bmidterms\b/gi, 'midterm examinations'],
+    [/\bprelims\b/gi, 'preliminary examinations'],
+    [/\bfinals\b/gi, 'final examinations'],
+    [/\btroubleshoting\b/gi, 'troubleshooting'],
+    [/\btrouble shooting\b/gi, 'troubleshooting'],
+    [/\bipcr\b/gi, 'IPCR'],
+    [/\bopcr\b/gi, 'OPCR'],
+    [/\bmovs\b/gi, 'MOVs'],
+    [/\bmov\b/gi, 'MOV'],
+    [/\bcs59\b/gi, 'CS 59'],
+    [/\bcc31\b/gi, 'CC 31'],
+    [/\bbscs\b/gi, 'BSCS'],
+    [/\bqsu\b/gi, 'QSU'],
+    [/\bcitcs\b/gi, 'CITCS'],
+  ];
+
+  typos.forEach(([pattern, repl]) => {
+    cleaned = cleaned.replace(pattern, repl);
+  });
+
+  // Grammar agreement fixes
   cleaned = cleaned.replace(/\ban\s+online\s+classes\b/gi, 'online classes');
   cleaned = cleaned.replace(/\ba\s+online\s+classes\b/gi, 'online classes');
   cleaned = cleaned.replace(/\ba\s+classes\b/gi, 'classes');
@@ -329,71 +350,72 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
   cleaned = cleaned.replace(/\ban\s+lectures\b/gi, 'lectures');
   cleaned = cleaned.replace(/\bon the following subject\b/gi, 'for assigned class sections');
   cleaned = cleaned.replace(/\bon the following subjects\b/gi, 'for assigned class sections');
-  cleaned = cleaned.replace(/\s+/g, ' ');
+  cleaned = cleaned.replace(/\s+/g, ' ').trim();
 
-  // Capitalize sentence start
   if (cleaned.length > 0) {
     cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
   }
 
-  // 3. Mode-specific transformations
-  const lower = cleaned.toLowerCase();
-
   if (mode === 'grammar') {
-    // Keep sentence as close to user input as possible with perfect grammar
     return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
   }
+
+  // Action verb & academic restructuring
+  let transformed = cleaned;
 
   if (mode === 'simple') {
-    if (lower.includes('online class') || lower.includes('google classroom')) {
-      return 'Conducted online lecture sessions via Google Classroom for assigned class sections.';
+    if (/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i, 'Prepared ');
+    } else if (/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i, 'Checked and recorded ');
+    } else if (/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i, 'Presented lecture on ');
+    } else if (/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i, 'Organized and finalized ');
+    } else if (/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i, 'Conducted lecture on ');
+    } else if (/^(pamphlet|brochure|handout|module)\b/i.test(transformed)) {
+      transformed = `Developed ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
+    } else if (!/^(Conducted|Prepared|Facilitated|Administered|Evaluated|Organized|Attended|Developed|Coordinated|Presented|Checked)\b/i.test(transformed)) {
+      transformed = `Conducted ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
     }
-    if (lower.includes('quiz') || lower.includes('quizes')) {
-      return 'Conducted lecture sessions and administered quizzes for assigned classes.';
+  } else if (mode === 'formal') {
+    if (/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i, 'Prepared and developed instructional materials for ');
+    } else if (/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i, 'Evaluated student academic outputs and recorded official preliminary grades for ');
+    } else if (/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i, 'Facilitated comprehensive instructional lecture presentation on ');
+    } else if (/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i, 'Systematically compiled and finalized Means of Verification (MOVs) for ');
+    } else if (/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i.test(transformed)) {
+      transformed = transformed.replace(/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i, 'Facilitated higher-education instructional lectures on ');
+    } else if (/^(pamphlet|brochure|handout|module)\b/i.test(transformed)) {
+      transformed = `Developed and published instructional ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
+    } else if (!/^(Facilitated|Administered|Evaluated|Systematically|Coordinated|Spearheaded)\b/i.test(transformed)) {
+      transformed = `Facilitated academic instruction regarding ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
     }
-    if (lower.includes('google classroom') || lower.includes('submission')) {
-      return 'Checked student Google Classroom submissions and updated subject records.';
-    }
-    if (lower.includes('syllabus')) {
-      return 'Conducted syllabus orientation and course overview for students.';
-    }
-    if (lower.includes('ipcr') || lower.includes('opcr')) {
-      return 'Organized and finalized Means of Verification (MOVs) for IPCR documentation.';
-    }
-    if (lower.includes('exam') || lower.includes('grading') || lower.includes('grade')) {
-      return 'Evaluated student examination deliverables and recorded preliminary scores.';
-    }
-    return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
-  }
-
-  if (mode === 'formal') {
-    if (lower.includes('online class') || lower.includes('google classroom')) {
-      return 'Facilitated synchronous and asynchronous online instructional classes using Google Classroom.';
-    }
-    if (lower.includes('quiz') || lower.includes('quizes')) {
-      return 'Facilitated instructional lectures and administered formative quizzes to evaluate student academic comprehension.';
-    }
-    if (lower.includes('syllabus')) {
-      return 'Facilitated subject syllabus alignment and instructional orientation for assigned class sections.';
-    }
-    return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
-  }
-
-  if (mode === 'shorten') {
-    if (lower.includes('online class') || lower.includes('google classroom')) {
-      return 'Conducted online classes via Google Classroom.';
-    }
-    if (lower.includes('quiz')) {
-      return 'Conducted lectures and class quizzes.';
-    }
-    return cleaned.replace(/Conducted lecture and laboratory workshops on the following subjects:\s*/i, '').trim();
+  } else if (mode === 'shorten') {
+    transformed = transformed
+      .replace(/Conducted lecture and laboratory workshops on the following subjects:\s*/i, '')
+      .replace(/Facilitated instructional lecture sessions on\s*/i, 'Conducted ')
+      .replace(/Prepared and developed instructional materials for\s*/i, 'Prepared ')
+      .replace(/Systematically compiled and finalized Means of Verification \(MOVs\) for\s*/i, 'Finalized MOVs for ')
+      .replace(/Evaluated student academic outputs and recorded official preliminary grades for\s*/i, 'Recorded grades for ')
+      .trim();
   }
 
   if (customInstruction) {
-    return `${cleaned} (${customInstruction})`;
+    transformed = `${transformed} (${customInstruction})`;
   }
 
-  return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
+  transformed = transformed.trim();
+  if (transformed.length > 0) {
+    transformed = transformed.charAt(0).toUpperCase() + transformed.slice(1);
+    if (!transformed.endsWith('.')) transformed += '.';
+  }
+
+  return transformed;
 }
 
 let CACHED_WORKING_MODEL = null;
@@ -450,10 +472,9 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
 `;
 
   let candidateModels = [
-    { model: 'gemini-1.5-flash-latest', ver: 'v1beta' },
-    { model: 'gemini-1.5-flash', ver: 'v1' },
+    { model: 'gemini-1.5-flash', ver: 'v1beta' },
     { model: 'gemini-2.0-flash', ver: 'v1beta' },
-    { model: 'gemini-pro', ver: 'v1' },
+    { model: 'gemini-1.5-pro', ver: 'v1beta' },
   ];
 
   if (CACHED_WORKING_MODEL) {
@@ -465,7 +486,7 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      const timeoutId = setTimeout(() => controller.abort(), 2000);
 
       // Listen to external parent abort signal
       if (signal) {
@@ -489,6 +510,11 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
 
       clearTimeout(timeoutId);
 
+      if (response.status === 400 || response.status === 401 || response.status === 403) {
+        // Invalid or unauthorized API key - immediately fallback to smart offline engine without lag
+        break;
+      }
+
       if (response.ok) {
         const data = await response.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -508,7 +534,7 @@ Return ONLY the rewritten sentence as plain text without quotes, markdown, or co
 
   if (signal?.aborted) return narrative;
 
-  // Fallback to smart offline cleaner if API call fails or times out
+  // Instant fallback to smart offline cleaner if API key is invalid, offline, or timed out
   return smartOfflineGrammarPolish(narrative, styleMode, customInstruction);
 }
 
