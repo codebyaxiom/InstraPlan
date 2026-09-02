@@ -24,6 +24,9 @@ import {
   Undo2,
   Wand2,
   ChevronDown,
+  ChevronUp,
+  GripVertical,
+  ArrowUpToLine,
   ArrowRight,
   Send,
   Zap,
@@ -71,6 +74,8 @@ export default function InstructorReportModal({ isOpen, onClose }) {
   const [daysData, setDaysData] = useState([]);
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
   const [activeTab, setActiveTab] = useState('editor'); // 'editor' | 'preview'
+  const [draggedAcc, setDraggedAcc] = useState(null); // { dayIdx, accIdx }
+  const [dragOverAcc, setDragOverAcc] = useState(null); // { dayIdx, accIdx }
 
   // Computed period covered label (e.g. "AUGUST 1 - 31, 2026")
   const periodCovered = useMemo(() => {
@@ -283,20 +288,50 @@ export default function InstructorReportModal({ isOpen, onClose }) {
   );
 
   const handleAddAccomplishment = useCallback(
-    (dayIdx) => {
+    (dayIdx, position = 'bottom') => {
       setDaysData((prev) => {
         const next = prev.map((day, dIdx) => {
           if (dIdx !== dayIdx) return day;
+          const newItem = {
+            category: 'STUDENT DEVELOPMENT',
+            narrative: '',
+            classes: [],
+          };
+          const updatedList =
+            position === 'top'
+              ? [newItem, ...(day.accomplishments || [])]
+              : [...(day.accomplishments || []), newItem];
+
           return {
             ...day,
-            accomplishments: [
-              ...day.accomplishments,
-              {
-                category: 'STUDENT DEVELOPMENT',
-                narrative: '',
-                classes: [],
-              },
-            ],
+            accomplishments: updatedList,
+          };
+        });
+        try {
+          const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+      showToast(position === 'top' ? 'Added accomplishment row at top' : 'Added accomplishment row', 'info');
+    },
+    [selectedYear, selectedMonth, showToast]
+  );
+
+  const handleMoveAccomplishment = useCallback(
+    (dayIdx, fromIdx, toIdx) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, dIdx) => {
+          if (dIdx !== dayIdx) return day;
+          const list = [...(day.accomplishments || [])];
+          if (fromIdx < 0 || fromIdx >= list.length || toIdx < 0 || toIdx >= list.length) {
+            return day;
+          }
+          const [movedItem] = list.splice(fromIdx, 1);
+          list.splice(toIdx, 0, movedItem);
+          return {
+            ...day,
+            accomplishments: list,
           };
         });
         try {
@@ -856,8 +891,27 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                           </span>
                         </div>
 
-                        {/* Remarks Select */}
+                        {/* Quick Top Add & Remarks Select */}
                         <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleAddAccomplishment(dIdx, 'top')}
+                            className="btn btn-ghost flex items-center gap-1"
+                            style={{
+                              fontSize: '11px',
+                              color: 'var(--role-instructor)',
+                              padding: '2px 8px',
+                              borderRadius: 'var(--radius-sm)',
+                              background: 'rgba(99, 102, 241, 0.1)',
+                              border: '1px solid rgba(99, 102, 241, 0.25)',
+                              cursor: 'pointer',
+                            }}
+                            title="Add a new accomplishment row at the top of this day"
+                          >
+                            <ArrowUpToLine size={12} />
+                            <span>Add on Top</span>
+                          </button>
+
                           <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Remarks:</span>
                           <select
                             value={day.remarks || 'Accomplished'}
@@ -885,42 +939,140 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                         {day.accomplishments?.map((acc, aIdx) => {
                           const isAssistantOpen =
                             activeRowAssistant?.dayIdx === dIdx && activeRowAssistant?.accIdx === aIdx;
+                          const isDragged = draggedAcc?.dayIdx === dIdx && draggedAcc?.accIdx === aIdx;
+                          const isDragOver = dragOverAcc?.dayIdx === dIdx && dragOverAcc?.accIdx === aIdx;
 
                           return (
                             <div
                               key={aIdx}
+                              onDragOver={(e) => {
+                                e.preventDefault();
+                                if (draggedAcc && draggedAcc.dayIdx === dIdx && draggedAcc.accIdx !== aIdx) {
+                                  setDragOverAcc({ dayIdx: dIdx, accIdx: aIdx });
+                                }
+                              }}
+                              onDragLeave={() => setDragOverAcc(null)}
+                              onDrop={(e) => {
+                                e.preventDefault();
+                                if (draggedAcc && draggedAcc.dayIdx === dIdx && draggedAcc.accIdx !== aIdx) {
+                                  handleMoveAccomplishment(dIdx, draggedAcc.accIdx, aIdx);
+                                }
+                                setDraggedAcc(null);
+                                setDragOverAcc(null);
+                              }}
                               style={{
                                 background: 'var(--surface-2)',
                                 borderRadius: 'var(--radius-md)',
                                 padding: '0.75rem',
-                                border: isAssistantOpen
+                                border: isDragOver
+                                  ? '2px dashed var(--role-instructor)'
+                                  : isAssistantOpen
                                   ? '1px solid var(--role-instructor)'
                                   : '1px solid var(--border-subtle)',
+                                opacity: isDragged ? 0.4 : 1,
+                                transition: 'all 0.15s ease',
                                 position: 'relative',
                               }}
                             >
                               <div className="flex items-center justify-between" style={{ marginBottom: '6px' }}>
-                                <select
-                                  value={acc.category || 'STUDENT DEVELOPMENT'}
-                                  onChange={(e) => handleUpdateCategory(dIdx, aIdx, e.target.value)}
-                                  style={{
-                                    background: 'var(--surface-0)',
-                                    color: 'var(--role-instructor)',
-                                    border: '1px solid rgba(99, 102, 241, 0.3)',
-                                    borderRadius: 'var(--radius-sm)',
-                                    padding: '2px 8px',
-                                    fontSize: '11px',
-                                    fontWeight: 700,
-                                  }}
-                                >
-                                  {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
-                                    <option key={cat.id} value={cat.label} style={{ background: '#1c202e', color: '#FFF' }}>
-                                      {cat.label}
-                                    </option>
-                                  ))}
-                                </select>
-
                                 <div className="flex items-center gap-1.5">
+                                  <div
+                                    draggable={true}
+                                    onDragStart={(e) => {
+                                      e.dataTransfer.setData('text/plain', `${dIdx}:${aIdx}`);
+                                      setDraggedAcc({ dayIdx: dIdx, accIdx: aIdx });
+                                    }}
+                                    onDragEnd={() => {
+                                      setDraggedAcc(null);
+                                      setDragOverAcc(null);
+                                    }}
+                                    className="cursor-grab hover:text-white"
+                                    style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', padding: '2px' }}
+                                    title="Drag to reorder"
+                                  >
+                                    <GripVertical size={14} />
+                                  </div>
+
+                                  <select
+                                    value={acc.category || 'STUDENT DEVELOPMENT'}
+                                    onChange={(e) => handleUpdateCategory(dIdx, aIdx, e.target.value)}
+                                    style={{
+                                      background: 'var(--surface-0)',
+                                      color: 'var(--role-instructor)',
+                                      border: '1px solid rgba(99, 102, 241, 0.3)',
+                                      borderRadius: 'var(--radius-sm)',
+                                      padding: '2px 8px',
+                                      fontSize: '11px',
+                                      fontWeight: 700,
+                                    }}
+                                  >
+                                    {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
+                                      <option key={cat.id} value={cat.label} style={{ background: '#1c202e', color: '#FFF' }}>
+                                        {cat.label}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
+
+                                <div className="flex items-center gap-1">
+                                  {/* Position Move Controls */}
+                                  <div
+                                    className="flex items-center"
+                                    style={{
+                                      background: 'var(--surface-0)',
+                                      borderRadius: 'var(--radius-sm)',
+                                      border: '1px solid var(--border-subtle)',
+                                      padding: '1px 2px',
+                                      marginRight: '2px',
+                                    }}
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() => handleMoveAccomplishment(dIdx, aIdx, 0)}
+                                      disabled={aIdx === 0}
+                                      className="btn btn-ghost"
+                                      style={{
+                                        padding: '2px 4px',
+                                        color: aIdx === 0 ? 'var(--text-muted)' : 'var(--role-instructor)',
+                                        cursor: aIdx === 0 ? 'not-allowed' : 'pointer',
+                                        opacity: aIdx === 0 ? 0.35 : 1,
+                                      }}
+                                      title="Move directly to Top"
+                                    >
+                                      <ArrowUpToLine size={12} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleMoveAccomplishment(dIdx, aIdx, aIdx - 1)}
+                                      disabled={aIdx === 0}
+                                      className="btn btn-ghost"
+                                      style={{
+                                        padding: '2px 4px',
+                                        color: aIdx === 0 ? 'var(--text-muted)' : 'var(--text-secondary)',
+                                        cursor: aIdx === 0 ? 'not-allowed' : 'pointer',
+                                        opacity: aIdx === 0 ? 0.35 : 1,
+                                      }}
+                                      title="Move Up"
+                                    >
+                                      <ChevronUp size={13} />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleMoveAccomplishment(dIdx, aIdx, aIdx + 1)}
+                                      disabled={aIdx === (day.accomplishments?.length || 1) - 1}
+                                      className="btn btn-ghost"
+                                      style={{
+                                        padding: '2px 4px',
+                                        color: aIdx === (day.accomplishments?.length || 1) - 1 ? 'var(--text-muted)' : 'var(--text-secondary)',
+                                        cursor: aIdx === (day.accomplishments?.length || 1) - 1 ? 'not-allowed' : 'pointer',
+                                        opacity: aIdx === (day.accomplishments?.length || 1) - 1 ? 0.35 : 1,
+                                      }}
+                                      title="Move Down"
+                                    >
+                                      <ChevronDown size={13} />
+                                    </button>
+                                  </div>
+
                                   {/* Inline Grammarly-Style AI Assistant Trigger */}
                                   <button
                                     type="button"
@@ -1324,22 +1476,42 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                           );
                         })}
 
-                        {/* Add Activity Button */}
-                        <button
-                          type="button"
-                          onClick={() => handleAddAccomplishment(dIdx)}
-                          className="btn btn-ghost flex items-center justify-center gap-1.5"
-                          style={{
-                            padding: '0.4rem',
-                            fontSize: 'var(--text-xs)',
-                            border: '1px dashed var(--border-medium)',
-                            borderRadius: 'var(--radius-md)',
-                            color: 'var(--text-secondary)',
-                          }}
-                        >
-                          <Plus size={13} />
-                          <span>Add Accomplishment Row</span>
-                        </button>
+                        {/* Add Activity Buttons */}
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleAddAccomplishment(dIdx, 'bottom')}
+                            className="btn btn-ghost flex-1 flex items-center justify-center gap-1.5"
+                            style={{
+                              padding: '0.4rem',
+                              fontSize: 'var(--text-xs)',
+                              border: '1px dashed var(--border-medium)',
+                              borderRadius: 'var(--radius-md)',
+                              color: 'var(--text-secondary)',
+                            }}
+                          >
+                            <Plus size={13} />
+                            <span>Add Accomplishment Row (Bottom)</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleAddAccomplishment(dIdx, 'top')}
+                            className="btn btn-ghost flex items-center justify-center gap-1.5"
+                            style={{
+                              padding: '0.4rem 0.8rem',
+                              fontSize: 'var(--text-xs)',
+                              border: '1px dashed var(--border-medium)',
+                              borderRadius: 'var(--radius-md)',
+                              color: 'var(--role-instructor)',
+                              background: 'rgba(99, 102, 241, 0.08)',
+                            }}
+                            title="Add a new accomplishment row at the top of this day"
+                          >
+                            <ArrowUpToLine size={13} />
+                            <span>Add on Top</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
