@@ -295,15 +295,19 @@ export function enhanceReportOffline(daysData, styleMode = 'simple') {
  */
 function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = '') {
   if (!text) return '';
-  let cleaned = text.trim();
+  let raw = text.trim();
 
-  // Strip leading bullet points or quotes if present
-  cleaned = cleaned.replace(/^[•\-\*\s]+/, '').replace(/^["']|["']$/g, '').trim();
+  // 1. Clean bullet prefixes, quotes, and leading personal pronouns
+  let s = raw
+    .replace(/^[•\-\*\s]+/, '')
+    .replace(/^["']|["']$/g, '')
+    .trim();
 
-  // 1. Common spelling & typo fixes
-  const typos = [
-    [/\bi\b/g, 'I'],
-    [/\bi'm\b/gi, "I'm"],
+  // Strip leading "i ", "we ", "i have ", "we have ", "i am ", "i just "
+  s = s.replace(/^(i\s+have\s+|we\s+have\s+|i\s+am\s+|we\s+are\s+|i\s+just\s+|we\s+just\s+|i\s+|we\s+)/i, '');
+
+  // 2. Acronyms, typos, and term normalizations
+  const replacements = [
     [/\bgoogleclassroom\b/gi, 'Google Classroom'],
     [/\bgoogle classroom\b/gi, 'Google Classroom'],
     [/\bmsteams\b/gi, 'Microsoft Teams'],
@@ -327,95 +331,192 @@ function smartOfflineGrammarPolish(text, mode = 'simple', customInstruction = ''
     [/\bfinals\b/gi, 'final examinations'],
     [/\btroubleshoting\b/gi, 'troubleshooting'],
     [/\btrouble shooting\b/gi, 'troubleshooting'],
+    [/\bturn over\b/gi, 'turnover'],
+    [/\bturn-over\b/gi, 'turnover'],
+    [/\bflag ceremony\b/gi, 'flag raising ceremony'],
+    [/\bflag-raising\b/gi, 'flag raising'],
+    [/\bipcr cleaning\b/gi, 'IPCR files and MOVs organization'],
     [/\bipcr\b/gi, 'IPCR'],
     [/\bopcr\b/gi, 'OPCR'],
     [/\bmovs\b/gi, 'MOVs'],
     [/\bmov\b/gi, 'MOV'],
     [/\bcs59\b/gi, 'CS 59'],
     [/\bcc31\b/gi, 'CC 31'],
+    [/\bos\b/gi, 'Operating Systems'],
+    [/\bfop\b/gi, 'Fundamentals of Programming'],
     [/\bbscs\b/gi, 'BSCS'],
     [/\bqsu\b/gi, 'QSU'],
     [/\bcitcs\b/gi, 'CITCS'],
   ];
 
-  typos.forEach(([pattern, repl]) => {
-    cleaned = cleaned.replace(pattern, repl);
+  replacements.forEach(([rgx, rep]) => {
+    s = s.replace(rgx, rep);
   });
 
-  // Grammar agreement fixes
-  cleaned = cleaned.replace(/\ban\s+online\s+classes\b/gi, 'online classes');
-  cleaned = cleaned.replace(/\ba\s+online\s+classes\b/gi, 'online classes');
-  cleaned = cleaned.replace(/\ba\s+classes\b/gi, 'classes');
-  cleaned = cleaned.replace(/\ban\s+quizzes\b/gi, 'quizzes');
-  cleaned = cleaned.replace(/\ban\s+lectures\b/gi, 'lectures');
-  cleaned = cleaned.replace(/\bon the following subject\b/gi, 'for assigned class sections');
-  cleaned = cleaned.replace(/\bon the following subjects\b/gi, 'for assigned class sections');
-  cleaned = cleaned.replace(/\s+/g, ' ').trim();
+  // Preposition & grammatical glue fixes
+  s = s.replace(/\bparticipated\s+the\b/gi, 'participated in the');
+  s = s.replace(/\bparticipate\s+the\b/gi, 'participate in the');
+  s = s.replace(/\battend\s+and\s+participated\b/gi, 'attended and participated');
+  s = s.replace(/\battend\s+and\s+participate\b/gi, 'attended and participated');
+  s = s.replace(/\ban\s+online\s+classes\b/gi, 'online classes');
+  s = s.replace(/\ba\s+online\s+classes\b/gi, 'online classes');
+  s = s.replace(/\ba\s+classes\b/gi, 'classes');
+  s = s.replace(/\ban\s+quizzes\b/gi, 'quizzes');
+  s = s.replace(/\ban\s+lectures\b/gi, 'lectures');
+  s = s.replace(/\bon the following subject\b/gi, 'for assigned class sections');
+  s = s.replace(/\bon the following subjects\b/gi, 'for assigned class sections');
+  s = s.replace(/\s+/g, ' ').trim();
 
-  if (cleaned.length > 0) {
-    cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
-  }
-
+  // Mode: 'grammar' - Just fix grammar, spelling, and sentence case
   if (mode === 'grammar') {
-    return cleaned.endsWith('.') ? cleaned : `${cleaned}.`;
+    if (s.length > 0) {
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+      s = s.replace(/^Attend\b/, 'Attended');
+      s = s.replace(/^Participate\b/, 'Participated');
+      s = s.replace(/^Conduct\b/, 'Conducted');
+      s = s.replace(/^Prepare\b/, 'Prepared');
+      s = s.replace(/^Check\b/, 'Checked');
+      s = s.replace(/^Administer\b/, 'Administered');
+      if (!s.endsWith('.')) s += '.';
+    }
+    return s;
   }
 
-  // Action verb & academic restructuring
-  let transformed = cleaned;
+  const lower = s.toLowerCase();
+  let result = s;
 
-  if (mode === 'simple') {
-    if (/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i, 'Prepared ');
-    } else if (/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i, 'Checked and recorded ');
-    } else if (/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i, 'Presented lecture on ');
-    } else if (/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i, 'Organized and finalized ');
-    } else if (/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i, 'Conducted lecture on ');
-    } else if (/^(pamphlet|brochure|handout|module)\b/i.test(transformed)) {
-      transformed = `Developed ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
-    } else if (!/^(Conducted|Prepared|Facilitated|Administered|Evaluated|Organized|Attended|Developed|Coordinated|Presented|Checked)\b/i.test(transformed)) {
-      transformed = `Conducted ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
+  // 3. SEMANTIC DOMAIN RECOGNITION
+
+  // Domain A: Flag raising / Turnover / Ceremonies / University Assemblies
+  if (lower.includes('flag') || lower.includes('turnover') || lower.includes('ceremony') || lower.includes('convocation')) {
+    const hasFlag = lower.includes('flag');
+    const hasTurnover = lower.includes('turnover');
+
+    let eventDesc = 'flag raising and turnover ceremony';
+    if (hasFlag && hasTurnover) {
+      eventDesc = 'flag raising and turnover ceremony';
+    } else if (hasFlag) {
+      eventDesc = 'flag raising ceremony';
+    } else if (hasTurnover) {
+      eventDesc = 'turnover ceremony';
+    } else if (lower.includes('convocation')) {
+      eventDesc = 'university convocation ceremony';
     }
-  } else if (mode === 'formal') {
-    if (/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(made|created|prepare|prepared|making|develop|developed)\s+/i, 'Prepared and developed instructional materials for ');
-    } else if (/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(check|checked|checking|recorded|grade|graded)\s+/i, 'Evaluated student academic outputs and recorded official preliminary grades for ');
-    } else if (/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(present|presented|presentation|discuss|discussed|discussing)\s+(on|about|for)?\s*/i, 'Facilitated comprehensive instructional lecture presentation on ');
-    } else if (/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(clean|cleaned|cleaning|organize|organized|organizing)\s+/i, 'Systematically compiled and finalized Means of Verification (MOVs) for ');
-    } else if (/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i.test(transformed)) {
-      transformed = transformed.replace(/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted|lecture|lectured)\s+/i, 'Facilitated higher-education instructional lectures on ');
-    } else if (/^(pamphlet|brochure|handout|module)\b/i.test(transformed)) {
-      transformed = `Developed and published instructional ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
-    } else if (!/^(Facilitated|Administered|Evaluated|Systematically|Coordinated|Spearheaded)\b/i.test(transformed)) {
-      transformed = `Facilitated academic instruction regarding ${transformed.charAt(0).toLowerCase() + transformed.slice(1)}`;
+
+    if (mode === 'shorten') {
+      result = `Attended ${eventDesc}`;
+    } else if (mode === 'formal') {
+      result = `Attended and actively participated in the official institutional ${eventDesc}`;
+    } else {
+      result = `Attended and participated in the institutional ${eventDesc}`;
     }
-  } else if (mode === 'shorten') {
-    transformed = transformed
-      .replace(/Conducted lecture and laboratory workshops on the following subjects:\s*/i, '')
-      .replace(/Facilitated instructional lecture sessions on\s*/i, 'Conducted ')
-      .replace(/Prepared and developed instructional materials for\s*/i, 'Prepared ')
-      .replace(/Systematically compiled and finalized Means of Verification \(MOVs\) for\s*/i, 'Finalized MOVs for ')
-      .replace(/Evaluated student academic outputs and recorded official preliminary grades for\s*/i, 'Recorded grades for ')
-      .trim();
+  }
+
+  // Domain B: Meetings / Conferences / Assemblies
+  else if (lower.includes('meeting') || lower.includes('assembly') || lower.includes('conference')) {
+    let meetingType = 'departmental faculty meeting';
+    if (lower.includes('dean')) meetingType = 'faculty meeting with the College Dean';
+    else if (lower.includes('department') || lower.includes('dept')) meetingType = 'departmental faculty meeting';
+    else if (lower.includes('curriculum')) meetingType = 'curriculum review meeting';
+
+    if (mode === 'shorten') {
+      result = `Attended ${meetingType}`;
+    } else if (mode === 'formal') {
+      result = `Participated in the official ${meetingType}`;
+    } else {
+      result = `Attended ${meetingType}`;
+    }
+  }
+
+  // Domain C: IPCR / OPCR / MOVs / Administrative Organizing
+  else if (lower.includes('ipcr') || lower.includes('opcr') || lower.includes('mov') || lower.includes('cleaning of files')) {
+    let focus = 'IPCR documentation';
+    if (lower.includes('pamphlet') || lower.includes('troubleshooting')) {
+      focus = 'instructional pamphlet on basic computer troubleshooting for IPCR';
+    } else if (lower.includes('mov')) {
+      focus = 'Means of Verification (MOVs) for IPCR';
+    }
+
+    if (lower.includes('pamphlet') || lower.includes('brochure') || lower.includes('module')) {
+      if (mode === 'shorten') result = 'Prepared IPCR computer troubleshooting pamphlet';
+      else if (mode === 'formal') result = `Developed and finalized ${focus}`;
+      else result = `Prepared ${focus}`;
+    } else {
+      if (mode === 'shorten') result = 'Organized files and IPCR MOVs';
+      else if (mode === 'formal') result = 'Systematically compiled and organized Means of Verification (MOVs) for institutional IPCR documentation';
+      else result = 'Organized files and finalized Means of Verification (MOVs) for IPCR';
+    }
+  }
+
+  // Domain D: Examinations / Quizzes / Assessments / Prelims / Finals
+  else if (lower.includes('quiz') || lower.includes('exam') || lower.includes('test') || lower.includes('grading') || lower.includes('grade')) {
+    const isGrading = lower.includes('grade') || lower.includes('grading') || lower.includes('record') || lower.includes('check');
+    let subject = '';
+    if (lower.includes('cs 59')) subject = ' for CS 59 Operating Systems';
+    else if (lower.includes('cc 31')) subject = ' for CC 31 Fundamentals of Programming';
+
+    if (isGrading) {
+      if (mode === 'shorten') result = `Recorded student grades${subject}`;
+      else if (mode === 'formal') result = `Evaluated examination outputs and officially recorded preliminary grades${subject}`;
+      else result = `Evaluated student deliverables and recorded preliminary scores${subject}`;
+    } else {
+      const examName = lower.includes('quiz') ? 'formative quizzes' : 'preliminary examinations';
+      if (mode === 'shorten') result = `Administered ${examName}${subject}`;
+      else if (mode === 'formal') result = `Facilitated and administered official ${examName}${subject}`;
+      else result = `Administered ${examName}${subject}`;
+    }
+  }
+
+  // Domain E: Teaching / Lecture / Presentation / Syllabus / Classroom
+  else if (lower.includes('lecture') || lower.includes('teach') || lower.includes('presentation') || lower.includes('syllabus') || lower.includes('class') || lower.includes('online class')) {
+    let topicOrSubject = '';
+    if (lower.includes('cs 59')) topicOrSubject = 'CS 59 Operating Systems';
+    else if (lower.includes('cc 31')) topicOrSubject = 'CC 31 Fundamentals of Programming';
+
+    if (lower.includes('syllabus')) {
+      if (mode === 'shorten') result = 'Conducted syllabus orientation';
+      else if (mode === 'formal') result = 'Facilitated subject syllabus alignment and instructional course overview';
+      else result = 'Conducted syllabus orientation and course overview for students';
+    } else if (lower.includes('presentation') || lower.includes('slides')) {
+      if (mode === 'shorten') result = `Prepared ${topicOrSubject || 'lecture'} presentation slides`;
+      else if (mode === 'formal') result = `Developed instructional presentation materials and slide decks for ${topicOrSubject || 'assigned courses'}`;
+      else result = `Prepared lecture presentation for ${topicOrSubject || 'assigned courses'}`;
+    } else if (lower.includes('online class') || lower.includes('google classroom')) {
+      if (mode === 'shorten') result = 'Conducted online classes via Google Classroom';
+      else if (mode === 'formal') result = 'Facilitated synchronous and asynchronous instructional classes using Google Classroom';
+      else result = 'Conducted online lecture sessions via Google Classroom for assigned class sections';
+    } else {
+      if (mode === 'shorten') result = `Conducted lecture on ${topicOrSubject || 'assigned subjects'}`;
+      else if (mode === 'formal') result = `Facilitated instructional lecture sessions on ${topicOrSubject || 'assigned subjects'}`;
+      else result = `Conducted lecture and discussion on ${topicOrSubject || 'assigned subjects'}`;
+    }
+  }
+
+  // Domain F: General fallback (cleanly normalizes verbs without doubling)
+  else {
+    let cleanFallback = s;
+    cleanFallback = cleanFallback.replace(/^(i\s+|we\s+)?(made|created|prepare|prepared|make)\s+/i, 'Prepared ');
+    cleanFallback = cleanFallback.replace(/^(i\s+|we\s+)?(check|checked|checking)\s+/i, 'Checked ');
+    cleanFallback = cleanFallback.replace(/^(i\s+|we\s+)?(clean|cleaned|cleaning)\s+/i, 'Organized ');
+    cleanFallback = cleanFallback.replace(/^(i\s+|we\s+)?(teach|taught|teaching|conduct|conducted)\s+/i, 'Conducted ');
+
+    if (!/^(Attended|Conducted|Prepared|Facilitated|Administered|Evaluated|Organized|Developed|Coordinated|Checked|Presented)\b/i.test(cleanFallback)) {
+      cleanFallback = `Conducted ${cleanFallback.charAt(0).toLowerCase() + cleanFallback.slice(1)}`;
+    }
+    result = cleanFallback;
   }
 
   if (customInstruction) {
-    transformed = `${transformed} (${customInstruction})`;
+    result = `${result} (${customInstruction})`;
   }
 
-  transformed = transformed.trim();
-  if (transformed.length > 0) {
-    transformed = transformed.charAt(0).toUpperCase() + transformed.slice(1);
-    if (!transformed.endsWith('.')) transformed += '.';
+  result = result.trim();
+  if (result.length > 0) {
+    result = result.charAt(0).toUpperCase() + result.slice(1);
+    if (!result.endsWith('.')) result += '.';
   }
 
-  return transformed;
+  return result;
 }
 
 let CACHED_WORKING_MODEL = null;
@@ -461,14 +562,18 @@ export async function refineSingleNarrative({
   }
 
   const prompt = `
-You are a writing assistant for university faculty accomplishment reports.
-Rewrite this accomplishment narrative based on the style requirement:
+You are an expert academic writing assistant for university faculty accomplishment reports (Philippine Higher Education / State University standard).
+Your task is to refine and rewrite a single faculty accomplishment bullet point to be grammatically flawless, natural, and professional.
 
-Category: ${category}
-Original Input: "${narrative}"
-Style Requirement: ${styleDirective}
+Faculty Category: ${category}
+User Draft: "${narrative}"
+Target Style: ${styleDirective}
 
-Return ONLY the rewritten sentence as plain text without quotes, markdown, or commentary.
+Rules:
+1. Do NOT add fabricated subjects, class times, or topics that the user did not mention.
+2. If the user mentions attending a ceremony, flag raising, meeting, or turnover, output a clean attendance sentence (e.g. "Attended and participated in the institutional flag raising and turnover ceremony.").
+3. Eliminate informal filler, fix typos ("turn over" -> "turnover", "quizes" -> "quizzes"), fix preposition agreement ("participated the" -> "participated in the"), and ensure proper past-tense academic phrasing.
+4. Return ONLY the final polished sentence without quotation marks, bullet symbols, markdown, or commentary.
 `;
 
   let candidateModels = [
