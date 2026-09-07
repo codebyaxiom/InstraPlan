@@ -1,0 +1,452 @@
+{
+  "communities": {
+    "0": [
+      "branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@bcb8c9d87f1c480272d5a03f95e1c63a377420f1",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@c1cd104afa1992d15bd8001532f2505555b76be5",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@cdb1904d64972ea1559d1ad2bf5524cf3379ffdd",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@f66f972d5c93ca05f49fa5e2c22ac6d3ffc71db6",
+      "layout_appshell",
+      "layout_appshell_appshell",
+      "layout_header",
+      "layout_header_header",
+      "lib_supabase",
+      "lib_supabase_issupabaseconfigured",
+      "pages_calendarpage",
+      "pages_calendarpage_calendarpage",
+      "pages_calendarpage_day_names",
+      "pages_rolepage",
+      "pages_rolepage_rolepage",
+      "projects_projectlist",
+      "projects_projectlist_projectlist",
+      "roles_rolenavitem",
+      "roles_rolenavitem_rolenavitem",
+      "src_main",
+      "ui_button",
+      "ui_button_button",
+      "ui_confirmmodal",
+      "ui_confirmmodal_confirmmodal",
+      "ui_emptystate",
+      "ui_emptystate_emptystate",
+      "ui_iconbutton",
+      "ui_iconbutton_iconbutton",
+      "ui_modal",
+      "ui_modal_modal",
+      "ui_progressbar",
+      "ui_progressbar_progressbar",
+      "ui_tooltip",
+      "ui_tooltip_tooltip",
+      "vite_config"
+    ],
+    "1": [
+      "commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@c1aa4bef9e578210af5edb11146e1c58ed4bf7ec",
+      "lib_aireportgenerator",
+      "lib_aireportgenerator_ai_refinement_styles",
+      "lib_aireportgenerator_day_names",
+      "lib_aireportgenerator_enhancereportoffline",
+      "lib_aireportgenerator_extractmonthlydata",
+      "lib_aireportgenerator_formattimerange",
+      "lib_aireportgenerator_parsecourseinfo",
+      "lib_aireportgenerator_refinesinglenarrative",
+      "lib_aireportgenerator_smartofflinegrammarpolish",
+      "lib_aireportgenerator_synthesizereportwithai",
+      "lib_philippineholidays",
+      "lib_philippineholidays_extractsuspensionreference",
+      "lib_philippineholidays_geteastersunday",
+      "lib_philippineholidays_getlastmondayofaugust",
+      "lib_philippineholidays_getmonthholidays",
+      "lib_philippineholidays_getphilippineholiday",
+      "lib_philippineholidays_isspecialnonworkingmemotask",
+      "lib_reporttemplate",
+      "lib_reporttemplate_accomplishment_categories",
+      "lib_reporttemplate_default_faculty_profile",
+      "lib_reporttemplate_default_remarks",
+      "lib_reporttemplate_getfacultyprofile",
+      "lib_reporttemplate_month_options",
+      "lib_reporttemplate_savefacultyprofile",
+      "reports_instructorreportmodal",
+      "reports_instructorreportmodal_instructorreportmodal"
+    ],
+    "2": [
+      "branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@ccd80b705f30b6501201765f06a7845998b414c6",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@d4bb148a48ed32c21573b87601ac9a99e9f365ba",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@dc526210a8279ba3918d29b5574ebbb45b801dad",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@e08807d0ed4d1941dbe3b2d7cb2c2fdbce129a87",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@e2e9e0a593d42ae12427768744a8086562efb49a",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@f5bbf92080473acfaf425f7101a3b29938c82e88",
+      "commit:repo:github.com/codebyaxiom/InstraPlan@fa0e2b44898f9820943dc7a77ea0f54964123e1e",
+      "reports_reportprintdocument",
+      "reports_reportprintdocument_cleanbullettext",
+      "reports_reportprintdocument_groupaccomplishmentsbycategory",
+      "reports_reportprintdocument_reportprintdocument"
+    ],
+    "3": [
+      "commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "context_appcontext_appprovider",
+      "hooks_useappcontext_useappcontext",
+      "layout_mobilenavbar",
+      "layout_mobilenavbar_mobilenavbar",
+      "layout_sidebar",
+      "layout_sidebar_sidebar",
+      "pages_schedulepage",
+      "pages_schedulepage_day_tabs",
+      "pages_schedulepage_schedulepage",
+      "projects_projectform",
+      "projects_projectform_projectform",
+      "roles_rolemanager",
+      "roles_rolemanager_color_presets",
+      "roles_rolemanager_icon_options",
+      "roles_rolemanager_rolemanager",
+      "schedule_scheduleform",
+      "schedule_scheduleform_days_of_week",
+      "schedule_scheduleform_scheduleform",
+      "src_app",
+      "src_app_app",
+      "src_app_mainapp",
+      "tasks_subtaskitem",
+      "tasks_subtaskitem_subtaskitem",
+      "tasks_subtasklist",
+      "tasks_subtasklist_subtasklist",
+      "ui_toastcontainer",
+      "ui_toastcontainer_toastcontainer"
+    ],
+    "4": [
+      "hooks_useupnext",
+      "hooks_useupnext_day_order",
+      "hooks_useupnext_useupnext",
+      "lib_dateutils",
+      "lib_dateutils_formatduedate",
+      "lib_dateutils_formatduration",
+      "lib_dateutils_formattimeslot",
+      "lib_dateutils_getcurrentdayofweek",
+      "lib_dateutils_timetominutes",
+      "projects_projectcard",
+      "projects_projectcard_projectcard",
+      "schedule_schedulecard",
+      "schedule_schedulecard_schedulecard",
+      "schedule_schedulelist",
+      "schedule_schedulelist_days_of_week",
+      "schedule_schedulelist_schedulelist",
+      "schedule_upnextchip",
+      "schedule_upnextchip_upnextchip",
+      "schedule_weeklygrid",
+      "schedule_weeklygrid_days",
+      "schedule_weeklygrid_weeklygrid",
+      "tasks_taskcard",
+      "tasks_taskcard_taskcard"
+    ],
+    "5": [
+      "routes_projects",
+      "routes_projects_router",
+      "routes_roles",
+      "routes_roles_router",
+      "routes_schedule",
+      "routes_schedule_router",
+      "routes_subtasks",
+      "routes_subtasks_router",
+      "routes_tasks",
+      "routes_tasks_router",
+      "server_db",
+      "server_db_dbconfig",
+      "server_db_dirname",
+      "server_db_filename",
+      "server_db_getpool",
+      "server_db_initdatabase",
+      "server_db_seeddefaultdata",
+      "server_index",
+      "server_index_app",
+      "server_index_dirname",
+      "server_index_filename",
+      "server_index_startserver"
+    ],
+    "6": [
+      "context_actions",
+      "context_actions_actions",
+      "context_appcontext",
+      "context_appcontext_appcontext",
+      "context_appcontext_initialstate",
+      "context_appcontext_initialuistate",
+      "context_appcontext_rootreducer",
+      "context_appcontext_useappcontext",
+      "hooks_useappcontext",
+      "reducers_projectsreducer",
+      "reducers_projectsreducer_projectsreducer",
+      "reducers_rolesreducer",
+      "reducers_rolesreducer_rolesreducer",
+      "reducers_schedulereducer",
+      "reducers_schedulereducer_schedulereducer",
+      "reducers_tasksreducer",
+      "reducers_tasksreducer_subtasksreducer",
+      "reducers_tasksreducer_tasksreducer",
+      "reducers_uireducer",
+      "reducers_uireducer_uireducer"
+    ],
+    "7": [
+      "lib_aireportgenerator_extractmemoreference",
+      "lib_aireportgenerator_isofficialmemotask",
+      "lib_priorityutils",
+      "lib_priorityutils_priority_config",
+      "lib_priorityutils_sorttasks",
+      "lib_priorityutils_suggestpriorityfromduedate",
+      "tasks_taskdetailpanel",
+      "tasks_taskdetailpanel_taskdetailpanel",
+      "tasks_taskform",
+      "tasks_taskform_minutestounit",
+      "tasks_taskform_unittominutes",
+      "tasks_tasklist",
+      "tasks_tasklist_tasklist",
+      "ui_badge",
+      "ui_badge_badge"
+    ],
+    "8": [
+      "layout_statusbar",
+      "layout_statusbar_statusbar",
+      "lib_api",
+      "lib_api_api",
+      "lib_api_default_roles",
+      "lib_api_default_schedule",
+      "lib_api_default_tasks",
+      "lib_api_expressrequest",
+      "lib_api_getdatabasestatus",
+      "lib_api_getls",
+      "lib_api_ls_keys",
+      "lib_api_setls"
+    ],
+    "9": [
+      "server_schema",
+      "server_schema_projects",
+      "server_schema_reminders",
+      "server_schema_roles",
+      "server_schema_schedule",
+      "server_schema_subtasks",
+      "server_schema_tasks"
+    ],
+    "10": [
+      "server_supabase_schema",
+      "server_supabase_schema_public_projects",
+      "server_supabase_schema_public_roles",
+      "server_supabase_schema_public_schedule",
+      "server_supabase_schema_public_subtasks",
+      "server_supabase_schema_public_tasks"
+    ]
+  },
+  "cohesion": {
+    "0": 0.06871035940803383,
+    "1": 0.1092436974789916,
+    "2": 0.15120967741935484,
+    "3": 0.07407407407407407,
+    "4": 0.10276679841897234,
+    "5": 0.09523809523809523,
+    "6": 0.13157894736842105,
+    "7": 0.14285714285714285,
+    "8": 0.16666666666666666,
+    "9": 0.5714285714285714,
+    "10": 0.6666666666666666
+  },
+  "gods": [
+    {
+      "id": "hooks_useappcontext_useappcontext",
+      "label": "useAppContext()",
+      "edges": 24,
+      "degree": 24
+    },
+    {
+      "id": "context_actions_actions",
+      "label": "ACTIONS",
+      "edges": 7,
+      "degree": 7
+    },
+    {
+      "id": "server_db_getpool",
+      "label": "getPool()",
+      "edges": 6,
+      "degree": 6
+    },
+    {
+      "id": "lib_dateutils_formattimeslot",
+      "label": "formatTimeSlot()",
+      "edges": 6,
+      "degree": 6
+    },
+    {
+      "id": "server_schema_tasks",
+      "label": "tasks",
+      "edges": 5,
+      "degree": 5
+    },
+    {
+      "id": "lib_dateutils_formatduedate",
+      "label": "formatDueDate()",
+      "edges": 5,
+      "degree": 5
+    },
+    {
+      "id": "lib_philippineholidays_getmonthholidays",
+      "label": "getMonthHolidays()",
+      "edges": 5,
+      "degree": 5
+    },
+    {
+      "id": "server_schema_roles",
+      "label": "roles",
+      "edges": 4,
+      "degree": 4
+    },
+    {
+      "id": "server_supabase_schema_public_roles",
+      "label": "public.roles",
+      "edges": 4,
+      "degree": 4
+    },
+    {
+      "id": "server_supabase_schema_public_tasks",
+      "label": "public.tasks",
+      "edges": 4,
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "03598fc feat(ui): add Accomplishment Report button directly to Sidebar navigation",
+      "target": "feat/instructor-accomplishment-report",
+      "source_files": [
+        "git",
+        "git"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "ON_BRANCH",
+      "note": "Bridges community 3 → community 2"
+    },
+    {
+      "source": "03598fc feat(ui): add Accomplishment Report button directly to Sidebar navigation",
+      "target": "9043be3 fix(modal): portal Accomplishment Report modal directly to document.body with fixed inset and high z-index",
+      "source_files": [
+        "git",
+        "git"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "PARENT_OF",
+      "note": "Bridges community 3 → community 1"
+    },
+    {
+      "source": "07cf21e docs(rules): enforce Human-in-the-Loop Review Gate for staging preview before production merge",
+      "target": "feat/instructor-accomplishment-report",
+      "source_files": [
+        "git",
+        "git"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "ON_BRANCH",
+      "note": "Bridges community 0 → community 2"
+    },
+    {
+      "source": "4e015b9 fix(assistant): prevent race conditions, keep assistant open for instant style switching, and add Revert Original button",
+      "target": "feat/instructor-accomplishment-report",
+      "source_files": [
+        "git",
+        "git"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "ON_BRANCH",
+      "note": "Bridges community 1 → community 2"
+    },
+    {
+      "source": "7704c54 docs: add Session Continuation Summary for new chat transition",
+      "target": "a1cac53 feat(reports): implement Instructor Monthly Accomplishment Report generator with AI synthesis and print layout",
+      "source_files": [
+        "git",
+        "git"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "PARENT_OF",
+      "note": "Bridges community 0 → community 1"
+    }
+  ],
+  "labels": {
+    "0": "Main Releases & Core Architecture",
+    "1": "AI Accomplishment Report & Holidays",
+    "2": "Official Print Engine & Letterhead",
+    "3": "App Shell, Navigation & Forms",
+    "4": "Date Utilities, Schedule & Timetable",
+    "5": "Express Backend REST API Routes",
+    "6": "Global State Management & Reducers",
+    "7": "Task Management, Priority & Memos",
+    "8": "Universal API Client & Status Sync",
+    "9": "MySQL Relational Database Schema",
+    "10": "Supabase Cloud PostgreSQL Schema"
+  },
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `useAppContext()` connect `App Shell, Navigation & Forms` to `Global State Management & Reducers`, `Date Utilities, Schedule & Timetable`, `Main Releases & Core Architecture`, `Universal API Client & Status Sync`, `AI Accomplishment Report & Holidays`, `Task Management, Priority & Memos`?",
+      "why": "High betweenness centrality (0.100) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `isOfficialMemoTask()` connect `Task Management, Priority & Memos` to `AI Accomplishment Report & Holidays`?",
+      "why": "High betweenness centrality (0.004) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `__filename`, `__dirname`, `dbConfig` to the rest of the system?",
+      "why": "27 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Main Releases & Core Architecture` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.06871035940803383 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `AI Accomplishment Report & Holidays` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1092436974789916 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `App Shell, Navigation & Forms` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Date Utilities, Schedule & Timetable` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10276679841897234 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

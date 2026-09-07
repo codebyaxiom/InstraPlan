@@ -3,14 +3,14 @@
   "branchName": "feat/instructor-accomplishment-report",
   "worktreePath": "D:\\Projects\\web_projects\\InstraPlan",
   "upstream": "origin/feat/instructor-accomplishment-report",
-  "mergeBase": "81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+  "mergeBase": "f5bbf92080473acfaf425f7101a3b29938c82e88",
   "firstSeenHead": "81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
-  "lastSeenHead": "81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
-  "lastAnalyzedHead": "81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+  "lastSeenHead": "0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+  "lastAnalyzedHead": "0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
   "stale": false,
   "staleReason": null,
   "staleSince": null,
   "lifecycleEvent": null,
   "createdAt": "2026-08-22T16:17:10.724Z",
-  "updatedAt": "2026-08-22T16:17:10.724Z"
+  "updatedAt": "2026-09-07T03:45:03.855Z"
 }

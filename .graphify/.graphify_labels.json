@@ -1,16 +1,13 @@
 {
-  "version": 1,
-  "labels": {
-    "0": "Backend REST API Routes & DB Pool",
-    "1": "AI Accomplishment Report & Narrative Refinement",
-    "2": "Academic Schedule Cards & Timetable Views",
-    "3": "App Shell, Navigation & Entity Forms",
-    "4": "Official QSU Letterhead & Master Print Engine",
-    "5": "Modal System & Academic Calendar Timeline",
-    "6": "Global State Management, Context & Reducers",
-    "7": "Universal API Client & Local Storage Cache",
-    "8": "Express Server Bootstrap & DB Seeder",
-    "9": "MySQL Relational Database Schema",
-    "10": "Supabase Cloud PostgreSQL Schema"
-  }
+  "0": "Main Releases & Core Architecture",
+  "1": "AI Accomplishment Report & Holidays",
+  "2": "Official Print Engine & Letterhead",
+  "3": "App Shell, Navigation & Forms",
+  "4": "Date Utilities, Schedule & Timetable",
+  "5": "Express Backend REST API Routes",
+  "6": "Global State Management & Reducers",
+  "7": "Task Management, Priority & Memos",
+  "8": "Universal API Client & Status Sync",
+  "9": "MySQL Relational Database Schema",
+  "10": "Supabase Cloud PostgreSQL Schema"
 }

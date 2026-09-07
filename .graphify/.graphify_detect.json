@@ -1,6 +1,7 @@
 {
   "files": {
     "code": [
+      ".graphify/studio/assets/index-CU5cXRnL.js",
       "server/db.js",
       "server/index.js",
       "server/routes/projects.js",
@@ -55,6 +56,7 @@
       "src/lib/aiReportGenerator.js",
       "src/lib/api.js",
       "src/lib/dateUtils.js",
+      "src/lib/philippineHolidays.js",
       "src/lib/priorityUtils.js",
       "src/lib/reportTemplate.js",
       "src/lib/supabase.js",
@@ -67,6 +69,10 @@
     "document": [
       ".agents/rules/second_brain_integration.md",
       ".github/workflows/deploy.yml",
+      ".graphify/GRAPH_REPORT.md",
+      ".graphify/studio/index.html",
+      ".graphify/studio/studio-template.html",
+      ".graphify/studio/studio.html",
       "README.md",
       "docs/Obsidian_Second_Brain_Engineering_Playbook.md",
       "docs/Session_Continuation_Summary.md",
@@ -88,15 +94,15 @@
     ],
     "video": []
   },
-  "total_files": 79,
-  "total_words": 86210,
+  "total_files": 85,
+  "total_words": 114679,
   "needs_graph": true,
   "warning": null,
   "skipped_sensitive": [],
   "graphifyignore_patterns": 28,
   "git": {
     "source_owner": "git",
-    "source_hash": "81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+    "source_hash": "0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
     "branches": [
       "feat/instructor-accomplishment-report",
       "main"
@@ -110,11 +116,11 @@
     "source": "default-auto",
     "root": ".",
     "git_root": ".",
-    "head": "81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
-    "candidate_count": 85,
-    "included_count": 79,
-    "excluded_untracked_count": 67,
-    "excluded_ignored_count": 15760,
+    "head": "0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+    "candidate_count": 168,
+    "included_count": 85,
+    "excluded_untracked_count": 0,
+    "excluded_ignored_count": 15764,
     "excluded_sensitive_count": 0,
     "missing_committed_count": 0,
     "warnings": [],

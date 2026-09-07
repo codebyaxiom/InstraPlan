@@ -2,7 +2,7 @@
   "schema": "graphify_workspace_manifest_v1",
   "schema_version": 1,
   "contract": "workspace-bundle-contract-v1",
-  "generated_at": "2026-08-22T16:22:21.559Z",
+  "generated_at": "2026-09-07T03:45:34.192Z",
   "graph_hash": null,
   "present_count": 4,
   "artifacts": [
@@ -11,8 +11,8 @@
       "path": "entities.json",
       "schema": null,
       "present": true,
-      "sha256": "2fd3cfe279a68cb25818e9b977d531497f7dd33c74031ad8c7293f5160ba3a15",
-      "size_bytes": 40675,
+      "sha256": "4d3159cb569bdebc1056b0d2c996df97edaae53cd9866f7d5930c0029c9308e4",
+      "size_bytes": 50773,
       "role": "entities"
     },
     {
@@ -20,8 +20,8 @@
       "path": "graph.json",
       "schema": null,
       "present": true,
-      "sha256": "6bb210ce872a0978e93e6c1b45bf5b860c6a74b56b51d676b1334f1ba34afece",
-      "size_bytes": 323309,
+      "sha256": "8603a8380eb6564b6e4f1dbcbe25b5fd4d0a99928a40930505b79bfc6d3b0aad",
+      "size_bytes": 377038,
       "role": "graph"
     },
     {
@@ -38,8 +38,8 @@
       "path": "scene.json",
       "schema": null,
       "present": true,
-      "sha256": "ae15b5a25e7e1f02d946d613618a867efa7a94ac32c4c9feb90322c72d44a64b",
-      "size_bytes": 153318,
+      "sha256": "eb5dd54628182cdd4b643ed4bedcf27878d86e727160fb0ea7025f34f8d3ef24",
+      "size_bytes": 183937,
       "role": "scene"
     },
     {
