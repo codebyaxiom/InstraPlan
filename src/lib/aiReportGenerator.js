@@ -99,7 +99,60 @@ export function formatTimeRange(startTime, endTime) {
 }
 
 /**
+ * Detects whether a task is an authorized official duty / with memorandum.
+ * Checks explicit flags or keyword patterns in title and description.
+ */
+export function isOfficialMemoTask(task) {
+  if (!task) return false;
+  if (task.is_official_duty || task.with_memo || task.isOfficialDuty || task.withMemo) {
+    return true;
+  }
+  const text = `${task.title || ''} ${task.description || ''}`.toLowerCase();
+
+  // Memo / administrative patterns
+  const memoPatterns = [
+    /\bmemo\b/,
+    /\bmemorandum\b/,
+    /\bspecial\s*order\b/,
+    /\bs\.?o\.?\s*#?\d*/,
+    /\btravel\s*order\b/,
+    /\bt\.?o\.?\s*#?\d*/,
+    /\bofficial\s*business\b/,
+    /\b\(?ob\)?\b/,
+    /\bofficial\s*time\b/,
+    /\bofficial\s*duty\b/,
+    /\bofficial\s*overtime\b/,
+    /\bcommencement\b/,
+    /\bconvocation\b/,
+    /\bgraduation\b/,
+    /\bbaccalaureate\b/,
+    /\baccreditation\b/,
+    /\bboard\s*exam\b/,
+    /\bproctoring\b/,
+    /\bweekend\s*duty\b/,
+    /\buniversity\s*event\b/,
+    /\[memo[^\]]*\]/i,
+  ];
+
+  return memoPatterns.some((pattern) => pattern.test(text));
+}
+
+/**
+ * Extracts memo reference string if present (e.g. "Memo No. 12, s. 2026")
+ */
+export function extractMemoReference(task) {
+  if (!task) return null;
+  if (task.memo_ref || task.memoRef) return task.memo_ref || task.memoRef;
+  const text = `${task.title || ''} ${task.description || ''}`;
+  const match = text.match(/\[(?:memo|so|special order|ref):\s*([^\]]+)\]/i) ||
+                text.match(/\b(?:memo(?:randum)?\s*(?:no\.?|#)?\s*[\w\d\-\,\.\s]+)/i) ||
+                text.match(/\b(?:special\s*order\s*(?:no\.?|#)?\s*[\w\d\-\,\.\s]+)/i);
+  return match ? match[0].replace(/^\[|\]$/g, '').trim() : null;
+}
+
+/**
  * Extracts and maps monthly data for the instructor role.
+ * Supports flexible weekend filtering (weekdays_and_memo, weekdays_only, all).
  */
 export function extractMonthlyData({
   year,
@@ -108,6 +161,7 @@ export function extractMonthlyData({
   schedule = [],
   roles = [],
   instructorRoleId = null,
+  weekendFilterMode = 'weekdays_and_memo', // 'weekdays_and_memo' | 'weekdays_only' | 'all'
 }) {
   const daysCount = getDaysInMonth(new Date(year, month, 1));
   const monthName = format(new Date(year, month, 1), 'MMMM');
@@ -130,6 +184,7 @@ export function extractMonthlyData({
 
   for (let dayNum = 1; dayNum <= daysCount; dayNum++) {
     const currentDate = new Date(year, month, dayNum);
+    const isCurrentDayWeekend = isWeekend(currentDate);
     const dayOfWeekIndex = getDay(currentDate);
     const dayOfWeekStr = DAY_NAMES[dayOfWeekIndex];
     const formattedDayOfWeek = format(currentDate, 'EEEE');
@@ -159,7 +214,7 @@ export function extractMonthlyData({
         };
       });
 
-    // 2. Get tasks completed on this day
+    // 2. Get tasks completed/due on this day
     const dayTasks = instructorTasks.filter((t) => {
       const taskDateStr = t.completed_at || t.due_date;
       if (!taskDateStr) return false;
@@ -167,14 +222,34 @@ export function extractMonthlyData({
       return tDate.getDate() === dayNum;
     });
 
-    if (isWeekend(currentDate) && dayClasses.length === 0 && dayTasks.length === 0) {
-      continue;
+    // 3. Weekend Filtering Logic:
+    // Instructors work Monday to Friday. Weekend tasks without official memo are excluded by default.
+    let tasksToInclude = dayTasks;
+    if (isCurrentDayWeekend) {
+      if (weekendFilterMode === 'weekdays_only') {
+        // Strict Monday-to-Friday only: skip all weekend dates
+        continue;
+      }
+      if (weekendFilterMode === 'weekdays_and_memo') {
+        // Include weekend only if there is a scheduled class or an authorized task with a memo/official duty
+        const memoTasks = dayTasks.filter((t) => isOfficialMemoTask(t));
+        if (dayClasses.length === 0 && memoTasks.length === 0) {
+          continue;
+        }
+        // Only include the authorized memo tasks; omit unofficial/casual tasks
+        tasksToInclude = memoTasks;
+      }
+      if (weekendFilterMode === 'all') {
+        if (dayClasses.length === 0 && dayTasks.length === 0) {
+          continue;
+        }
+      }
     }
 
     const accomplishments = [];
 
-    if (dayTasks.length > 0) {
-      dayTasks.forEach((task) => {
+    if (tasksToInclude.length > 0) {
+      tasksToInclude.forEach((task) => {
         let category = 'STUDENT DEVELOPMENT';
         const lower = (task.title + ' ' + (task.description || '')).toLowerCase();
         if (
@@ -204,10 +279,14 @@ export function extractMonthlyData({
           category = 'ADMINISTRATIVE / OTHER DUTIES';
         }
 
+        const memoRef = extractMemoReference(task);
+
         accomplishments.push({
           category,
           narrative: task.description ? `${task.title}. ${task.description}` : task.title,
           classes: [],
+          isWeekend: isCurrentDayWeekend,
+          memoRef: memoRef || null,
         });
       });
     }
@@ -217,25 +296,32 @@ export function extractMonthlyData({
         category: 'STUDENT DEVELOPMENT',
         narrative: 'Conducted lecture and laboratory workshops on the following subjects:',
         classes: dayClasses.map((c) => ({ ...c })),
+        isWeekend: isCurrentDayWeekend,
       });
     }
 
-    if (accomplishments.length === 0 && !isWeekend(currentDate)) {
+    if (accomplishments.length === 0 && !isCurrentDayWeekend) {
       accomplishments.push({
         category: 'STUDENT DEVELOPMENT',
         narrative: 'Checked student progress and prepared instructional materials for class lectures.',
         classes: [],
+        isWeekend: false,
       });
     }
 
-    days.push({
-      id: `day-${year}-${month}-${dayNum}`,
-      dayNumber: dayNum,
-      dateFormatted,
-      dayOfWeek: formattedDayOfWeek,
-      accomplishments,
-      remarks: 'Accomplished',
-    });
+    // Only add day if it has accomplishments
+    if (accomplishments.length > 0) {
+      days.push({
+        id: `day-${year}-${month}-${dayNum}`,
+        dayNumber: dayNum,
+        dateFormatted,
+        dayOfWeek: formattedDayOfWeek,
+        isWeekend: isCurrentDayWeekend,
+        hasMemo: isCurrentDayWeekend && tasksToInclude.some((t) => isOfficialMemoTask(t)),
+        accomplishments,
+        remarks: 'Accomplished',
+      });
+    }
   }
 
   return days;

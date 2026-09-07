@@ -47,7 +47,7 @@ import {
   AI_REFINEMENT_STYLES,
 } from '../../lib/aiReportGenerator.js';
 import ReportPrintDocument from './ReportPrintDocument.jsx';
-import { getDaysInMonth } from 'date-fns';
+import { getDaysInMonth, format, isWeekend } from 'date-fns';
 
 const REPORT_STORAGE_KEY_PREFIX = 'instraplan_report_draft';
 
@@ -57,6 +57,15 @@ export default function InstructorReportModal({ isOpen, onClose }) {
   // Selected Period state (Default: August 2026 for SY 2026-2027 start)
   const [selectedMonth, setSelectedMonth] = useState(7); // August = 7 (0-indexed)
   const [selectedYear, setSelectedYear] = useState(2026);
+
+  // Workday / Weekend filter mode: 'weekdays_and_memo' | 'weekdays_only' | 'all'
+  const [weekendFilterMode, setWeekendFilterMode] = useState('weekdays_and_memo');
+
+  // Add Custom Day / Weekend Modal state
+  const [isAddDayModalOpen, setIsAddDayModalOpen] = useState(false);
+  const [newDayNumber, setNewDayNumber] = useState(1);
+  const [newDayMemoRef, setNewDayMemoRef] = useState('');
+  const [newDayCategory, setNewDayCategory] = useState('FACULTY DEVELOPMENT');
 
   // Profile & Settings
   const [profile, setProfile] = useState(getFacultyProfile());
@@ -86,8 +95,8 @@ export default function InstructorReportModal({ isOpen, onClose }) {
 
   // Load data for selected month (Check LocalStorage first for saved drafts, otherwise extract fresh)
   const loadMonthData = useCallback(
-    (forceExtract = false) => {
-      const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+    (forceExtract = false, filterMode = weekendFilterMode) => {
+      const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}_${filterMode}`;
       if (!forceExtract) {
         try {
           const savedDraft = localStorage.getItem(storageKey);
@@ -110,6 +119,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         tasks,
         schedule,
         roles,
+        weekendFilterMode: filterMode,
       });
       setDaysData(extracted);
       try {
@@ -118,28 +128,110 @@ export default function InstructorReportModal({ isOpen, onClose }) {
         console.warn('Error caching draft:', err);
       }
     },
-    [selectedYear, selectedMonth, tasks, schedule, roles]
+    [selectedYear, selectedMonth, tasks, schedule, roles, weekendFilterMode]
   );
 
   useEffect(() => {
     if (isOpen) {
-      loadMonthData(false);
+      loadMonthData(false, weekendFilterMode);
     }
-  }, [isOpen, selectedMonth, selectedYear, loadMonthData]);
+  }, [isOpen, selectedMonth, selectedYear, loadMonthData, weekendFilterMode]);
 
   // Helper to persist state changes to LocalStorage immediately
   const persistDaysData = useCallback(
-    (newDaysData) => {
+    (newDaysData, filterMode = weekendFilterMode) => {
       setDaysData(newDaysData);
       try {
-        const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}`;
+        const storageKey = `${REPORT_STORAGE_KEY_PREFIX}_${selectedYear}_${selectedMonth}_${filterMode}`;
         localStorage.setItem(storageKey, JSON.stringify(newDaysData));
       } catch (err) {
         console.warn('Error saving report draft to localStorage:', err);
       }
     },
-    [selectedYear, selectedMonth]
+    [selectedYear, selectedMonth, weekendFilterMode]
   );
+
+  // Switch filter mode and reload
+  const handleFilterModeChange = (newMode) => {
+    setWeekendFilterMode(newMode);
+    loadMonthData(true, newMode);
+    const labels = {
+      weekdays_and_memo: 'Mon–Fri + Authorized Memos',
+      weekdays_only: 'Strict Mon–Fri Only',
+      all: 'Show All Dates (inc. Unofficial Weekends)',
+    };
+    showToast(`Schedule view: ${labels[newMode] || newMode}`, 'info', 'Workday Filter');
+  };
+
+  // Day-level delete handler (removes any day from this report draft)
+  const handleDeleteDay = useCallback(
+    (dayIdx) => {
+      const dayToDelete = daysData[dayIdx];
+      const dateLabel = dayToDelete?.dateFormatted || 'this day';
+      const confirmed = window.confirm(
+        `Remove ${dateLabel} (${dayToDelete?.dayOfWeek}) from this month's accomplishment report?`
+      );
+      if (confirmed) {
+        const next = daysData.filter((_, idx) => idx !== dayIdx);
+        persistDaysData(next);
+        showToast(`Removed ${dateLabel} from report.`, 'info', 'Day Removed');
+      }
+    },
+    [daysData, persistDaysData, showToast]
+  );
+
+  // Add custom day / weekend with memo handler
+  const handleAddCustomDay = (e) => {
+    e?.preventDefault?.();
+    const dNum = parseInt(newDayNumber, 10);
+    const daysInCurrentMonth = getDaysInMonth(new Date(selectedYear, selectedMonth, 1));
+    if (!dNum || dNum < 1 || dNum > daysInCurrentMonth) {
+      showToast(`Please enter a day between 1 and ${daysInCurrentMonth}.`, 'warning');
+      return;
+    }
+
+    const targetDate = new Date(selectedYear, selectedMonth, dNum);
+    const monthName = MONTH_OPTIONS[selectedMonth]?.label || 'August';
+    const dayOfWeekStr = format(targetDate, 'EEEE');
+    const isWeekendDay = isWeekend(targetDate);
+    const dateFormatted = `${monthName} ${String(dNum).padStart(2, '0')}, ${selectedYear}`;
+
+    // Check if day already exists
+    if (daysData.some((d) => d.dayNumber === dNum)) {
+      showToast(`${dateFormatted} is already in the report!`, 'warning');
+      return;
+    }
+
+    const memoText = newDayMemoRef.trim();
+    const narrativeText = memoText
+      ? `Performed authorized faculty duties pursuant to ${memoText}.`
+      : 'Conducted instructional preparation and faculty assignments.';
+
+    const newDay = {
+      id: `day-${selectedYear}-${selectedMonth}-${dNum}-${Date.now()}`,
+      dayNumber: dNum,
+      dateFormatted,
+      dayOfWeek: dayOfWeekStr,
+      isWeekend: isWeekendDay,
+      hasMemo: Boolean(memoText),
+      accomplishments: [
+        {
+          category: newDayCategory || 'FACULTY DEVELOPMENT',
+          narrative: narrativeText,
+          classes: [],
+          isWeekend: isWeekendDay,
+          memoRef: memoText || null,
+        },
+      ],
+      remarks: 'Accomplished',
+    };
+
+    const next = [...daysData, newDay].sort((a, b) => a.dayNumber - b.dayNumber);
+    persistDaysData(next);
+    setIsAddDayModalOpen(false);
+    setNewDayMemoRef('');
+    showToast(`Added ${dateFormatted} (${dayOfWeekStr}) to report!`, 'success');
+  };
 
   // Save profile changes
   const handleSaveProfile = (updatedProfile) => {
@@ -486,8 +578,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     <>
       {/* 1. Modal Overlay & Container for Interactive Editing (Portaled to document.body) */}
       {createPortal(
-        <div
-          className="animate-fade-in"
+        <>
+          <div
+            className="animate-fade-in"
           style={{
             position: 'fixed',
             inset: 0,
@@ -807,6 +900,63 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                   <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine All'}</span>
                 </button>
 
+                {/* Workday / Weekend Schedule Filter */}
+                <div
+                  className="flex items-center gap-1.5"
+                  style={{
+                    background: 'var(--surface-2)',
+                    padding: '2px 8px',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Schedule:</span>
+                  <select
+                    value={weekendFilterMode}
+                    onChange={(e) => handleFilterModeChange(e.target.value)}
+                    style={{
+                      background: 'transparent',
+                      color: 'var(--text-primary)',
+                      border: 'none',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      outline: 'none',
+                    }}
+                    title="Filter workdays and authorized weekend duty in report"
+                  >
+                    <option value="weekdays_and_memo" style={{ background: '#1c202e', color: '#FFFFFF' }}>
+                      💼 Mon–Fri + Memos (Standard)
+                    </option>
+                    <option value="weekdays_only" style={{ background: '#1c202e', color: '#FFFFFF' }}>
+                      🏢 Mon–Fri Only (Strict)
+                    </option>
+                    <option value="all" style={{ background: '#1c202e', color: '#FFFFFF' }}>
+                      🌐 Show All (Inc. Casual Weekends)
+                    </option>
+                  </select>
+                </div>
+
+                {/* Add Date / Weekend with Memo Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsAddDayModalOpen(true)}
+                  className="btn btn-ghost flex items-center gap-1.5"
+                  style={{
+                    padding: '0.45rem 0.85rem',
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 700,
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(99, 102, 241, 0.12)',
+                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                    color: 'var(--role-instructor)',
+                  }}
+                  title="Add a custom date or authorized weekend duty to this report"
+                >
+                  <Plus size={14} />
+                  <span>Add Date</span>
+                </button>
+
                 {/* QSU University Letterhead Toggle */}
                 <button
                   type="button"
@@ -898,9 +1048,30 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                           >
                             {day.dayOfWeek}
                           </span>
+
+                          {day.isWeekend && (
+                            <span
+                              style={{
+                                fontSize: '11px',
+                                color: day.hasMemo ? '#10B981' : '#F59E0B',
+                                background: day.hasMemo ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                                border: day.hasMemo ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)',
+                                padding: '2px 8px',
+                                borderRadius: 'var(--radius-full)',
+                                fontWeight: 600,
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                              }}
+                              title={day.hasMemo ? 'Authorized weekend duty supported by administrative memo' : 'Personal/unofficial weekend duty'}
+                            >
+                              <span>{day.hasMemo ? '📜' : '⚠️'}</span>
+                              <span>{day.hasMemo ? 'Weekend Duty (Memo)' : 'Weekend (Unofficial)'}</span>
+                            </span>
+                          )}
                         </div>
 
-                        {/* Quick Top Add & Remarks Select */}
+                        {/* Quick Top Add, Remarks Select & Delete Day */}
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
@@ -940,6 +1111,26 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                               </option>
                             ))}
                           </select>
+
+                          {/* Delete Entire Day Button */}
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteDay(dIdx)}
+                            className="btn btn-ghost flex items-center gap-1"
+                            style={{
+                              fontSize: '11px',
+                              color: 'var(--priority-p1)',
+                              padding: '2px 7px',
+                              borderRadius: 'var(--radius-sm)',
+                              background: 'rgba(239, 68, 68, 0.08)',
+                              border: '1px solid rgba(239, 68, 68, 0.25)',
+                              cursor: 'pointer',
+                            }}
+                            title="Remove this entire day from this month's accomplishment report"
+                          >
+                            <Trash2 size={12} />
+                            <span>Delete Day</span>
+                          </button>
                         </div>
                       </div>
 
@@ -1524,13 +1715,166 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                       </div>
                     </div>
                   ))}
+
+                  {/* Bottom Action: Add Custom Date / Weekend Duty */}
+                  <div className="flex items-center justify-center py-4">
+                    <button
+                      type="button"
+                      onClick={() => setIsAddDayModalOpen(true)}
+                      className="btn btn-ghost flex items-center gap-2"
+                      style={{
+                        padding: '0.6rem 1.35rem',
+                        fontSize: 'var(--text-xs)',
+                        fontWeight: 600,
+                        borderRadius: 'var(--radius-lg)',
+                        background: 'rgba(99, 102, 241, 0.1)',
+                        border: '1px dashed rgba(99, 102, 241, 0.35)',
+                        color: 'var(--role-instructor)',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <Plus size={15} />
+                      <span>Add Custom Date / Authorized Weekend Duty</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
           </div>
-        </div>,
-        document.body
-      )}
+        </div>
+
+        {/* 3. Add Custom Date / Authorized Weekend Modal */}
+        {isAddDayModalOpen && (
+          <div
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 10001,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'rgba(0, 0, 0, 0.75)',
+              backdropFilter: 'blur(6px)',
+            }}
+            onClick={() => setIsAddDayModalOpen(false)}
+          >
+            <div
+              className="glass-panel animate-scale-up"
+              style={{
+                width: '100%',
+                maxWidth: '450px',
+                padding: '1.5rem',
+                borderRadius: 'var(--radius-xl)',
+                background: 'var(--surface-1)',
+                border: '1px solid rgba(99, 102, 241, 0.4)',
+                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8)',
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between" style={{ marginBottom: '1.2rem' }}>
+                <div className="flex items-center gap-2">
+                  <div
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: 'var(--radius-md)',
+                      background: 'rgba(99, 102, 241, 0.2)',
+                      color: 'var(--role-instructor)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Calendar size={18} />
+                  </div>
+                  <h4 style={{ fontSize: 'var(--text-base)', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    Add Date / Weekend Duty
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsAddDayModalOpen(false)}
+                  className="btn btn-ghost"
+                  style={{ padding: '0.3rem', color: 'var(--text-muted)' }}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <form onSubmit={handleAddCustomDay} className="flex flex-col gap-3.5">
+                <div>
+                  <label style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+                    Day of the Month (1 – {getDaysInMonth(new Date(selectedYear, selectedMonth, 1))})
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max={getDaysInMonth(new Date(selectedYear, selectedMonth, 1))}
+                    value={newDayNumber}
+                    onChange={(e) => setNewDayNumber(e.target.value)}
+                    className="input-control"
+                    required
+                    autoFocus
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+                    Official Memo / Administrative Authority (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Memo No. 12, s. 2026 / Special Order #04 / OB"
+                    value={newDayMemoRef}
+                    onChange={(e) => setNewDayMemoRef(e.target.value)}
+                    className="input-control"
+                  />
+                  <span style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                    Sanctions Saturday or Sunday work for audit and HR compliance.
+                  </span>
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+                    Accomplishment Category
+                  </label>
+                  <select
+                    value={newDayCategory}
+                    onChange={(e) => setNewDayCategory(e.target.value)}
+                    className="input-control"
+                  >
+                    {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat} style={{ background: '#1c202e', color: '#FFF' }}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex items-center justify-end gap-2" style={{ marginTop: '0.85rem', paddingTop: '0.85rem', borderTop: '1px solid var(--border-subtle)' }}>
+                  <button
+                    type="button"
+                    onClick={() => setIsAddDayModalOpen(false)}
+                    className="btn btn-ghost"
+                    style={{ fontSize: 'var(--text-xs)' }}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    style={{ fontSize: 'var(--text-xs)', padding: '0.45rem 1.1rem' }}
+                  >
+                    Add to Report
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+      </>,
+      document.body
+    )}
 
       {/* 2. Isolated Print Portal Document mounted directly into #print-portal-root */}
       {createPortal(

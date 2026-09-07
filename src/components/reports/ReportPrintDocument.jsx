@@ -413,6 +413,12 @@ export default function ReportPrintDocument({
                                     }}
                                   >
                                     • {acc.narrative}
+                                    {acc.memoRef &&
+                                      !acc.narrative.toLowerCase().includes(acc.memoRef.toLowerCase()) && (
+                                        <span style={{ fontStyle: 'italic', fontWeight: 'bold' }}>
+                                          {' '}({acc.memoRef})
+                                        </span>
+                                      )}
                                   </div>
                                 )}
 

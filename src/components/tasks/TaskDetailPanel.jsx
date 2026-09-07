@@ -4,6 +4,7 @@ import SubtaskList from './SubtaskList.jsx';
 import Badge from '../ui/Badge.jsx';
 import IconButton from '../ui/IconButton.jsx';
 import { formatDueDate, formatTimeSlot } from '../../lib/dateUtils.js';
+import { isOfficialMemoTask, extractMemoReference } from '../../lib/aiReportGenerator.js';
 import {
   X,
   Edit2,
@@ -263,6 +264,26 @@ export default function TaskDetailPanel({
                   >
                     <Calendar size={13} /> {new Date(task.due_date).toLocaleString()} ({dueInfo?.text})
                   </span>
+                </div>
+              )}
+
+              {/* Official Duty / With Memo Badge */}
+              {isOfficialMemoTask(task) && (
+                <div
+                  className="flex items-center gap-1.5"
+                  style={{
+                    gridColumn: 'span 2',
+                    padding: '0.4rem 0.65rem',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'rgba(99, 102, 241, 0.15)',
+                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                    fontSize: 'var(--text-xs)',
+                    color: 'var(--role-instructor)',
+                    fontWeight: 600,
+                  }}
+                >
+                  <FileText size={13} />
+                  <span>Official Duty / With Memo: {extractMemoReference(task) || 'Authorized for Report'}</span>
                 </div>
               )}
             </div>
