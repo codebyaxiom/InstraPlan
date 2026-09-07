@@ -1,6 +1,44 @@
 import React from 'react';
 
 /**
+ * Groups accomplishments by category while preserving their first-appearance order within the day.
+ * Ensures each category header (STUDENT DEVELOPMENT, FACULTY DEVELOPMENT, CURRICULUM DEVELOPMENT, etc.)
+ * is rendered only once, with all corresponding narratives and class tables listed as bullets underneath.
+ */
+function groupAccomplishmentsByCategory(accomplishments = []) {
+  if (!Array.isArray(accomplishments) || accomplishments.length === 0) return [];
+
+  const groups = [];
+  const map = new Map();
+
+  for (const acc of accomplishments) {
+    const rawCat = (acc.category || '').trim();
+    const key = rawCat.toUpperCase();
+
+    if (map.has(key)) {
+      map.get(key).items.push(acc);
+    } else {
+      const group = {
+        category: rawCat,
+        items: [acc],
+      };
+      map.set(key, group);
+      groups.push(group);
+    }
+  }
+
+  return groups;
+}
+
+/**
+ * Strips leading bullets or dashes to prevent duplicated bullet markers in output.
+ */
+function cleanBulletText(text) {
+  if (!text) return '';
+  return text.trim().replace(/^[•\-\*]\s*/, '');
+}
+
+/**
  * ReportPrintDocument
  * Official Academic Accomplishment Report layout for print and PDF generation.
  * Conforms 100% to Quirino State University (QSU) institutional template with
@@ -169,10 +207,34 @@ export default function ReportPrintDocument({
             page-break-inside: auto;
           }
 
+          .accomplishment-category-group {
+            page-break-inside: auto;
+            margin-bottom: 6px;
+          }
+
+          .accomplishment-category-group:last-child {
+            margin-bottom: 0;
+          }
+
+          .accomplishment-category-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 2px;
+            font-size: 9pt;
+            color: #111;
+            text-transform: uppercase;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+          }
+
           .accomplishment-item {
             page-break-inside: avoid !important;
             break-inside: avoid !important;
-            margin-bottom: 6px;
+            margin-bottom: 3px;
+          }
+
+          .accomplishment-item:last-child {
+            margin-bottom: 0;
           }
 
           .inner-class-table {
@@ -257,6 +319,31 @@ export default function ReportPrintDocument({
           padding: 3px 6px;
           font-size: 8pt;
           line-height: 1.15;
+        }
+
+        .accomplishment-category-group {
+          margin-bottom: 6px;
+        }
+
+        .accomplishment-category-group:last-child {
+          margin-bottom: 0;
+        }
+
+        .accomplishment-category-title {
+          font-weight: bold;
+          text-decoration: underline;
+          margin-bottom: 2px;
+          font-size: 9pt;
+          color: #111;
+          text-transform: uppercase;
+        }
+
+        .accomplishment-item {
+          margin-bottom: 3px;
+        }
+
+        .accomplishment-item:last-child {
+          margin-bottom: 0;
         }
       `}</style>
 
@@ -386,65 +473,83 @@ export default function ReportPrintDocument({
                         {/* Column 2: Accomplishments grouped by Category with inner class tables */}
                         <td>
                           {day.accomplishments && day.accomplishments.length > 0 ? (
-                            day.accomplishments.map((acc, aIdx) => (
-                              <div
-                                key={aIdx}
-                                className="accomplishment-item"
-                                style={{ marginBottom: aIdx < day.accomplishments.length - 1 ? '6px' : '0' }}
-                              >
-                                {acc.category && (
-                                  <div
-                                    style={{
-                                      fontWeight: 'bold',
-                                      textDecoration: 'underline',
-                                      marginBottom: '2px',
-                                      fontSize: '9pt',
-                                      color: '#111',
-                                    }}
-                                  >
-                                    {acc.category}
-                                  </div>
-                                )}
-                                {acc.narrative && (
-                                  <div
-                                    style={{
-                                      marginBottom: acc.classes && acc.classes.length > 0 ? '4px' : '0',
-                                      textAlign: 'justify',
-                                    }}
-                                  >
-                                    • {acc.narrative}
-                                    {acc.memoRef &&
-                                      !acc.narrative.toLowerCase().includes(acc.memoRef.toLowerCase()) && (
-                                        <span style={{ fontStyle: 'italic', fontWeight: 'bold' }}>
-                                          {' '}({acc.memoRef})
-                                        </span>
-                                      )}
-                                  </div>
-                                )}
+                            (() => {
+                              const grouped = groupAccomplishmentsByCategory(day.accomplishments);
+                              return grouped.map((group, gIdx) => (
+                                <div
+                                  key={gIdx}
+                                  className="accomplishment-category-group"
+                                  style={{
+                                    marginBottom: gIdx < grouped.length - 1 ? '6px' : '0',
+                                  }}
+                                >
+                                  {group.category && (
+                                    <div
+                                      className="accomplishment-category-title"
+                                      style={{
+                                        fontWeight: 'bold',
+                                        textDecoration: 'underline',
+                                        marginBottom: '2px',
+                                        fontSize: '9pt',
+                                        color: '#111',
+                                        textTransform: 'uppercase',
+                                      }}
+                                    >
+                                      {group.category}
+                                    </div>
+                                  )}
 
-                                {/* Nested Class Timetable Sub-Table */}
-                                {acc.classes && acc.classes.length > 0 && (
-                                  <table className="inner-class-table">
-                                    <thead>
-                                      <tr>
-                                        <th style={{ width: '25%' }}>Time</th>
-                                        <th style={{ width: '45%' }}>Course Code & Description</th>
-                                        <th style={{ width: '30%' }}>Course and Year</th>
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      {acc.classes.map((cls, cIdx) => (
-                                        <tr key={cIdx}>
-                                          <td>{cls.time}</td>
-                                          <td>{cls.codeAndDesc}</td>
-                                          <td>{cls.courseAndYear}</td>
-                                        </tr>
-                                      ))}
-                                    </tbody>
-                                  </table>
-                                )}
-                              </div>
-                            ))
+                                  {group.items.map((acc, aIdx) => (
+                                    <div
+                                      key={aIdx}
+                                      className="accomplishment-item"
+                                      style={{
+                                        marginBottom: aIdx < group.items.length - 1 ? '3px' : '0',
+                                      }}
+                                    >
+                                      {acc.narrative && (
+                                        <div
+                                          style={{
+                                            marginBottom: acc.classes && acc.classes.length > 0 ? '4px' : '0',
+                                            textAlign: 'justify',
+                                          }}
+                                        >
+                                          • {cleanBulletText(acc.narrative)}
+                                          {acc.memoRef &&
+                                            !acc.narrative.toLowerCase().includes(acc.memoRef.toLowerCase()) && (
+                                              <span style={{ fontStyle: 'italic', fontWeight: 'bold' }}>
+                                                {' '}({acc.memoRef})
+                                              </span>
+                                            )}
+                                        </div>
+                                      )}
+
+                                      {/* Nested Class Timetable Sub-Table */}
+                                      {acc.classes && acc.classes.length > 0 && (
+                                        <table className="inner-class-table">
+                                          <thead>
+                                            <tr>
+                                              <th style={{ width: '25%' }}>Time</th>
+                                              <th style={{ width: '45%' }}>Course Code & Description</th>
+                                              <th style={{ width: '30%' }}>Course and Year</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {acc.classes.map((cls, cIdx) => (
+                                              <tr key={cIdx}>
+                                                <td>{cls.time}</td>
+                                                <td>{cls.codeAndDesc}</td>
+                                                <td>{cls.courseAndYear}</td>
+                                              </tr>
+                                            ))}
+                                          </tbody>
+                                        </table>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              ));
+                            })()
                           ) : (
                             <div>Prepared instructional materials and reviewed course curriculum.</div>
                           )}
