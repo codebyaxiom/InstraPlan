@@ -51,12 +51,14 @@ export default function ProjectCard({
     <div
       onClick={() => onSelect && onSelect(project)}
       className="surface-card flex flex-col justify-between animate-slide-up"
+      title={isSelected ? 'Currently filtering tasks — click to clear filter' : 'Click to filter tasks by this project'}
       style={{
         padding: '1.25rem 1.5rem',
         borderRadius: 'var(--radius-lg)',
         borderLeft: `4px solid ${roleColor}`,
-        border: isSelected ? `1px solid ${roleColor}` : '1px solid var(--border-subtle)',
-        boxShadow: isSelected ? `0 0 16px ${roleColor}25` : 'var(--shadow-sm)',
+        border: isSelected ? `1.5px solid ${roleColor}` : '1px solid var(--border-subtle)',
+        boxShadow: isSelected ? `0 0 20px ${roleColor}35` : 'var(--shadow-sm)',
+        background: isSelected ? 'var(--surface-1)' : undefined,
         cursor: 'pointer',
         position: 'relative',
         transition: 'all var(--transition-normal)',
@@ -98,8 +100,27 @@ export default function ProjectCard({
             </div>
           </div>
 
-          {/* Action buttons */}
-          <div className="flex items-center gap-1">
+          {/* Action buttons & Active Indicator */}
+          <div className="flex items-center gap-1.5">
+            {isSelected && (
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: 'var(--radius-full)',
+                  background: `${roleColor}25`,
+                  color: roleColor,
+                  border: `1px solid ${roleColor}50`,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                ✓ Active Filter
+              </span>
+            )}
             <IconButton
               icon={Edit2}
               onClick={handleEditClick}

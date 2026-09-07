@@ -13,6 +13,7 @@ import {
   ListTodo,
   Folder,
   X,
+  Plus,
   FileText,
 } from 'lucide-react';
 
@@ -30,6 +31,12 @@ export default function RolePage({
   // Selected Role (null means All Roles)
   const isAllRoles = ui.selectedRoleId === null;
   const selectedRole = roles.find((r) => r.id === ui.selectedRoleId);
+
+  // All tasks belonging to the current workspace role (or all roles)
+  const roleTasks = tasks.filter((t) => {
+    if (isAllRoles) return true;
+    return t.role_id === ui.selectedRoleId;
+  });
 
   // Filtered Projects based on selected Role
   const visibleProjects = projects.filter((p) => {
@@ -136,8 +143,19 @@ export default function RolePage({
               </div>
               <div style={{ width: '1px', height: '22px', background: 'var(--border-subtle)' }} />
               <div className="flex flex-col items-center">
-                <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Tasks</span>
-                <span style={{ fontSize: 'var(--text-base)', fontWeight: 800 }}>{visibleTasks.length}</span>
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  {ui.selectedProjectId ? 'Tasks (Filtered)' : 'Tasks'}
+                </span>
+                <div className="flex items-baseline gap-1">
+                  <span style={{ fontSize: 'var(--text-base)', fontWeight: 800 }}>
+                    {ui.selectedProjectId ? visibleTasks.length : roleTasks.length}
+                  </span>
+                  {ui.selectedProjectId && (
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>
+                      / {roleTasks.length}
+                    </span>
+                  )}
+                </div>
               </div>
               <div style={{ width: '1px', height: '22px', background: 'var(--border-subtle)' }} />
               <div className="flex flex-col items-center">
@@ -177,32 +195,40 @@ export default function RolePage({
       {/* Selected Project Focused Banner (if filtering by a project) */}
       {selectedProject && (
         <div
-          className="surface-card flex items-center justify-between flex-wrap gap-2 animate-slide-down"
+          className="surface-card flex items-center justify-between flex-wrap gap-3 animate-slide-down"
           style={{
             padding: '0.85rem 1.25rem',
             background: 'var(--surface-1)',
             borderLeft: `4px solid ${roleColor}`,
+            border: '1px solid var(--border-medium)',
+            borderRadius: 'var(--radius-md)',
           }}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <div
               style={{
-                width: '28px',
-                height: '28px',
+                width: '34px',
+                height: '34px',
                 borderRadius: 'var(--radius-sm)',
                 background: `${roleColor}20`,
                 color: roleColor,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
-              <Folder size={14} />
+              <Folder size={16} />
             </div>
             <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
-                Filtered By:
-              </span>
+              <div className="flex items-center gap-2">
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>
+                  Filtered By Project:
+                </span>
+                <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
+                  (Showing {visibleTasks.length} of {roleTasks.length} workspace tasks)
+                </span>
+              </div>
               <h4 style={{ fontSize: 'var(--text-sm)', fontWeight: 700 }}>{selectedProject.name}</h4>
             </div>
           </div>
@@ -214,7 +240,7 @@ export default function RolePage({
               size="sm"
               icon={X}
             >
-              Clear Filter
+              Show All Tasks ({roleTasks.length})
             </Button>
           </div>
         </div>
@@ -233,7 +259,13 @@ export default function RolePage({
         {[
           { id: 'all', label: 'All Overview', icon: Layers },
           { id: 'projects', label: `Projects (${visibleProjects.length})`, icon: FolderPlus },
-          { id: 'tasks', label: `Tasks (${visibleTasks.length})`, icon: ListTodo },
+          {
+            id: 'tasks',
+            label: ui.selectedProjectId
+              ? `Tasks (${visibleTasks.length} of ${roleTasks.length})`
+              : `Tasks (${roleTasks.length})`,
+            icon: ListTodo,
+          },
         ].map((tab) => {
           const IconComp = tab.icon;
           const isActive = activeTab === tab.id;
@@ -289,7 +321,7 @@ export default function RolePage({
             <div className="flex items-center justify-between">
               <h3 style={{ fontSize: 'var(--text-sm)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <ListTodo size={16} color={roleColor} />
-                Tasks & Deliverables ({visibleTasks.length})
+                Tasks & Deliverables ({visibleTasks.length}{ui.selectedProjectId ? ` of ${roleTasks.length}` : ''})
               </h3>
             </div>
             <TaskList
@@ -297,6 +329,38 @@ export default function RolePage({
               onNewTask={onOpenNewTask}
               onEditTask={onEditTask}
               onSelectTask={onSelectTask}
+              emptyTitle={
+                selectedProject
+                  ? `No tasks in "${selectedProject.name}"`
+                  : 'No tasks found'
+              }
+              emptyDescription={
+                selectedProject
+                  ? `You have ${roleTasks.length} task${roleTasks.length === 1 ? '' : 's'} outside this project. Click below to view all tasks, or create a task directly in this project.`
+                  : 'Create one using the Quick Add above or the Add Task button.'
+              }
+              emptyActionLabel={
+                selectedProject
+                  ? `Show All ${roleTasks.length} Tasks`
+                  : 'Create Task'
+              }
+              emptyActionIcon={selectedProject ? Layers : Plus}
+              onEmptyAction={
+                selectedProject
+                  ? () => selectProject(null)
+                  : onOpenNewTask
+              }
+              secondaryActionLabel={
+                selectedProject
+                  ? `Add Task to ${selectedProject.name}`
+                  : null
+              }
+              secondaryActionIcon={Plus}
+              onSecondaryAction={
+                selectedProject
+                  ? onOpenNewTask
+                  : null
+              }
             />
           </section>
         </div>
@@ -318,6 +382,38 @@ export default function RolePage({
           onNewTask={onOpenNewTask}
           onEditTask={onEditTask}
           onSelectTask={onSelectTask}
+          emptyTitle={
+            selectedProject
+              ? `No tasks in "${selectedProject.name}"`
+              : 'No tasks found'
+          }
+          emptyDescription={
+            selectedProject
+              ? `You have ${roleTasks.length} task${roleTasks.length === 1 ? '' : 's'} outside this project. Click below to view all tasks, or create a task directly in this project.`
+              : 'Create one using the Quick Add above or the Add Task button.'
+          }
+          emptyActionLabel={
+            selectedProject
+              ? `Show All ${roleTasks.length} Tasks`
+              : 'Create Task'
+          }
+          emptyActionIcon={selectedProject ? Layers : Plus}
+          onEmptyAction={
+            selectedProject
+              ? () => selectProject(null)
+              : onOpenNewTask
+          }
+          secondaryActionLabel={
+            selectedProject
+              ? `Add Task to ${selectedProject.name}`
+              : null
+          }
+          secondaryActionIcon={Plus}
+          onSecondaryAction={
+            selectedProject
+              ? onOpenNewTask
+              : null
+          }
         />
       )}
     </div>

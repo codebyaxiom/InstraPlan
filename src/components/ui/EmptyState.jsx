@@ -9,6 +9,10 @@ export default function EmptyState({
   actionLabel,
   onAction,
   actionIcon,
+  secondaryActionLabel,
+  onSecondaryAction,
+  secondaryActionIcon,
+  children,
   className = '',
   style = {},
 }) {
@@ -46,18 +50,33 @@ export default function EmptyState({
         style={{
           fontSize: 'var(--text-xs)',
           color: 'var(--text-muted)',
-          maxWidth: '320px',
+          maxWidth: '360px',
           lineHeight: 1.5,
-          marginBottom: actionLabel ? '1.25rem' : '0',
+          marginBottom: (actionLabel || secondaryActionLabel || children) ? '1.25rem' : '0',
         }}
       >
         {description}
       </p>
 
-      {actionLabel && (
-        <Button onClick={onAction} icon={actionIcon} size="sm">
-          {actionLabel}
-        </Button>
+      {(actionLabel || secondaryActionLabel || children) && (
+        <div className="flex items-center justify-center gap-2 flex-wrap">
+          {actionLabel && (
+            <Button onClick={onAction} icon={actionIcon} size="sm">
+              {actionLabel}
+            </Button>
+          )}
+          {secondaryActionLabel && (
+            <Button
+              onClick={onSecondaryAction}
+              icon={secondaryActionIcon}
+              variant="secondary"
+              size="sm"
+            >
+              {secondaryActionLabel}
+            </Button>
+          )}
+          {children}
+        </div>
       )}
     </div>
   );

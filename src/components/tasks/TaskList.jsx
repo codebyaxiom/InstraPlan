@@ -20,6 +20,12 @@ export default function TaskList({
   selectedTaskId = null,
   emptyTitle = 'No tasks found',
   emptyDescription = 'Add a task to start tracking deliverables.',
+  emptyActionLabel = null,
+  emptyActionIcon = null,
+  onEmptyAction = null,
+  secondaryActionLabel = null,
+  secondaryActionIcon = null,
+  onSecondaryAction = null,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -183,9 +189,12 @@ export default function TaskList({
               ? `No tasks matched your search for "${searchQuery}".`
               : emptyDescription
           }
-          actionLabel={searchQuery ? null : 'Create Task'}
-          actionIcon={Plus}
-          onAction={onNewTask}
+          actionLabel={searchQuery ? null : (emptyActionLabel || 'Create Task')}
+          actionIcon={emptyActionIcon || Plus}
+          onAction={onEmptyAction || onNewTask}
+          secondaryActionLabel={searchQuery ? null : secondaryActionLabel}
+          secondaryActionIcon={secondaryActionIcon}
+          onSecondaryAction={onSecondaryAction}
         />
       ) : (
         <div className="flex flex-col gap-2">

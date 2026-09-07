@@ -25,7 +25,7 @@ export default function TaskDetailPanel({
   onClose,
   onEditTask,
 }) {
-  const { tasks, roles, projects, subtasks, updateTask, toggleTaskStatus, deleteTask, confirmAction } = useAppContext();
+  const { tasks, roles, projects, subtasks, updateTask, toggleTaskStatus, deleteTask, confirmAction, showToast } = useAppContext();
 
   const task = tasks.find((t) => t.id === taskId);
 
@@ -61,6 +61,15 @@ export default function TaskDetailPanel({
       await updateTask(task.id, { priority: newPriority });
     } catch (err) {
       showToast(err.message || 'Failed to update priority', 'error');
+    }
+  };
+
+  const handleProjectChange = async (newProjectId) => {
+    try {
+      await updateTask(task.id, { project_id: newProjectId ? newProjectId : null });
+      showToast(newProjectId ? 'Assigned to project' : 'Removed from project', 'info');
+    } catch (err) {
+      showToast(err.message || 'Failed to update project', 'error');
     }
   };
 
@@ -201,9 +210,21 @@ export default function TaskDetailPanel({
                 <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                   Project
                 </span>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {project ? project.name : '(General / No Project)'}
-                </span>
+                <select
+                  className="input-control"
+                  style={{ padding: '0.25rem 0.5rem', fontSize: 'var(--text-xs)' }}
+                  value={task.project_id || ''}
+                  onChange={(e) => handleProjectChange(e.target.value)}
+                >
+                  <option value="">(No Project / General)</option>
+                  {projects
+                    .filter((p) => !task.role_id || p.role_id === task.role_id)
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        📁 {p.name}
+                      </option>
+                    ))}
+                </select>
               </div>
 
               {/* Priority Select */}
