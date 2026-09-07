@@ -47,6 +47,7 @@ import {
   AI_REFINEMENT_STYLES,
 } from '../../lib/aiReportGenerator.js';
 import ReportPrintDocument from './ReportPrintDocument.jsx';
+import { getMonthHolidays, getPhilippineHoliday } from '../../lib/philippineHolidays.js';
 import { getDaysInMonth, format, isWeekend } from 'date-fns';
 
 const REPORT_STORAGE_KEY_PREFIX = 'instraplan_report_draft';
@@ -92,6 +93,16 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     const lastDay = getDaysInMonth(new Date(selectedYear, selectedMonth, 1));
     return `${monthName} 1 - ${lastDay}, ${selectedYear}`;
   }, [selectedMonth, selectedYear]);
+
+  // Month Holidays info
+  const monthHolidays = useMemo(() => {
+    return getMonthHolidays(selectedYear, selectedMonth);
+  }, [selectedYear, selectedMonth]);
+
+  const monthHolidaysCount = monthHolidays.length;
+  const monthHolidayNames = monthHolidays
+    .map((h) => `${h.name} (${MONTH_OPTIONS[selectedMonth]?.label} ${h.day})`)
+    .join(', ');
 
   // Load data for selected month (Check LocalStorage first for saved drafts, otherwise extract fresh)
   const loadMonthData = useCallback(
@@ -202,10 +213,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
       return;
     }
 
+    const holidayInfo = getPhilippineHoliday(selectedYear, selectedMonth, dNum);
+    const isHoliday = Boolean(holidayInfo);
+
     const memoText = newDayMemoRef.trim();
     const narrativeText = memoText
-      ? `Performed authorized faculty duties pursuant to ${memoText}.`
-      : 'Conducted instructional preparation and faculty assignments.';
+      ? (isHoliday
+          ? `Performed authorized holiday duty pursuant to ${memoText}.`
+          : `Performed authorized faculty duties pursuant to ${memoText}.`)
+      : (isHoliday
+          ? `Attended official faculty duties on ${holidayInfo.name}.`
+          : 'Conducted instructional preparation and faculty assignments.');
 
     const newDay = {
       id: `day-${selectedYear}-${selectedMonth}-${dNum}-${Date.now()}`,
@@ -213,6 +231,9 @@ export default function InstructorReportModal({ isOpen, onClose }) {
       dateFormatted,
       dayOfWeek: dayOfWeekStr,
       isWeekend: isWeekendDay,
+      isHoliday,
+      holidayName: holidayInfo?.name || null,
+      holidayType: holidayInfo?.type || null,
       hasMemo: Boolean(memoText),
       accomplishments: [
         {
@@ -220,10 +241,11 @@ export default function InstructorReportModal({ isOpen, onClose }) {
           narrative: narrativeText,
           classes: [],
           isWeekend: isWeekendDay,
+          isHoliday,
           memoRef: memoText || null,
         },
       ],
-      remarks: 'Accomplished',
+      remarks: isHoliday && !memoText ? (holidayInfo ? holidayInfo.name : 'Special Non-Working Day') : 'Accomplished',
     };
 
     const next = [...daysData, newDay].sort((a, b) => a.dayNumber - b.dayNumber);
@@ -232,6 +254,45 @@ export default function InstructorReportModal({ isOpen, onClose }) {
     setNewDayMemoRef('');
     showToast(`Added ${dateFormatted} (${dayOfWeekStr}) to report!`, 'success');
   };
+
+  // Toggle Holiday / Special Non-Working Day for a specific day in the editor
+  const handleToggleHoliday = useCallback(
+    (dIdx) => {
+      setDaysData((prev) => {
+        const next = prev.map((day, idx) => {
+          if (idx !== dIdx) return day;
+          const willBeHoliday = !day.isHoliday && !day.isSuspension;
+          return {
+            ...day,
+            isHoliday: willBeHoliday,
+            holidayName: willBeHoliday ? (day.holidayName || 'Special Non-Working Holiday') : null,
+            accomplishments: willBeHoliday
+              ? (day.accomplishments || [])
+                  .filter((a) => !a.classes || a.classes.length === 0)
+                  .concat(
+                    (day.accomplishments || []).some((a) => !a.classes || a.classes.length === 0)
+                      ? []
+                      : [
+                          {
+                            category: 'ADMINISTRATIVE / OTHER DUTIES',
+                            narrative: `Official Non-Working Holiday: ${day.holidayName || 'Special Non-Working Day'}. Regular classes suspended.`,
+                            classes: [],
+                            isWeekend: day.isWeekend,
+                            isHoliday: true,
+                          },
+                        ]
+                  )
+              : day.accomplishments,
+            remarks: willBeHoliday ? 'Special Non-Working Day' : 'Accomplished',
+          };
+        });
+        persistDaysData(next);
+        return next;
+      });
+      showToast('Updated holiday / non-working status for day.', 'info');
+    },
+    [persistDaysData, showToast]
+  );
 
   // Save profile changes
   const handleSaveProfile = (updatedProfile) => {
@@ -737,19 +798,19 @@ export default function InstructorReportModal({ isOpen, onClose }) {
               </div>
             )}
 
-            {/* Month Selector & Controls Bar */}
+            {/* Tier 1: Primary Navigation & Metrics Bar */}
             <div
-              className="flex items-center justify-between flex-wrap gap-3"
+              className="flex items-center justify-between flex-wrap gap-2.5"
               style={{
-                padding: '0.85rem 1.75rem',
+                padding: '0.75rem 1.75rem',
                 borderBottom: '1px solid var(--border-subtle)',
                 background: 'var(--surface-0)',
               }}
             >
-              {/* Month & Year Selectors */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <Calendar size={16} style={{ color: 'var(--role-instructor)' }} />
+              {/* Left: Month & Year Selectors and View Switcher */}
+              <div className="flex items-center flex-wrap gap-2.5">
+                <div className="flex items-center gap-1.5">
+                  <Calendar size={15} style={{ color: 'var(--role-instructor)' }} />
                   <select
                     value={selectedMonth}
                     onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
@@ -758,7 +819,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                       color: 'var(--text-primary)',
                       border: '1px solid var(--border-medium)',
                       borderRadius: 'var(--radius-md)',
-                      padding: '0.4rem 0.7rem',
+                      padding: '0.35rem 0.65rem',
                       fontSize: 'var(--text-sm)',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -779,7 +840,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                       color: 'var(--text-primary)',
                       border: '1px solid var(--border-medium)',
                       borderRadius: 'var(--radius-md)',
-                      padding: '0.4rem 0.7rem',
+                      padding: '0.35rem 0.65rem',
                       fontSize: 'var(--text-sm)',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -806,7 +867,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                     display: 'flex',
                     background: 'var(--surface-2)',
                     borderRadius: 'var(--radius-md)',
-                    padding: '3px',
+                    padding: '2px',
                     border: '1px solid var(--border-subtle)',
                   }}
                 >
@@ -851,15 +912,95 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              {/* Quick Metrics, Tone Selector & Actions */}
-              <div className="flex items-center gap-3">
-                <div className="hide-on-mobile flex items-center gap-3 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  <span>📅 <strong>{daysData.length}</strong> Days</span>
-                  <span>🎓 <strong>{totalClassesCount}</strong> Teaching Slots</span>
-                </div>
+              {/* Right: Metrics Chips */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    color: 'var(--text-primary)',
+                    background: 'var(--surface-2)',
+                    padding: '3px 10px',
+                    borderRadius: 'var(--radius-full)',
+                    border: '1px solid var(--border-subtle)',
+                    whiteSpace: 'nowrap',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
+                >
+                  <span>📅</span>
+                  <strong>{daysData.length}</strong>
+                  <span style={{ color: 'var(--text-muted)' }}>Workdays</span>
+                </span>
 
-                {/* Grammarly-Style Tone Mode Selector */}
-                <div className="flex items-center gap-1.5" style={{ background: 'var(--surface-2)', padding: '2px 8px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    color: 'var(--text-primary)',
+                    background: 'var(--surface-2)',
+                    padding: '3px 10px',
+                    borderRadius: 'var(--radius-full)',
+                    border: '1px solid var(--border-subtle)',
+                    whiteSpace: 'nowrap',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
+                >
+                  <span>🎓</span>
+                  <strong>{totalClassesCount}</strong>
+                  <span style={{ color: 'var(--text-muted)' }}>Classes</span>
+                </span>
+
+                {monthHolidaysCount > 0 && (
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: '#F59E0B',
+                      background: 'rgba(245, 158, 11, 0.12)',
+                      padding: '3px 10px',
+                      borderRadius: 'var(--radius-full)',
+                      border: '1px solid rgba(245, 158, 11, 0.3)',
+                      whiteSpace: 'nowrap',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                    }}
+                    title={monthHolidayNames}
+                  >
+                    <span>🎉</span>
+                    <strong>{monthHolidaysCount}</strong>
+                    <span>{monthHolidaysCount === 1 ? 'Holiday' : 'Holidays'}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Tier 2: Action Controls & Filters Bar */}
+            <div
+              className="flex items-center justify-between flex-wrap gap-2.5"
+              style={{
+                padding: '0.6rem 1.75rem',
+                borderBottom: '1px solid var(--border-subtle)',
+                background: 'var(--surface-1)',
+              }}
+            >
+              {/* Left Actions: Tone, AI Refine, Schedule Filter */}
+              <div className="flex items-center flex-wrap gap-2">
+                {/* Tone Mode Selector */}
+                <div
+                  className="flex items-center gap-1.5"
+                  style={{
+                    background: 'var(--surface-2)',
+                    padding: '3px 8px',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--border-subtle)',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Tone:</span>
                   <select
                     value={styleMode}
@@ -882,32 +1023,35 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                   </select>
                 </div>
 
-                {/* AI Polish Button */}
+                {/* AI Refine Button */}
                 <button
                   onClick={() => handleAISynthesize(styleMode)}
                   disabled={isGeneratingAI}
-                  className="btn btn-secondary flex items-center gap-2"
+                  className="btn btn-secondary flex items-center gap-1.5"
                   style={{
-                    padding: '0.45rem 0.9rem',
-                    fontSize: 'var(--text-xs)',
+                    padding: '0.35rem 0.75rem',
+                    fontSize: '11px',
+                    fontWeight: 700,
                     borderColor: 'rgba(99, 102, 241, 0.4)',
                     background: 'rgba(99, 102, 241, 0.12)',
                     color: 'var(--role-instructor)',
+                    whiteSpace: 'nowrap',
                   }}
                   title="Refine all tasks using selected tone"
                 >
-                  <Sparkles size={14} className={isGeneratingAI ? 'animate-spin' : ''} />
+                  <Sparkles size={13} className={isGeneratingAI ? 'animate-spin' : ''} />
                   <span>{isGeneratingAI ? 'Polishing...' : 'AI Refine All'}</span>
                 </button>
 
-                {/* Workday / Weekend Schedule Filter */}
+                {/* Workday & Holiday Schedule Filter */}
                 <div
                   className="flex items-center gap-1.5"
                   style={{
                     background: 'var(--surface-2)',
-                    padding: '2px 8px',
+                    padding: '3px 8px',
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--border-subtle)',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>Schedule:</span>
@@ -923,37 +1067,41 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                       cursor: 'pointer',
                       outline: 'none',
                     }}
-                    title="Filter workdays and authorized weekend duty in report"
+                    title="Filter workdays, holidays, and authorized duty in report"
                   >
                     <option value="weekdays_and_memo" style={{ background: '#1c202e', color: '#FFFFFF' }}>
-                      💼 Mon–Fri + Memos (Standard)
+                      💼 Mon–Fri (Excl. Holidays) + Memos
                     </option>
                     <option value="weekdays_only" style={{ background: '#1c202e', color: '#FFFFFF' }}>
-                      🏢 Mon–Fri Only (Strict)
+                      🏢 Mon–Fri Strict (No Holidays/Weekends)
                     </option>
                     <option value="all" style={{ background: '#1c202e', color: '#FFFFFF' }}>
-                      🌐 Show All (Inc. Casual Weekends)
+                      🌐 Show All Days (Inc. Holidays & Weekends)
                     </option>
                   </select>
                 </div>
+              </div>
 
-                {/* Add Date / Weekend with Memo Button */}
+              {/* Right Actions: Add Date, Letterhead, Print */}
+              <div className="flex items-center flex-wrap gap-2">
+                {/* Add Date / Weekend / Holiday Duty Button */}
                 <button
                   type="button"
                   onClick={() => setIsAddDayModalOpen(true)}
-                  className="btn btn-ghost flex items-center gap-1.5"
+                  className="btn btn-ghost flex items-center gap-1"
                   style={{
-                    padding: '0.45rem 0.85rem',
-                    fontSize: 'var(--text-xs)',
+                    padding: '0.35rem 0.75rem',
+                    fontSize: '11px',
                     fontWeight: 700,
                     borderRadius: 'var(--radius-md)',
                     background: 'rgba(99, 102, 241, 0.12)',
                     border: '1px solid rgba(99, 102, 241, 0.3)',
                     color: 'var(--role-instructor)',
+                    whiteSpace: 'nowrap',
                   }}
-                  title="Add a custom date or authorized weekend duty to this report"
+                  title="Add a custom date, authorized weekend duty, or holiday duty"
                 >
-                  <Plus size={14} />
+                  <Plus size={13} />
                   <span>Add Date</span>
                 </button>
 
@@ -961,15 +1109,16 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setIncludeLetterhead(!includeLetterhead)}
-                  className="btn btn-ghost flex items-center gap-1.5"
+                  className="btn btn-ghost flex items-center gap-1"
                   style={{
-                    padding: '0.45rem 0.85rem',
-                    fontSize: 'var(--text-xs)',
+                    padding: '0.35rem 0.75rem',
+                    fontSize: '11px',
                     fontWeight: 700,
                     borderRadius: 'var(--radius-md)',
                     background: includeLetterhead ? 'rgba(16, 185, 129, 0.15)' : 'var(--surface-2)',
                     border: includeLetterhead ? '1px solid var(--color-success)' : '1px solid var(--border-medium)',
                     color: includeLetterhead ? 'var(--color-success)' : 'var(--text-muted)',
+                    whiteSpace: 'nowrap',
                   }}
                   title="Toggle official Quirino State University (QSU) letterhead banner, seal, and footer"
                 >
@@ -980,11 +1129,17 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                 {/* Print / Export Button */}
                 <button
                   onClick={handlePrint}
-                  className="btn btn-primary flex items-center gap-2"
-                  style={{ padding: '0.45rem 1.1rem', fontSize: 'var(--text-xs)', fontWeight: 600 }}
+                  className="btn btn-primary flex items-center gap-1.5"
+                  style={{
+                    padding: '0.4rem 1rem',
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                  }}
+                  title="Print or save as official Folio (8.5 x 13) PDF"
                 >
-                  <Printer size={15} />
-                  <span>Print / Save PDF</span>
+                  <Printer size={14} />
+                  <span>Print / Export PDF</span>
                 </button>
               </div>
             </div>
@@ -1069,10 +1224,77 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                               <span>{day.hasMemo ? 'Weekend Duty (Memo)' : 'Weekend (Unofficial)'}</span>
                             </span>
                           )}
+
+                          {day.isHoliday && (
+                            <span
+                              style={{
+                                fontSize: '11px',
+                                color: '#F59E0B',
+                                background: 'rgba(245, 158, 11, 0.15)',
+                                border: '1px solid rgba(245, 158, 11, 0.35)',
+                                padding: '2px 8px',
+                                borderRadius: 'var(--radius-full)',
+                                fontWeight: 600,
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                              }}
+                              title={`Official Philippine Holiday: ${day.holidayName || 'Regular/Special Holiday'}`}
+                            >
+                              <span>🎉</span>
+                              <span>{day.holidayName || 'Holiday'}</span>
+                              {day.hasMemo && (
+                                <span style={{ color: '#10B981', marginLeft: '3px', fontWeight: 700 }}>
+                                  (Authorized Duty 📜)
+                                </span>
+                              )}
+                            </span>
+                          )}
+
+                          {day.isSuspension && (
+                            <span
+                              style={{
+                                fontSize: '11px',
+                                color: '#EF4444',
+                                background: 'rgba(239, 68, 68, 0.15)',
+                                border: '1px solid rgba(239, 68, 68, 0.35)',
+                                padding: '2px 8px',
+                                borderRadius: 'var(--radius-full)',
+                                fontWeight: 600,
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                              }}
+                              title={`Class/Work Suspension: ${day.suspensionRef || day.nonWorkingName || 'Administrative Memorandum'}`}
+                            >
+                              <span>🛑</span>
+                              <span>Class Suspension</span>
+                              {day.suspensionRef && <span style={{ opacity: 0.9 }}>({day.suspensionRef})</span>}
+                            </span>
+                          )}
                         </div>
 
-                        {/* Quick Top Add, Remarks Select & Delete Day */}
+                        {/* Quick Actions, Holiday Toggle, Remarks Select & Delete Day */}
                         <div className="flex items-center gap-2">
+                          {/* Toggle Holiday / Non-Working Button */}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleHoliday(dIdx)}
+                            className="btn btn-ghost flex items-center gap-1"
+                            style={{
+                              fontSize: '11px',
+                              color: day.isHoliday || day.isSuspension ? '#F59E0B' : 'var(--text-muted)',
+                              padding: '2px 7px',
+                              borderRadius: 'var(--radius-sm)',
+                              background: day.isHoliday || day.isSuspension ? 'rgba(245, 158, 11, 0.1)' : 'transparent',
+                              border: day.isHoliday || day.isSuspension ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid var(--border-subtle)',
+                              cursor: 'pointer',
+                            }}
+                            title={day.isHoliday || day.isSuspension ? 'Unmark holiday status and restore regular day' : 'Flag this date as an official holiday or non-working day'}
+                          >
+                            <span>{day.isHoliday || day.isSuspension ? '🎉 Holiday' : '🏳️ Flag Holiday'}</span>
+                          </button>
+
                           <button
                             type="button"
                             onClick={() => handleAddAccomplishment(dIdx, 'top')}
@@ -1105,7 +1327,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                               fontSize: 'var(--text-xs)',
                             }}
                           >
-                            {DEFAULT_REMARKS.map((r) => (
+                            {DEFAULT_REMARKS.concat(['Regular Holiday', 'Special Non-Working Day']).map((r) => (
                               <option key={r} value={r} style={{ background: '#1c202e', color: '#FFF' }}>
                                 {r}
                               </option>
@@ -1830,7 +2052,7 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                     className="input-control"
                   />
                   <span style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
-                    Sanctions Saturday or Sunday work for audit and HR compliance.
+                    Sanctions weekend, holiday, or special non-working duty for audit and HR compliance.
                   </span>
                 </div>
 
@@ -1844,8 +2066,8 @@ export default function InstructorReportModal({ isOpen, onClose }) {
                     className="input-control"
                   >
                     {ACCOMPLISHMENT_CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat} style={{ background: '#1c202e', color: '#FFF' }}>
-                        {cat}
+                      <option key={cat.id || cat} value={cat.label || cat} style={{ background: '#1c202e', color: '#FFF' }}>
+                        {cat.label || cat}
                       </option>
                     ))}
                   </select>

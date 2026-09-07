@@ -7,6 +7,11 @@
  */
 
 import { format, getDaysInMonth, getDay, isWeekend } from 'date-fns';
+import {
+  getPhilippineHoliday,
+  isSpecialNonWorkingMemoTask,
+  extractSuspensionReference,
+} from './philippineHolidays.js';
 
 const DAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
@@ -190,8 +195,28 @@ export function extractMonthlyData({
     const formattedDayOfWeek = format(currentDate, 'EEEE');
     const dateFormatted = `${monthName} ${String(dayNum).padStart(2, '0')}, ${year}`;
 
-    // 1. Get class schedule slots for this day
-    const dayClasses = schedule
+    // 1. Check for official Philippine holidays & special non-working days
+    const holidayInfo = getPhilippineHoliday(year, month, dayNum);
+    const isHoliday = Boolean(holidayInfo);
+
+    // 2. Get tasks completed/due on this day
+    const dayTasks = instructorTasks.filter((t) => {
+      const taskDateStr = t.completed_at || t.due_date;
+      if (!taskDateStr) return false;
+      const tDate = new Date(taskDateStr);
+      return tDate.getDate() === dayNum;
+    });
+
+    // 3. Check for Special Non-Working Day or Class/Work Suspension memo in tasks
+    const suspensionTask = dayTasks.find((t) => isSpecialNonWorkingMemoTask(t));
+    const isSuspension = Boolean(suspensionTask);
+    const suspensionRef = suspensionTask ? extractSuspensionReference(suspensionTask) : null;
+    const isNonWorkingDay = isHoliday || isSuspension;
+    const nonWorkingName = holidayInfo ? holidayInfo.name : (suspensionTask?.title || 'Special Non-Working Day');
+
+    // 4. Get class schedule slots for this day
+    // CRITICAL: Regular classes are NEVER held on official holidays or suspension days!
+    const rawDayClasses = schedule
       .filter((s) => {
         const roleId = s.role_id || s.roleId;
         if (roleId && instructorRoleId && roleId !== instructorRoleId && roleId !== 'role-instructor' && roleId !== 'role-1') {
@@ -214,18 +239,35 @@ export function extractMonthlyData({
         };
       });
 
-    // 2. Get tasks completed/due on this day
-    const dayTasks = instructorTasks.filter((t) => {
-      const taskDateStr = t.completed_at || t.due_date;
-      if (!taskDateStr) return false;
-      const tDate = new Date(taskDateStr);
-      return tDate.getDate() === dayNum;
-    });
+    // If it is a holiday or suspension day, class lectures are suspended:
+    const dayClasses = isNonWorkingDay ? [] : rawDayClasses;
 
-    // 3. Weekend Filtering Logic:
-    // Instructors work Monday to Friday. Weekend tasks without official memo are excluded by default.
+    // 5. Workday, Weekend & Holiday Filtering:
+    // Instructors work Monday to Friday.
+    // Casual weekend tasks and holidays without official duty memos are excluded by default.
     let tasksToInclude = dayTasks;
-    if (isCurrentDayWeekend) {
+
+    if (isNonWorkingDay) {
+      // Find tasks on this holiday that represent authorized duty (excluding the suspension notice itself)
+      const authorizedDutyTasks = dayTasks.filter(
+        (t) => isOfficialMemoTask(t) && !isSpecialNonWorkingMemoTask(t)
+      );
+
+      if (weekendFilterMode === 'weekdays_only') {
+        // Strict Monday-to-Friday only: skip holidays and weekends completely
+        continue;
+      }
+      if (weekendFilterMode === 'weekdays_and_memo') {
+        // Only include holiday if instructor had an authorized duty memo to work on that day
+        if (authorizedDutyTasks.length === 0) {
+          continue;
+        }
+        tasksToInclude = authorizedDutyTasks;
+      }
+      if (weekendFilterMode === 'all') {
+        tasksToInclude = authorizedDutyTasks;
+      }
+    } else if (isCurrentDayWeekend) {
       if (weekendFilterMode === 'weekdays_only') {
         // Strict Monday-to-Friday only: skip all weekend dates
         continue;
@@ -286,6 +328,7 @@ export function extractMonthlyData({
           narrative: task.description ? `${task.title}. ${task.description}` : task.title,
           classes: [],
           isWeekend: isCurrentDayWeekend,
+          isHoliday,
           memoRef: memoRef || null,
         });
       });
@@ -297,29 +340,46 @@ export function extractMonthlyData({
         narrative: 'Conducted lecture and laboratory workshops on the following subjects:',
         classes: dayClasses.map((c) => ({ ...c })),
         isWeekend: isCurrentDayWeekend,
+        isHoliday: false,
       });
     }
 
-    if (accomplishments.length === 0 && !isCurrentDayWeekend) {
+    if (accomplishments.length === 0 && !isCurrentDayWeekend && !isNonWorkingDay) {
       accomplishments.push({
         category: 'STUDENT DEVELOPMENT',
         narrative: 'Checked student progress and prepared instructional materials for class lectures.',
         classes: [],
         isWeekend: false,
+        isHoliday: false,
+      });
+    } else if (accomplishments.length === 0 && isNonWorkingDay && weekendFilterMode === 'all') {
+      accomplishments.push({
+        category: 'ADMINISTRATIVE / OTHER DUTIES',
+        narrative: `Official Non-Working Holiday: ${nonWorkingName}. No regular classes held.`,
+        classes: [],
+        isWeekend: isCurrentDayWeekend,
+        isHoliday: true,
       });
     }
 
     // Only add day if it has accomplishments
     if (accomplishments.length > 0) {
+      const hasMemo = (isCurrentDayWeekend || isNonWorkingDay) && tasksToInclude.some((t) => isOfficialMemoTask(t));
       days.push({
         id: `day-${year}-${month}-${dayNum}`,
         dayNumber: dayNum,
         dateFormatted,
         dayOfWeek: formattedDayOfWeek,
         isWeekend: isCurrentDayWeekend,
-        hasMemo: isCurrentDayWeekend && tasksToInclude.some((t) => isOfficialMemoTask(t)),
+        isHoliday,
+        holidayName: holidayInfo?.name || null,
+        holidayType: holidayInfo?.type || null,
+        isSuspension,
+        suspensionRef,
+        nonWorkingName: isNonWorkingDay ? nonWorkingName : null,
+        hasMemo,
         accomplishments,
-        remarks: 'Accomplished',
+        remarks: isNonWorkingDay && !hasMemo ? (holidayInfo ? holidayInfo.name : 'Special Non-Working') : 'Accomplished',
       });
     }
   }
