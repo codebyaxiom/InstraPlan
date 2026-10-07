@@ -26,5 +26,12 @@
 - Multi-environment fallback: Supabase Cloud (Live) ➔ Local MySQL (Dev) ➔ Browser LocalStorage (Offline).
 - Zero data loss: Provide non-destructive migration scripts when moving between databases.
 
-## 5. Knowledge Compounding
+## 5. Knowledge Compounding & Model Selection Guidance Protocol
+- **Model Recommendation by Phase:**
+  - **Phase 1 (Intent & Spec):** Deep reasoning models (`Gemini Pro (High)` / `Claude Opus (Thinking)`).
+  - **Phase 2 (Architecture & Task Decomposition):** High-structure reasoning (`Gemini Pro` / `Claude Sonnet (Thinking)`).
+  - **Phase 3 (Modular Coding & Implementation):** Fast, accurate agentic coding (`Gemini 3.7 Flash (High)` or `Claude Sonnet`).
+  - **Phase 4 (Empirical Verification & Bug Fixing):** Precise verification (`Gemini 3.7 Flash (High)`).
+  - **Phase 5 (Knowledge Capture & Checkpoint):** Fast documentation & git sync (`Gemini 3.7 Flash`).
+- **Standardized Resume Prompts:** Every auto-generated session checkpoint or continuation prompt **MUST** explicitly state the recommended model tier at the very top (e.g. `***Model to use: Gemini 3.7 Flash (High)***`).
 - Document any new reusable components, API patterns, or DevOps workflows into `docs/` and Obsidian-ready markdown files.

@@ -1,0 +1,342 @@
+{
+  "D:/Projects/web_projects/InstraPlan/server/db.js": {
+    "mtime": 1786854225581.2185,
+    "hash": "c7bd6daa69fc5261e79e659c80ee1c85"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/index.js": {
+    "mtime": 1786850828098.1365,
+    "hash": "6c48cc4ed95ee3a5a30b0b2edaef60d8"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/routes/projects.js": {
+    "mtime": 1786850796261.6897,
+    "hash": "215d1d72ec0d621ce3d62be03d73039b"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/routes/roles.js": {
+    "mtime": 1786850788581.0784,
+    "hash": "77ca5b04d02c0a3bd77baabb4ed388c7"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/routes/schedule.js": {
+    "mtime": 1786850819370.588,
+    "hash": "879462fe4320c52c5a3cc82d772aef5b"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/routes/subtasks.js": {
+    "mtime": 1786850809816.703,
+    "hash": "cde17cda3eec22fdf651d8799198dbe6"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/routes/tasks.js": {
+    "mtime": 1786852858232.5764,
+    "hash": "8c95083d431f975dd19f5273ce5c125f"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/schema.sql": {
+    "mtime": 1786851053314.338,
+    "hash": "ea4c6bb82ad8cb343a042827b0edf462"
+  },
+  "D:/Projects/web_projects/InstraPlan/server/supabase_schema.sql": {
+    "mtime": 1786865722592.8345,
+    "hash": "f70835cf68cb85945c6db1228eb2f219"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/App.jsx": {
+    "mtime": 1787404815573.5542,
+    "hash": "512e2da77198eb6afb36062b3042a8ad"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/layout/AppShell.jsx": {
+    "mtime": 1787404805919.0354,
+    "hash": "699165bca335a5436248b9c33cf97f33"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/layout/Header.jsx": {
+    "mtime": 1786867618138.1753,
+    "hash": "fb40caf1b701b02e3f499a391302353f"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/layout/MobileNavBar.jsx": {
+    "mtime": 1786867590732.2898,
+    "hash": "12c9b1fe201cc6117c694a11f89b053b"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/layout/Sidebar.jsx": {
+    "mtime": 1787404843899.13,
+    "hash": "cdc96fbc38084fd0e483311e081ba64d"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/layout/StatusBar.jsx": {
+    "mtime": 1786868236242.2966,
+    "hash": "7d921869696277cf76171374735669ca"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/projects/ProjectCard.jsx": {
+    "mtime": 1788751824272.683,
+    "hash": "344e1fcbb8675d4371dc91bd76c24171"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/projects/ProjectForm.jsx": {
+    "mtime": 1786852428721.2632,
+    "hash": "988a83cbb1932c91b40f74b496d4e7e4"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/projects/ProjectList.jsx": {
+    "mtime": 1786852448138.6658,
+    "hash": "0a6771b2217dce76013c256522694126"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/reports/InstructorReportModal.jsx": {
+    "mtime": 1788751059354.4927,
+    "hash": "007d3f82d1e9ee074f6d340b694dcad7"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/reports/ReportPrintDocument.jsx": {
+    "mtime": 1788750238498.47,
+    "hash": "7e5ce24dccd1bc30fd6e082c1557a5e9"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/roles/RoleManager.jsx": {
+    "mtime": 1786864193688.671,
+    "hash": "4817bc2292143826c31afb4d4761dc0a"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/roles/RoleNavItem.jsx": {
+    "mtime": 1786852190589.349,
+    "hash": "23b28a2d6a31d3a8b58c86948df7be46"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/schedule/ScheduleCard.jsx": {
+    "mtime": 1786864164826.3684,
+    "hash": "6bf51f0eb8acf6a9f99b3d377c30c984"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/schedule/ScheduleForm.jsx": {
+    "mtime": 1786864147715.7993,
+    "hash": "10d6d6d60b0be60662b503303eb40f6d"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/schedule/ScheduleList.jsx": {
+    "mtime": 1786853257883.2117,
+    "hash": "5fa50d1d642cbec1144a7ebf3a9eb5ea"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/schedule/UpNextChip.jsx": {
+    "mtime": 1786853266476.2205,
+    "hash": "4e00633dbbcfe83d3baf3106b5f812fe"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/schedule/WeeklyGrid.jsx": {
+    "mtime": 1786859523570.1724,
+    "hash": "eb47b3fa2540146ea8c1d4466e95e71b"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/tasks/SubtaskItem.jsx": {
+    "mtime": 1786864265143.244,
+    "hash": "31f1eb9730b3ae175edc70ef7a8051fc"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/tasks/SubtaskList.jsx": {
+    "mtime": 1786864246005.5657,
+    "hash": "868fc6241232e19e6271335f11a7d0f3"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/tasks/TaskCard.jsx": {
+    "mtime": 1786864310924.8208,
+    "hash": "bb8a0dc33bcd9fe6dd3f8b5fb04762dc"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/tasks/TaskDetailPanel.jsx": {
+    "mtime": 1788751807905.2788,
+    "hash": "39baf35d9f42607e17a524ced2e449d6"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/tasks/TaskForm.jsx": {
+    "mtime": 1788749618514.3032,
+    "hash": "71d2f13f899c99c752c9a71a155b61aa"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/tasks/TaskList.jsx": {
+    "mtime": 1788751791687.0144,
+    "hash": "f1c488a3a0b2ecbc0d7bba5b9ebacc2d"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/Badge.jsx": {
+    "mtime": 1786852181231.5132,
+    "hash": "2416fd74f7b8af27a708cbd7701c6560"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/Button.jsx": {
+    "mtime": 1786852408367.7112,
+    "hash": "77f9b71522106bdf93f84958184cea82"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/ConfirmModal.jsx": {
+    "mtime": 1786871103679.0986,
+    "hash": "7d4899783d8df45b01a80983aa4987e3"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/EmptyState.jsx": {
+    "mtime": 1788751779445.5295,
+    "hash": "7a7de7f72cb99b2318f36542dda3092a"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/IconButton.jsx": {
+    "mtime": 1786852162851.151,
+    "hash": "a50fad78047b8d6a142172750095cc3b"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/Modal.jsx": {
+    "mtime": 1786871087550.7446,
+    "hash": "45c7cda6b31dfcb6ae41bd499a1de4ce"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/ProgressBar.jsx": {
+    "mtime": 1786852727228.6377,
+    "hash": "fd71360bbe702a9963a6bde3b1d5bec0"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/ToastContainer.jsx": {
+    "mtime": 1786862732162.6738,
+    "hash": "e404fec588537b2901839aa1f32d748a"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/components/ui/Tooltip.jsx": {
+    "mtime": 1786853023793.1414,
+    "hash": "e02645d1d1dbfd0dc11e45bd1f04b183"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/AppContext.jsx": {
+    "mtime": 1787405872667.2205,
+    "hash": "083314abf2a715154f1928020585ba4c"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/actions.js": {
+    "mtime": 1786851782996.454,
+    "hash": "c36b6bdbbbafd6f39e8237aef0d58964"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/reducers/projectsReducer.js": {
+    "mtime": 1786851800336.1628,
+    "hash": "18c209396ca8baff4a409bbdb15c3200"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/reducers/rolesReducer.js": {
+    "mtime": 1786851791801.059,
+    "hash": "cea74e07276cc68f112601014fda7071"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/reducers/scheduleReducer.js": {
+    "mtime": 1786851817542.9224,
+    "hash": "1ca86d257a78907d618a5749ec5075d8"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/reducers/tasksReducer.js": {
+    "mtime": 1786851808704.4238,
+    "hash": "e42136651095b84f6806bf3f485ee105"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/context/reducers/uiReducer.js": {
+    "mtime": 1786851826430.2239,
+    "hash": "7bf7003fef00fe6fb987679fe509d0df"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/hooks/useAppContext.js": {
+    "mtime": 1786851846737.7356,
+    "hash": "32b77c8adb8f1e52f3642f28ba0a0621"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/hooks/useUpNext.js": {
+    "mtime": 1786851857129.2263,
+    "hash": "26bcab4f32211a8134fd444ebcac9351"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/aiReportGenerator.js": {
+    "mtime": 1788750857039.4243,
+    "hash": "b37969128d55db7d9b01d2a24207ce68"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/api.js": {
+    "mtime": 1786942826835.1182,
+    "hash": "38e12f4c04fe7cc354338e80631c5df4"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/dateUtils.js": {
+    "mtime": 1786858779383.2979,
+    "hash": "2535b6dd6f0d0550720f664e72b08678"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/priorityUtils.js": {
+    "mtime": 1786851775256.3455,
+    "hash": "d10f74bae27385923b8e8c3c8d088467"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/reportTemplate.js": {
+    "mtime": 1787404484333.4556,
+    "hash": "55dd33e04fb80de98b3f4683b24ce2eb"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/supabase.js": {
+    "mtime": 1786869300753.8606,
+    "hash": "836dcca03359b80456a7dec9b2a4ad2b"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/main.jsx": {
+    "mtime": 1786851282770.761,
+    "hash": "a888c97e84070613d5ec5a094bfcf202"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/pages/CalendarPage.jsx": {
+    "mtime": 1786873904720.922,
+    "hash": "67f964dfcee95cebd88a99c5e1f21ec4"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/pages/RolePage.jsx": {
+    "mtime": 1788751889643.921,
+    "hash": "08a2c6c19c428276030d09bc96a6a24e"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/pages/SchedulePage.jsx": {
+    "mtime": 1786853416528.5571,
+    "hash": "4a2f930e856515822a2f01cb6e9d4ccb"
+  },
+  "D:/Projects/web_projects/InstraPlan/vite.config.js": {
+    "mtime": 1786869279612.4253,
+    "hash": "5a55dd928fc64e377e5fb451509c3fec"
+  },
+  "D:/Projects/web_projects/InstraPlan/README.md": {
+    "mtime": 1786864927209.359,
+    "hash": "f7778a71a519eb253ee9e4646ca6dc62"
+  },
+  "D:/Projects/web_projects/InstraPlan/docs/Obsidian_Second_Brain_Engineering_Playbook.md": {
+    "mtime": 1786874266627.9995,
+    "hash": "f16ac7a310f4e8f7032cb3c9b0563cc5"
+  },
+  "D:/Projects/web_projects/InstraPlan/docs/Session_Continuation_Summary.md": {
+    "mtime": 1786937415097.4097,
+    "hash": "4270ddf4202533b6704d80f7e14bed96"
+  },
+  "D:/Projects/web_projects/InstraPlan/index.html": {
+    "mtime": 1786942409683.4736,
+    "hash": "9404c7309c9e8615b80791618bd1d6c1"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/footer_banner.png": {
+    "mtime": 1787409091019.3218,
+    "hash": "eb3beedb1325f1d72210188c6c20a445"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/header_banner.png": {
+    "mtime": 1787409090991.57,
+    "hash": "b09c8ce85f07e4cc13e87692a4c52c9c"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/image1.jpg": {
+    "mtime": 315504000000,
+    "hash": "da690f79037cafbf22e10d758cdeb90f"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/image2.png": {
+    "mtime": 315504000000,
+    "hash": "2a6d2c4b8b9f53de2170859aad211a79"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/image3.png": {
+    "mtime": 315504000000,
+    "hash": "ade46a21c197a6e619dd256431023101"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/image4.png": {
+    "mtime": 315504000000,
+    "hash": "dc867bb814270f2a075ab07b2b47b354"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/image5.png": {
+    "mtime": 315504000000,
+    "hash": "4bd1d353c949c15b6fcd706b0e5f2ab7"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/qsu_complete_footer.png": {
+    "mtime": 1787413866288.444,
+    "hash": "8881c4c7dbf07c62f07d8f5f25cd46d7"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/brand/qsu_complete_header.png": {
+    "mtime": 1787413573440.791,
+    "hash": "c2845976cc26fe5010659410ae74c286"
+  },
+  "D:/Projects/web_projects/InstraPlan/public/favicon.svg": {
+    "mtime": 1786851240557.6829,
+    "hash": "b702e99e875c23a30943dcb27394b643"
+  },
+  "D:/Projects/web_projects/InstraPlan/screenshot_dashboard.png": {
+    "mtime": 1786863741600.4878,
+    "hash": "68ee05fc0fefbda0bc94b0e34fdc66a0"
+  },
+  "D:/Projects/web_projects/InstraPlan/.agents/rules/second_brain_integration.md": {
+    "mtime": 1786937406792.1936,
+    "hash": "d027d4e52aa428c019ba797b2976b38c"
+  },
+  "D:/Projects/web_projects/InstraPlan/.github/workflows/deploy.yml": {
+    "mtime": 1786865779517.118,
+    "hash": "2154a0c75e0bf9e796c8600efad006d9"
+  },
+  "D:/Projects/web_projects/InstraPlan/.graphify/studio/assets/index-CU5cXRnL.js": {
+    "mtime": 1786172452387.4922,
+    "hash": "4a1731652aadc733229941e111688870"
+  },
+  "D:/Projects/web_projects/InstraPlan/src/lib/philippineHolidays.js": {
+    "mtime": 1788750796424.2876,
+    "hash": "e4b3452b7f49cc83caf52458dff63301"
+  },
+  "D:/Projects/web_projects/InstraPlan/.graphify/GRAPH_REPORT.md": {
+    "mtime": 1787415430435.354,
+    "hash": "e24484314a5c0a795e20e8e230b905b2"
+  },
+  "D:/Projects/web_projects/InstraPlan/.graphify/studio/index.html": {
+    "mtime": 1786172447920.138,
+    "hash": "e0de6f474f81b1f12f740e284df72b38"
+  },
+  "D:/Projects/web_projects/InstraPlan/.graphify/studio/studio-template.html": {
+    "mtime": 1786172448417.5276,
+    "hash": "7c18608bfef6b2223ce0af585ad18e47"
+  },
+  "D:/Projects/web_projects/InstraPlan/.graphify/studio/studio.html": {
+    "mtime": 1787415741581.4316,
+    "hash": "40da448dfa7d2cdc8ea90a13c1a88052"
+  }
+}

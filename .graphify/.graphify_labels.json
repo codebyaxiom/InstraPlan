@@ -1,0 +1,13 @@
+{
+  "0": "Main Releases & Core Architecture",
+  "1": "AI Accomplishment Report & Holidays",
+  "2": "Official Print Engine & Letterhead",
+  "3": "App Shell, Navigation & Forms",
+  "4": "Date Utilities, Schedule & Timetable",
+  "5": "Express Backend REST API Routes",
+  "6": "Global State Management & Reducers",
+  "7": "Task Management, Priority & Memos",
+  "8": "Universal API Client & Status Sync",
+  "9": "MySQL Relational Database Schema",
+  "10": "Supabase Cloud PostgreSQL Schema"
+}

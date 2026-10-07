@@ -3,7 +3,9 @@ import Modal from '../ui/Modal.jsx';
 import Button from '../ui/Button.jsx';
 import { useAppContext } from '../../hooks/useAppContext.js';
 import { suggestPriorityFromDueDate } from '../../lib/priorityUtils.js';
-import { CheckCircle2, Save, Calendar, Clock, AlertCircle } from 'lucide-react';
+import { isOfficialMemoTask, extractMemoReference } from '../../lib/aiReportGenerator.js';
+import { isWeekend } from 'date-fns';
+import { CheckCircle2, Save, Calendar, Clock, AlertCircle, FileText } from 'lucide-react';
 
 /**
  * Helper to convert total minutes into { value, unit }
@@ -59,8 +61,13 @@ export default function TaskForm({
   const [startDate, setStartDate] = useState('');
   const [durationValue, setDurationValue] = useState('');
   const [durationUnit, setDurationUnit] = useState('hours');
+  const [withMemo, setWithMemo] = useState(false);
+  const [memoRef, setMemoRef] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  // Check if current due date is on a weekend
+  const isWeekendDueDate = dueDate ? isWeekend(new Date(dueDate)) : false;
 
   // Populate form when editing or opening
   useEffect(() => {
@@ -77,6 +84,10 @@ export default function TaskForm({
       const parsed = minutesToUnit(taskToEdit.estimated_minutes);
       setDurationValue(parsed.value);
       setDurationUnit(parsed.unit);
+
+      const hasMemo = Boolean(taskToEdit.is_official_duty || taskToEdit.with_memo || isOfficialMemoTask(taskToEdit));
+      setWithMemo(hasMemo);
+      setMemoRef(taskToEdit.memo_ref || extractMemoReference(taskToEdit) || '');
     } else {
       const initialRoleId = defaultRoleId || roles[0]?.id || '';
       setTitle('');
@@ -89,6 +100,8 @@ export default function TaskForm({
       setStartDate('');
       setDurationValue('');
       setDurationUnit('hours');
+      setWithMemo(false);
+      setMemoRef('');
     }
     setError('');
   }, [taskToEdit, defaultRoleId, defaultProjectId, roles, isOpen]);
@@ -122,16 +135,32 @@ export default function TaskForm({
     try {
       const totalMinutes = unitToMinutes(durationValue, durationUnit);
 
+      let finalDescription = description.trim();
+      if (withMemo && memoRef.trim()) {
+        if (!finalDescription.toLowerCase().includes(memoRef.trim().toLowerCase())) {
+          finalDescription = finalDescription
+            ? `${finalDescription}\n[Memo: ${memoRef.trim()}]`
+            : `[Memo: ${memoRef.trim()}]`;
+        }
+      } else if (withMemo && !finalDescription.toLowerCase().includes('memo') && !finalDescription.toLowerCase().includes('special order')) {
+        finalDescription = finalDescription
+          ? `${finalDescription}\n[Official Duty / With Memo]`
+          : `[Official Duty / With Memo]`;
+      }
+
       const payload = {
         role_id: roleId,
         project_id: projectId || null,
         title: title.trim(),
-        description: description.trim(),
+        description: finalDescription,
         priority,
         status,
         due_date: dueDate ? new Date(dueDate).toISOString() : null,
         start_date: startDate ? new Date(startDate).toISOString() : null,
         estimated_minutes: totalMinutes,
+        is_official_duty: withMemo ? 1 : 0,
+        with_memo: withMemo,
+        memo_ref: withMemo && memoRef.trim() ? memoRef.trim() : null,
       };
 
       if (taskToEdit) {
@@ -308,6 +337,61 @@ export default function TaskForm({
               </select>
             </div>
           </div>
+        </div>
+
+        {/* Official Duty / Weekend Memo Authorization */}
+        <div
+          style={{
+            background: withMemo ? 'rgba(99, 102, 241, 0.12)' : 'var(--surface-2)',
+            border: withMemo ? '1px solid rgba(99, 102, 241, 0.4)' : isWeekendDueDate ? '1px dashed rgba(245, 158, 11, 0.4)' : '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-md)',
+            padding: '0.75rem 1rem',
+            transition: 'all 0.2s ease',
+          }}
+        >
+          <label
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.65rem',
+              cursor: 'pointer',
+              fontSize: 'var(--text-xs)',
+              fontWeight: 600,
+              color: withMemo ? 'var(--role-instructor)' : isWeekendDueDate ? 'var(--role-personal)' : 'var(--text-secondary)',
+              userSelect: 'none',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={withMemo}
+              onChange={(e) => setWithMemo(e.target.checked)}
+              style={{ accentColor: 'var(--role-instructor)', width: '16px', height: '16px', cursor: 'pointer' }}
+            />
+            <FileText size={15} />
+            <span>Official Duty / Authorized with Memo (Include in Accomplishment Report)</span>
+          </label>
+
+          {isWeekendDueDate && !withMemo && (
+            <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '0.35rem', marginLeft: '1.65rem' }}>
+              💡 Due date is on a weekend. Uncheck if personal/prep work, or check if sanctioned by university memo.
+            </p>
+          )}
+
+          {withMemo && (
+            <div style={{ marginTop: '0.6rem', marginLeft: '1.65rem' }}>
+              <input
+                type="text"
+                className="input-control"
+                placeholder="e.g. Memo No. 14, s. 2026 / Special Order #08 / Faculty Resolution"
+                value={memoRef}
+                onChange={(e) => setMemoRef(e.target.value)}
+                style={{ fontSize: 'var(--text-xs)', padding: '0.45rem 0.75rem' }}
+              />
+              <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'block', marginTop: '0.25rem' }}>
+                Authority reference will appear in official accomplishment report brackets.
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Description / Notes */}

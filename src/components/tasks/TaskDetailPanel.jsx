@@ -4,6 +4,7 @@ import SubtaskList from './SubtaskList.jsx';
 import Badge from '../ui/Badge.jsx';
 import IconButton from '../ui/IconButton.jsx';
 import { formatDueDate, formatTimeSlot } from '../../lib/dateUtils.js';
+import { isOfficialMemoTask, extractMemoReference } from '../../lib/aiReportGenerator.js';
 import {
   X,
   Edit2,
@@ -24,7 +25,7 @@ export default function TaskDetailPanel({
   onClose,
   onEditTask,
 }) {
-  const { tasks, roles, projects, subtasks, updateTask, toggleTaskStatus, deleteTask, confirmAction } = useAppContext();
+  const { tasks, roles, projects, subtasks, updateTask, toggleTaskStatus, deleteTask, confirmAction, showToast } = useAppContext();
 
   const task = tasks.find((t) => t.id === taskId);
 
@@ -60,6 +61,15 @@ export default function TaskDetailPanel({
       await updateTask(task.id, { priority: newPriority });
     } catch (err) {
       showToast(err.message || 'Failed to update priority', 'error');
+    }
+  };
+
+  const handleProjectChange = async (newProjectId) => {
+    try {
+      await updateTask(task.id, { project_id: newProjectId ? newProjectId : null });
+      showToast(newProjectId ? 'Assigned to project' : 'Removed from project', 'info');
+    } catch (err) {
+      showToast(err.message || 'Failed to update project', 'error');
     }
   };
 
@@ -200,9 +210,21 @@ export default function TaskDetailPanel({
                 <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                   Project
                 </span>
-                <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {project ? project.name : '(General / No Project)'}
-                </span>
+                <select
+                  className="input-control"
+                  style={{ padding: '0.25rem 0.5rem', fontSize: 'var(--text-xs)' }}
+                  value={task.project_id || ''}
+                  onChange={(e) => handleProjectChange(e.target.value)}
+                >
+                  <option value="">(No Project / General)</option>
+                  {projects
+                    .filter((p) => !task.role_id || p.role_id === task.role_id)
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        📁 {p.name}
+                      </option>
+                    ))}
+                </select>
               </div>
 
               {/* Priority Select */}
@@ -263,6 +285,26 @@ export default function TaskDetailPanel({
                   >
                     <Calendar size={13} /> {new Date(task.due_date).toLocaleString()} ({dueInfo?.text})
                   </span>
+                </div>
+              )}
+
+              {/* Official Duty / With Memo Badge */}
+              {isOfficialMemoTask(task) && (
+                <div
+                  className="flex items-center gap-1.5"
+                  style={{
+                    gridColumn: 'span 2',
+                    padding: '0.4rem 0.65rem',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'rgba(99, 102, 241, 0.15)',
+                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                    fontSize: 'var(--text-xs)',
+                    color: 'var(--role-instructor)',
+                    fontWeight: 600,
+                  }}
+                >
+                  <FileText size={13} />
+                  <span>Official Duty / With Memo: {extractMemoReference(task) || 'Authorized for Report'}</span>
                 </div>
               )}
             </div>

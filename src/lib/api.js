@@ -36,6 +36,32 @@ const DEFAULT_ROLES = [
   { id: 'role-4', name: 'Health & Fitness', color: '#EC4899', icon: 'Activity', sort_order: 4 },
 ];
 
+const DEFAULT_SCHEDULE = [
+  { id: 'sched-1', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'monday', start_time: '13:00:00', end_time: '14:30:00', location: 'CLab 3' },
+  { id: 'sched-2', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'monday', start_time: '14:30:00', end_time: '16:00:00', location: 'CLab 3' },
+  { id: 'sched-3', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'monday', start_time: '16:00:00', end_time: '17:00:00', location: 'CLab 3' },
+  { id: 'sched-4', role_id: 'role-1', title: 'CC 31 FUNDAMENTALS OF PROGRAMMING', day_of_week: 'tuesday', start_time: '08:00:00', end_time: '11:00:00', location: 'CLab 3' },
+  { id: 'sched-5', role_id: 'role-1', title: 'CC 31 FUNDAMENTALS OF PROGRAMMING', day_of_week: 'tuesday', start_time: '11:00:00', end_time: '12:00:00', location: 'CLab 3' },
+  { id: 'sched-6', role_id: 'role-1', title: 'CC 31 FUNDAMENTALS OF PROGRAMMING', day_of_week: 'tuesday', start_time: '13:00:00', end_time: '14:30:00', location: 'CLab 3' },
+  { id: 'sched-7', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'tuesday', start_time: '14:30:00', end_time: '16:00:00', location: 'CLab 3' },
+  { id: 'sched-8', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'wednesday', start_time: '13:00:00', end_time: '14:30:00', location: 'CLab 3' },
+  { id: 'sched-9', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'wednesday', start_time: '14:30:00', end_time: '16:00:00', location: 'CLab 3' },
+  { id: 'sched-10', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'wednesday', start_time: '16:00:00', end_time: '17:00:00', location: 'CLab 3' },
+  { id: 'sched-11', role_id: 'role-1', title: 'CC 31 FUNDAMENTALS OF PROGRAMMING', day_of_week: 'thursday', start_time: '08:00:00', end_time: '11:00:00', location: 'CLab 3' },
+  { id: 'sched-12', role_id: 'role-1', title: 'CC 31 FUNDAMENTALS OF PROGRAMMING', day_of_week: 'thursday', start_time: '11:00:00', end_time: '12:00:00', location: 'CLab 3' },
+  { id: 'sched-13', role_id: 'role-1', title: 'CC 31 FUNDAMENTALS OF PROGRAMMING', day_of_week: 'thursday', start_time: '13:00:00', end_time: '14:30:00', location: 'CLab 3' },
+  { id: 'sched-14', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'thursday', start_time: '14:30:00', end_time: '16:00:00', location: 'CLab 3' },
+  { id: 'sched-15', role_id: 'role-1', title: 'CS 59 OPERATING SYSTEM', day_of_week: 'friday', start_time: '16:00:00', end_time: '17:00:00', location: 'CLab 3' },
+];
+
+const DEFAULT_TASKS = [
+  { id: 'task-1', role_id: 'role-1', title: 'Pamphlet for the IPCR', description: 'Basic computer trouble shooting', priority: 'P1', status: 'todo', due_date: '2026-08-17T04:00:00.000Z' },
+  { id: 'task-2', role_id: 'role-1', title: 'Record Grades for Prelim Examination', description: 'Prelim exam grade encoding', priority: 'P2', status: 'todo', due_date: '2026-08-19T04:00:00.000Z' },
+  { id: 'task-3', role_id: 'role-1', title: 'IPCR/OPCR Finalization', description: 'Start finalizing your MOVs for the IPCR.', priority: 'P2', status: 'todo', due_date: '2026-08-18T09:00:00.000Z' },
+  { id: 'task-4', role_id: 'role-1', title: 'Presentation for CS 59 OS', description: 'Operating systems lecture slides', priority: 'P1', status: 'todo', due_date: '2026-08-17T04:00:00.000Z' },
+  { id: 'task-5', role_id: 'role-1', title: 'Presentation for CC31 FOP', description: 'Fundamentals of programming slides', priority: 'P2', status: 'todo', due_date: '2026-08-18T00:00:00.000Z' },
+];
+
 function getLS(key, fallback = []) {
   try {
     const data = localStorage.getItem(key);
@@ -53,9 +79,11 @@ function setLS(key, data) {
   }
 }
 
-// Ensure default roles exist in LocalStorage
-if (typeof window !== 'undefined' && !localStorage.getItem(LS_KEYS.ROLES)) {
-  setLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+// Ensure default data exists in LocalStorage fallback
+if (typeof window !== 'undefined') {
+  if (!localStorage.getItem(LS_KEYS.ROLES)) setLS(LS_KEYS.ROLES, DEFAULT_ROLES);
+  if (!localStorage.getItem(LS_KEYS.SCHEDULE)) setLS(LS_KEYS.SCHEDULE, DEFAULT_SCHEDULE);
+  if (!localStorage.getItem(LS_KEYS.TASKS)) setLS(LS_KEYS.TASKS, DEFAULT_TASKS);
 }
 
 // ------------------------------------------------------------------------------

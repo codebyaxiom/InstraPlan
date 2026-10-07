@@ -1,0 +1,3512 @@
+{
+  "nodes": [
+    {
+      "id": "g0",
+      "type": "group",
+      "label": "Main Releases &amp; Core Architecture",
+      "x": 0,
+      "y": 0,
+      "width": 1540,
+      "height": 1620,
+      "color": "1"
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077",
+      "type": "file",
+      "file": "graphify/obsidian/07cf21e docs(rules) enforce Human-in-the-Loop Review Gate for staging preview before production merge.md",
+      "x": 20,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "type": "file",
+      "file": "graphify/obsidian/107d716 fix(modal) set ConfirmModal z-index to 9999 and mount at root level so it renders on top of RoleManager.md",
+      "x": 220,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "type": "file",
+      "file": "graphify/obsidian/2c8f399 feat(mobile) add responsive layout, mobile bottom navigation bar, and slide-in drawer.md",
+      "x": 420,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "type": "file",
+      "file": "graphify/obsidian/40b7262 feat(deploy) add supabase cloud client, universal api adapter, and github pages auto-deploy workflow.md",
+      "x": 20,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "type": "file",
+      "file": "graphify/obsidian/5e1dd3e feat(instraplan) v1.0 complete multi-role academic planning hub with mysql, calendar, timetable, and toast feedback.md",
+      "x": 220,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "type": "file",
+      "file": "graphify/obsidian/7704c54 docs add Session Continuation Summary for new chat transition.md",
+      "x": 420,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "type": "file",
+      "file": "graphify/obsidian/7e31100 docs add Obsidian Second Brain production engineering & staging playbook.md",
+      "x": 20,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7",
+      "type": "file",
+      "file": "graphify/obsidian/abf0cb9 initial commit InstraPlan setup.md",
+      "x": 220,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_appshell",
+      "type": "file",
+      "file": "graphify/obsidian/AppShell.jsx.md",
+      "x": 420,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_appshell_appshell",
+      "type": "file",
+      "file": "graphify/obsidian/AppShell().md",
+      "x": 20,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bcb8c9d87f1c480272d5a03f95e1c63a377420f1",
+      "type": "file",
+      "file": "graphify/obsidian/bcb8c9d fix(status) display real-time dynamic database sync status (SupabaseMySQLLocalStorage).md",
+      "x": 220,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_button",
+      "type": "file",
+      "file": "graphify/obsidian/Button.jsx.md",
+      "x": 420,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_button_button",
+      "type": "file",
+      "file": "graphify/obsidian/Button().md",
+      "x": 20,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@c1cd104afa1992d15bd8001532f2505555b76be5",
+      "type": "file",
+      "file": "graphify/obsidian/c1cd104 chore(rules) add workspace rule for Obsidian Second Brain integration.md",
+      "x": 220,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_calendarpage",
+      "type": "file",
+      "file": "graphify/obsidian/CalendarPage.jsx.md",
+      "x": 420,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_calendarpage_calendarpage",
+      "type": "file",
+      "file": "graphify/obsidian/CalendarPage().md",
+      "x": 20,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@cdb1904d64972ea1559d1ad2bf5524cf3379ffdd",
+      "type": "file",
+      "file": "graphify/obsidian/cdb1904 feat(vite) expose Vercel Supabase integration env variables in build define.md",
+      "x": 220,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_confirmmodal",
+      "type": "file",
+      "file": "graphify/obsidian/ConfirmModal.jsx.md",
+      "x": 420,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_confirmmodal_confirmmodal",
+      "type": "file",
+      "file": "graphify/obsidian/ConfirmModal().md",
+      "x": 20,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_calendarpage_day_names",
+      "type": "file",
+      "file": "graphify/obsidian/DAY_NAMES_1.md",
+      "x": 220,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_emptystate",
+      "type": "file",
+      "file": "graphify/obsidian/EmptyState.jsx.md",
+      "x": 420,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_emptystate_emptystate",
+      "type": "file",
+      "file": "graphify/obsidian/EmptyState().md",
+      "x": 20,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@f66f972d5c93ca05f49fa5e2c22ac6d3ffc71db6",
+      "type": "file",
+      "file": "graphify/obsidian/f66f972 fix(calendar) define datedTasksCount in CalendarPage.md",
+      "x": 220,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_header",
+      "type": "file",
+      "file": "graphify/obsidian/Header.jsx.md",
+      "x": 420,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_header_header",
+      "type": "file",
+      "file": "graphify/obsidian/Header().md",
+      "x": 20,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_iconbutton",
+      "type": "file",
+      "file": "graphify/obsidian/IconButton.jsx.md",
+      "x": 220,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_iconbutton_iconbutton",
+      "type": "file",
+      "file": "graphify/obsidian/IconButton().md",
+      "x": 420,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_supabase_issupabaseconfigured",
+      "type": "file",
+      "file": "graphify/obsidian/isSupabaseConfigured.md",
+      "x": 20,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "type": "file",
+      "file": "graphify/obsidian/main.md",
+      "x": 220,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_main",
+      "type": "file",
+      "file": "graphify/obsidian/main.jsx.md",
+      "x": 420,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_modal",
+      "type": "file",
+      "file": "graphify/obsidian/Modal.jsx.md",
+      "x": 20,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_modal_modal",
+      "type": "file",
+      "file": "graphify/obsidian/Modal().md",
+      "x": 220,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_progressbar",
+      "type": "file",
+      "file": "graphify/obsidian/ProgressBar.jsx.md",
+      "x": 420,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_progressbar_progressbar",
+      "type": "file",
+      "file": "graphify/obsidian/ProgressBar().md",
+      "x": 20,
+      "y": 960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_projects_projectlist",
+      "type": "file",
+      "file": "graphify/obsidian/ProjectList.jsx.md",
+      "x": 220,
+      "y": 960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_projects_projectlist_projectlist",
+      "type": "file",
+      "file": "graphify/obsidian/ProjectList().md",
+      "x": 420,
+      "y": 960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_roles_rolenavitem",
+      "type": "file",
+      "file": "graphify/obsidian/RoleNavItem.jsx.md",
+      "x": 20,
+      "y": 1040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_roles_rolenavitem_rolenavitem",
+      "type": "file",
+      "file": "graphify/obsidian/RoleNavItem().md",
+      "x": 220,
+      "y": 1040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_rolepage",
+      "type": "file",
+      "file": "graphify/obsidian/RolePage.jsx.md",
+      "x": 420,
+      "y": 1040,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_rolepage_rolepage",
+      "type": "file",
+      "file": "graphify/obsidian/RolePage().md",
+      "x": 20,
+      "y": 1120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_supabase",
+      "type": "file",
+      "file": "graphify/obsidian/supabase.js.md",
+      "x": 220,
+      "y": 1120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_tooltip",
+      "type": "file",
+      "file": "graphify/obsidian/Tooltip.jsx.md",
+      "x": 420,
+      "y": 1120,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_tooltip_tooltip",
+      "type": "file",
+      "file": "graphify/obsidian/Tooltip().md",
+      "x": 20,
+      "y": 1200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_vite_config",
+      "type": "file",
+      "file": "graphify/obsidian/vite.config.js.md",
+      "x": 220,
+      "y": 1200,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g1",
+      "type": "group",
+      "label": "AI Accomplishment Report &amp; Holidays",
+      "x": 1620,
+      "y": 0,
+      "width": 1320,
+      "height": 1320,
+      "color": "2"
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509",
+      "type": "file",
+      "file": "graphify/obsidian/4e015b9 fix(assistant) prevent race conditions, keep assistant open for instant style switching, and add Revert Original button.md",
+      "x": 1640,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "type": "file",
+      "file": "graphify/obsidian/5730909 feat(persistence) add month-by-month auto-saving, fix AI Rewrite trigger, dark tone dropdown, and active role restore.md",
+      "x": 1840,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "type": "file",
+      "file": "graphify/obsidian/870b5e7 feat(reports) add Grammarly-style AI Writing Assistant with tone modes and per-row rewrite.md",
+      "x": 2040,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "type": "file",
+      "file": "graphify/obsidian/9043be3 fix(modal) portal Accomplishment Report modal directly to document.body with fixed inset and high z-index.md",
+      "x": 1640,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "type": "file",
+      "file": "graphify/obsidian/9c1585c feat(schedule) add deleteadd class slot controls for half-day adjustments and enhance AI popup.md",
+      "x": 1840,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "type": "file",
+      "file": "graphify/obsidian/a105acf fix(refiner) enhance single narrative refiner with offline NLP transformer and robust state sync.md",
+      "x": 2040,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "type": "file",
+      "file": "graphify/obsidian/a1cac53 feat(reports) implement Instructor Monthly Accomplishment Report generator with AI synthesis and print layout.md",
+      "x": 1640,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "type": "file",
+      "file": "graphify/obsidian/a9b6c74 feat(ai) support live Gemini API key connection, dynamic model discovery, and expanded grammar rules.md",
+      "x": 1840,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate_accomplishment_categories",
+      "type": "file",
+      "file": "graphify/obsidian/ACCOMPLISHMENT_CATEGORIES.md",
+      "x": 2040,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_ai_refinement_styles",
+      "type": "file",
+      "file": "graphify/obsidian/AI_REFINEMENT_STYLES.md",
+      "x": 1640,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator",
+      "type": "file",
+      "file": "graphify/obsidian/aiReportGenerator.js.md",
+      "x": 1840,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@c1aa4bef9e578210af5edb11146e1c58ed4bf7ec",
+      "type": "file",
+      "file": "graphify/obsidian/c1aa4be fix(assistant) make all 4 rewrite styles selectable with individual loading states and fast timeout.md",
+      "x": 2040,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_day_names",
+      "type": "file",
+      "file": "graphify/obsidian/DAY_NAMES.md",
+      "x": 1640,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate_default_faculty_profile",
+      "type": "file",
+      "file": "graphify/obsidian/DEFAULT_FACULTY_PROFILE.md",
+      "x": 1840,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate_default_remarks",
+      "type": "file",
+      "file": "graphify/obsidian/DEFAULT_REMARKS.md",
+      "x": 2040,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_enhancereportoffline",
+      "type": "file",
+      "file": "graphify/obsidian/enhanceReportOffline().md",
+      "x": 1640,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_extractmonthlydata",
+      "type": "file",
+      "file": "graphify/obsidian/extractMonthlyData().md",
+      "x": 1840,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays_extractsuspensionreference",
+      "type": "file",
+      "file": "graphify/obsidian/extractSuspensionReference().md",
+      "x": 2040,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_formattimerange",
+      "type": "file",
+      "file": "graphify/obsidian/formatTimeRange().md",
+      "x": 1640,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays_geteastersunday",
+      "type": "file",
+      "file": "graphify/obsidian/getEasterSunday().md",
+      "x": 1840,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate_getfacultyprofile",
+      "type": "file",
+      "file": "graphify/obsidian/getFacultyProfile().md",
+      "x": 2040,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays_getlastmondayofaugust",
+      "type": "file",
+      "file": "graphify/obsidian/getLastMondayOfAugust().md",
+      "x": 1640,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays_getmonthholidays",
+      "type": "file",
+      "file": "graphify/obsidian/getMonthHolidays().md",
+      "x": 1840,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays_getphilippineholiday",
+      "type": "file",
+      "file": "graphify/obsidian/getPhilippineHoliday().md",
+      "x": 2040,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reports_instructorreportmodal",
+      "type": "file",
+      "file": "graphify/obsidian/InstructorReportModal.jsx.md",
+      "x": 1640,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reports_instructorreportmodal_instructorreportmodal",
+      "type": "file",
+      "file": "graphify/obsidian/InstructorReportModal().md",
+      "x": 1840,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays_isspecialnonworkingmemotask",
+      "type": "file",
+      "file": "graphify/obsidian/isSpecialNonWorkingMemoTask().md",
+      "x": 2040,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate_month_options",
+      "type": "file",
+      "file": "graphify/obsidian/MONTH_OPTIONS.md",
+      "x": 1640,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_parsecourseinfo",
+      "type": "file",
+      "file": "graphify/obsidian/parseCourseInfo().md",
+      "x": 1840,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_philippineholidays",
+      "type": "file",
+      "file": "graphify/obsidian/philippineHolidays.js.md",
+      "x": 2040,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_refinesinglenarrative",
+      "type": "file",
+      "file": "graphify/obsidian/refineSingleNarrative().md",
+      "x": 1640,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate",
+      "type": "file",
+      "file": "graphify/obsidian/reportTemplate.js.md",
+      "x": 1840,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_reporttemplate_savefacultyprofile",
+      "type": "file",
+      "file": "graphify/obsidian/saveFacultyProfile().md",
+      "x": 2040,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_smartofflinegrammarpolish",
+      "type": "file",
+      "file": "graphify/obsidian/smartOfflineGrammarPolish().md",
+      "x": 1640,
+      "y": 960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_synthesizereportwithai",
+      "type": "file",
+      "file": "graphify/obsidian/synthesizeReportWithAI().md",
+      "x": 1840,
+      "y": 960,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g2",
+      "type": "group",
+      "label": "Official Print Engine &amp; Letterhead",
+      "x": 3020,
+      "y": 0,
+      "width": 1320,
+      "height": 1220,
+      "color": "3"
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928",
+      "type": "file",
+      "file": "graphify/obsidian/0adf5d9 fix(footer) raise footer position by 4mm and add solid bottom green padding to prevent edge clipping.md",
+      "x": 3040,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "type": "file",
+      "file": "graphify/obsidian/0c5e4b4 fix clarify project filtering and hero task counts; add inline project selector in task detail.md",
+      "x": 3240,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "type": "file",
+      "file": "graphify/obsidian/1a9cf27 fix(footer) enforce true 0-margin full-bleed footer banner with raised contact text inside green bar.md",
+      "x": 3440,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b",
+      "type": "file",
+      "file": "graphify/obsidian/1c37278 fix(header) enlarge CITCS emblem size and align height proportionally with QSU flame seal.md",
+      "x": 3040,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "type": "file",
+      "file": "graphify/obsidian/24630f4 fix(print) implement @page margin offsets with zero-margin fixed banners for complete multi-page clearance.md",
+      "x": 3240,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "type": "file",
+      "file": "graphify/obsidian/2840715 style(report) align typography and layout 100% with official QSU Bookman Old Style DOCX standard.md",
+      "x": 3440,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "type": "file",
+      "file": "graphify/obsidian/346c5b1 fix(print) eliminate large page gaps by allowing natural row breaks and compacting academic table padding.md",
+      "x": 3040,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "type": "file",
+      "file": "graphify/obsidian/411691d fix(print) fix CITCS logo size and resolve headerfooter content overlap across all pages.md",
+      "x": 3240,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51",
+      "type": "file",
+      "file": "graphify/obsidian/4556480 chore(graphify) generate AST knowledge graph and studio visual mapping (224 nodes, 415 edges).md",
+      "x": 3440,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "type": "file",
+      "file": "graphify/obsidian/5f4f7fb fix(footer) enforce exact 22mm height and strict container clipping to eliminate page bleed and overlap.md",
+      "x": 3040,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "type": "file",
+      "file": "graphify/obsidian/5f8b51c fix(print) isolate print document completely to prevent dark UI modal leakage on paper and PDF export.md",
+      "x": 3240,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+      "type": "file",
+      "file": "graphify/obsidian/81a2d7d style(table) add repeating table tfoot to close bottom border with solid black line on page breaks.md",
+      "x": 3440,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "type": "file",
+      "file": "graphify/obsidian/a0b15e0 fix(reports) group accomplishments by category to prevent duplicate headers in print output.md",
+      "x": 3040,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "type": "file",
+      "file": "graphify/obsidian/a831ee1 fix(print) implement full-bleed 0-margin fixed repeating QSU header banner and accreditation footer on every page.md",
+      "x": 3240,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "type": "file",
+      "file": "graphify/obsidian/ad4d354 fix(print) close table bottom border cleanly at page breaks and keep day rows intact.md",
+      "x": 3440,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455",
+      "type": "file",
+      "file": "graphify/obsidian/b0c031a chore(graphify) enrich community labels with semantic domain names across 11 clusters.md",
+      "x": 3040,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "type": "file",
+      "file": "graphify/obsidian/b729fa6 feat(schedule) add flexible workday filtering, weekend memo authorization, and day-level deletion.md",
+      "x": 3240,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746",
+      "type": "file",
+      "file": "graphify/obsidian/b86b13e feat(report) add official Quirino State University (QSU) header letterhead, college seal, and footer banner.md",
+      "x": 3440,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "type": "file",
+      "file": "graphify/obsidian/ba58c27 feat(report) add drag-and-drop reordering, move to top, and dual add on topbottom for accomplishment rows.md",
+      "x": 3040,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "type": "file",
+      "file": "graphify/obsidian/bb92ba9 feat(reports) add Philippine holiday and suspension memo handling with modernized 2-tier toolbar UI.md",
+      "x": 3240,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ccd80b705f30b6501201765f06a7845998b414c6",
+      "type": "file",
+      "file": "graphify/obsidian/ccd80b7 fix(ai) resolve AI assistant rewrite freeze by using live narrative text, instant fallback, and comprehensive academic verb enhancement.md",
+      "x": 3440,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reports_reportprintdocument_cleanbullettext",
+      "type": "file",
+      "file": "graphify/obsidian/cleanBulletText().md",
+      "x": 3040,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@d4bb148a48ed32c21573b87601ac9a99e9f365ba",
+      "type": "file",
+      "file": "graphify/obsidian/d4bb148 fix(print) enlarge CITCS seal, enforce strict page-margin clearances to prevent headerfooter overlap on all pages.md",
+      "x": 3240,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@dc526210a8279ba3918d29b5574ebbb45b801dad",
+      "type": "file",
+      "file": "graphify/obsidian/dc52621 fix(print) use W3C theadtfoot table-header-group for bulletproof repeating header and footer.md",
+      "x": 3440,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@e08807d0ed4d1941dbe3b2d7cb2c2fdbce129a87",
+      "type": "file",
+      "file": "graphify/obsidian/e08807d fix(print) allow multi-item days to flow across pages seamlessly while keeping class tables and accomplishment items intact.md",
+      "x": 3040,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@e2e9e0a593d42ae12427768744a8086562efb49a",
+      "type": "file",
+      "file": "graphify/obsidian/e2e9e0a fix(print) implement Master Print Table with repeating thead (38mm) and tfoot (28mm) spacers for guaranteed multi-page clearance.md",
+      "x": 3240,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@f5bbf92080473acfaf425f7101a3b29938c82e88",
+      "type": "file",
+      "file": "graphify/obsidian/f5bbf92 fix(ai) implement domain-aware semantic rewrite engine preventing double verbs and fixing ceremony attendance phrasing.md",
+      "x": 3440,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@fa0e2b44898f9820943dc7a77ea0f54964123e1e",
+      "type": "file",
+      "file": "graphify/obsidian/fa0e2b4 feat(brand) clean and integrate user-provided official QSU header and footer banners.md",
+      "x": 3040,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "type": "file",
+      "file": "graphify/obsidian/featinstructor-accomplishment-report.md",
+      "x": 3240,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reports_reportprintdocument_groupaccomplishmentsbycategory",
+      "type": "file",
+      "file": "graphify/obsidian/groupAccomplishmentsByCategory().md",
+      "x": 3440,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reports_reportprintdocument",
+      "type": "file",
+      "file": "graphify/obsidian/ReportPrintDocument.jsx.md",
+      "x": 3040,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reports_reportprintdocument_reportprintdocument",
+      "type": "file",
+      "file": "graphify/obsidian/ReportPrintDocument().md",
+      "x": 3240,
+      "y": 880,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g3",
+      "type": "group",
+      "label": "App Shell, Navigation &amp; Forms",
+      "x": 4420,
+      "y": 0,
+      "width": 1320,
+      "height": 1120,
+      "color": "4"
+    },
+    {
+      "id": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "type": "file",
+      "file": "graphify/obsidian/03598fc feat(ui) add Accomplishment Report button directly to Sidebar navigation.md",
+      "x": 4440,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_app",
+      "type": "file",
+      "file": "graphify/obsidian/App.jsx.md",
+      "x": 4640,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_app_app",
+      "type": "file",
+      "file": "graphify/obsidian/App().md",
+      "x": 4840,
+      "y": 80,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext_appprovider",
+      "type": "file",
+      "file": "graphify/obsidian/AppProvider().md",
+      "x": 4440,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_roles_rolemanager_color_presets",
+      "type": "file",
+      "file": "graphify/obsidian/COLOR_PRESETS.md",
+      "x": 4640,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_schedulepage_day_tabs",
+      "type": "file",
+      "file": "graphify/obsidian/DAY_TABS.md",
+      "x": 4840,
+      "y": 160,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_scheduleform_days_of_week",
+      "type": "file",
+      "file": "graphify/obsidian/DAYS_OF_WEEK.md",
+      "x": 4440,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_roles_rolemanager_icon_options",
+      "type": "file",
+      "file": "graphify/obsidian/ICON_OPTIONS.md",
+      "x": 4640,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_src_app_mainapp",
+      "type": "file",
+      "file": "graphify/obsidian/MainApp().md",
+      "x": 4840,
+      "y": 240,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_mobilenavbar",
+      "type": "file",
+      "file": "graphify/obsidian/MobileNavBar.jsx.md",
+      "x": 4440,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_mobilenavbar_mobilenavbar",
+      "type": "file",
+      "file": "graphify/obsidian/MobileNavBar().md",
+      "x": 4640,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_projects_projectform",
+      "type": "file",
+      "file": "graphify/obsidian/ProjectForm.jsx.md",
+      "x": 4840,
+      "y": 320,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_projects_projectform_projectform",
+      "type": "file",
+      "file": "graphify/obsidian/ProjectForm().md",
+      "x": 4440,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_roles_rolemanager",
+      "type": "file",
+      "file": "graphify/obsidian/RoleManager.jsx.md",
+      "x": 4640,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_roles_rolemanager_rolemanager",
+      "type": "file",
+      "file": "graphify/obsidian/RoleManager().md",
+      "x": 4840,
+      "y": 400,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_scheduleform",
+      "type": "file",
+      "file": "graphify/obsidian/ScheduleForm.jsx.md",
+      "x": 4440,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_scheduleform_scheduleform",
+      "type": "file",
+      "file": "graphify/obsidian/ScheduleForm().md",
+      "x": 4640,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_schedulepage",
+      "type": "file",
+      "file": "graphify/obsidian/SchedulePage.jsx.md",
+      "x": 4840,
+      "y": 480,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_pages_schedulepage_schedulepage",
+      "type": "file",
+      "file": "graphify/obsidian/SchedulePage().md",
+      "x": 4440,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_sidebar",
+      "type": "file",
+      "file": "graphify/obsidian/Sidebar.jsx.md",
+      "x": 4640,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_sidebar_sidebar",
+      "type": "file",
+      "file": "graphify/obsidian/Sidebar().md",
+      "x": 4840,
+      "y": 560,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_subtaskitem",
+      "type": "file",
+      "file": "graphify/obsidian/SubtaskItem.jsx.md",
+      "x": 4440,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_subtaskitem_subtaskitem",
+      "type": "file",
+      "file": "graphify/obsidian/SubtaskItem().md",
+      "x": 4640,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_subtasklist",
+      "type": "file",
+      "file": "graphify/obsidian/SubtaskList.jsx.md",
+      "x": 4840,
+      "y": 640,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_subtasklist_subtasklist",
+      "type": "file",
+      "file": "graphify/obsidian/SubtaskList().md",
+      "x": 4440,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_toastcontainer",
+      "type": "file",
+      "file": "graphify/obsidian/ToastContainer.jsx.md",
+      "x": 4640,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_toastcontainer_toastcontainer",
+      "type": "file",
+      "file": "graphify/obsidian/ToastContainer().md",
+      "x": 4840,
+      "y": 720,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_hooks_useappcontext_useappcontext",
+      "type": "file",
+      "file": "graphify/obsidian/useAppContext()_1.md",
+      "x": 4440,
+      "y": 800,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g4",
+      "type": "group",
+      "label": "Date Utilities, Schedule &amp; Timetable",
+      "x": 0,
+      "y": 1700,
+      "width": 1100,
+      "height": 920,
+      "color": "5"
+    },
+    {
+      "id": "n_lib_dateutils",
+      "type": "file",
+      "file": "graphify/obsidian/dateUtils.js.md",
+      "x": 20,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_hooks_useupnext_day_order",
+      "type": "file",
+      "file": "graphify/obsidian/DAY_ORDER.md",
+      "x": 220,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_weeklygrid_days",
+      "type": "file",
+      "file": "graphify/obsidian/DAYS.md",
+      "x": 420,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_schedulelist_days_of_week",
+      "type": "file",
+      "file": "graphify/obsidian/DAYS_OF_WEEK_1.md",
+      "x": 20,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_dateutils_formatduedate",
+      "type": "file",
+      "file": "graphify/obsidian/formatDueDate().md",
+      "x": 220,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_dateutils_formatduration",
+      "type": "file",
+      "file": "graphify/obsidian/formatDuration().md",
+      "x": 420,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_dateutils_formattimeslot",
+      "type": "file",
+      "file": "graphify/obsidian/formatTimeSlot().md",
+      "x": 20,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_dateutils_getcurrentdayofweek",
+      "type": "file",
+      "file": "graphify/obsidian/getCurrentDayOfWeek().md",
+      "x": 220,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_projects_projectcard",
+      "type": "file",
+      "file": "graphify/obsidian/ProjectCard.jsx.md",
+      "x": 420,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_projects_projectcard_projectcard",
+      "type": "file",
+      "file": "graphify/obsidian/ProjectCard().md",
+      "x": 20,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_schedulecard",
+      "type": "file",
+      "file": "graphify/obsidian/ScheduleCard.jsx.md",
+      "x": 220,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_schedulecard_schedulecard",
+      "type": "file",
+      "file": "graphify/obsidian/ScheduleCard().md",
+      "x": 420,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_schedulelist",
+      "type": "file",
+      "file": "graphify/obsidian/ScheduleList.jsx.md",
+      "x": 20,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_schedulelist_schedulelist",
+      "type": "file",
+      "file": "graphify/obsidian/ScheduleList().md",
+      "x": 220,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskcard",
+      "type": "file",
+      "file": "graphify/obsidian/TaskCard.jsx.md",
+      "x": 420,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskcard_taskcard",
+      "type": "file",
+      "file": "graphify/obsidian/TaskCard().md",
+      "x": 20,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_dateutils_timetominutes",
+      "type": "file",
+      "file": "graphify/obsidian/timeToMinutes().md",
+      "x": 220,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_upnextchip",
+      "type": "file",
+      "file": "graphify/obsidian/UpNextChip.jsx.md",
+      "x": 420,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_upnextchip_upnextchip",
+      "type": "file",
+      "file": "graphify/obsidian/UpNextChip().md",
+      "x": 20,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_hooks_useupnext",
+      "type": "file",
+      "file": "graphify/obsidian/useUpNext.js.md",
+      "x": 220,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_hooks_useupnext_useupnext",
+      "type": "file",
+      "file": "graphify/obsidian/useUpNext().md",
+      "x": 420,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_weeklygrid",
+      "type": "file",
+      "file": "graphify/obsidian/WeeklyGrid.jsx.md",
+      "x": 20,
+      "y": 2340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_schedule_weeklygrid_weeklygrid",
+      "type": "file",
+      "file": "graphify/obsidian/WeeklyGrid().md",
+      "x": 220,
+      "y": 2340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g5",
+      "type": "group",
+      "label": "Express Backend REST API Routes",
+      "x": 1620,
+      "y": 1700,
+      "width": 1100,
+      "height": 920,
+      "color": "6"
+    },
+    {
+      "id": "n_server_db_dirname",
+      "type": "file",
+      "file": "graphify/obsidian/__dirname.md",
+      "x": 1640,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_index_dirname",
+      "type": "file",
+      "file": "graphify/obsidian/__dirname_1.md",
+      "x": 1840,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_db_filename",
+      "type": "file",
+      "file": "graphify/obsidian/__filename.md",
+      "x": 2040,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_index_filename",
+      "type": "file",
+      "file": "graphify/obsidian/__filename_1.md",
+      "x": 1640,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_index_app",
+      "type": "file",
+      "file": "graphify/obsidian/app.md",
+      "x": 1840,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_db",
+      "type": "file",
+      "file": "graphify/obsidian/db.js.md",
+      "x": 2040,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_db_dbconfig",
+      "type": "file",
+      "file": "graphify/obsidian/dbConfig.md",
+      "x": 1640,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_db_getpool",
+      "type": "file",
+      "file": "graphify/obsidian/getPool().md",
+      "x": 1840,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_index",
+      "type": "file",
+      "file": "graphify/obsidian/index.js.md",
+      "x": 2040,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_db_initdatabase",
+      "type": "file",
+      "file": "graphify/obsidian/initDatabase().md",
+      "x": 1640,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_projects",
+      "type": "file",
+      "file": "graphify/obsidian/projects.js.md",
+      "x": 1840,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_roles",
+      "type": "file",
+      "file": "graphify/obsidian/roles.js.md",
+      "x": 2040,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_projects_router",
+      "type": "file",
+      "file": "graphify/obsidian/router.md",
+      "x": 1640,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_roles_router",
+      "type": "file",
+      "file": "graphify/obsidian/router_1.md",
+      "x": 1840,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_schedule_router",
+      "type": "file",
+      "file": "graphify/obsidian/router_2.md",
+      "x": 2040,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_subtasks_router",
+      "type": "file",
+      "file": "graphify/obsidian/router_3.md",
+      "x": 1640,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_tasks_router",
+      "type": "file",
+      "file": "graphify/obsidian/router_4.md",
+      "x": 1840,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_schedule",
+      "type": "file",
+      "file": "graphify/obsidian/schedule.js.md",
+      "x": 2040,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_db_seeddefaultdata",
+      "type": "file",
+      "file": "graphify/obsidian/seedDefaultData().md",
+      "x": 1640,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_index_startserver",
+      "type": "file",
+      "file": "graphify/obsidian/startServer().md",
+      "x": 1840,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_subtasks",
+      "type": "file",
+      "file": "graphify/obsidian/subtasks.js.md",
+      "x": 2040,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_routes_tasks",
+      "type": "file",
+      "file": "graphify/obsidian/tasks.js.md",
+      "x": 1640,
+      "y": 2340,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g6",
+      "type": "group",
+      "label": "Global State Management &amp; Reducers",
+      "x": 3020,
+      "y": 1700,
+      "width": 1100,
+      "height": 820,
+      "color": "1"
+    },
+    {
+      "id": "n_context_actions_actions",
+      "type": "file",
+      "file": "graphify/obsidian/ACTIONS.md",
+      "x": 3040,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_actions",
+      "type": "file",
+      "file": "graphify/obsidian/actions.js.md",
+      "x": 3240,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext_appcontext",
+      "type": "file",
+      "file": "graphify/obsidian/AppContext.md",
+      "x": 3440,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext",
+      "type": "file",
+      "file": "graphify/obsidian/AppContext.jsx.md",
+      "x": 3040,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext_initialstate",
+      "type": "file",
+      "file": "graphify/obsidian/initialState.md",
+      "x": 3240,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext_initialuistate",
+      "type": "file",
+      "file": "graphify/obsidian/initialUIState.md",
+      "x": 3440,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_projectsreducer",
+      "type": "file",
+      "file": "graphify/obsidian/projectsReducer.js.md",
+      "x": 3040,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_projectsreducer_projectsreducer",
+      "type": "file",
+      "file": "graphify/obsidian/projectsReducer().md",
+      "x": 3240,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_rolesreducer",
+      "type": "file",
+      "file": "graphify/obsidian/rolesReducer.js.md",
+      "x": 3440,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_rolesreducer_rolesreducer",
+      "type": "file",
+      "file": "graphify/obsidian/rolesReducer().md",
+      "x": 3040,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext_rootreducer",
+      "type": "file",
+      "file": "graphify/obsidian/rootReducer().md",
+      "x": 3240,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_schedulereducer",
+      "type": "file",
+      "file": "graphify/obsidian/scheduleReducer.js.md",
+      "x": 3440,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_schedulereducer_schedulereducer",
+      "type": "file",
+      "file": "graphify/obsidian/scheduleReducer().md",
+      "x": 3040,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_tasksreducer_subtasksreducer",
+      "type": "file",
+      "file": "graphify/obsidian/subtasksReducer().md",
+      "x": 3240,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_tasksreducer",
+      "type": "file",
+      "file": "graphify/obsidian/tasksReducer.js.md",
+      "x": 3440,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_tasksreducer_tasksreducer",
+      "type": "file",
+      "file": "graphify/obsidian/tasksReducer().md",
+      "x": 3040,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_uireducer",
+      "type": "file",
+      "file": "graphify/obsidian/uiReducer.js.md",
+      "x": 3240,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_reducers_uireducer_uireducer",
+      "type": "file",
+      "file": "graphify/obsidian/uiReducer().md",
+      "x": 3440,
+      "y": 2180,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_hooks_useappcontext",
+      "type": "file",
+      "file": "graphify/obsidian/useAppContext.js.md",
+      "x": 3040,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_context_appcontext_useappcontext",
+      "type": "file",
+      "file": "graphify/obsidian/useAppContext().md",
+      "x": 3240,
+      "y": 2260,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g7",
+      "type": "group",
+      "label": "Task Management, Priority &amp; Memos",
+      "x": 4420,
+      "y": 1700,
+      "width": 880,
+      "height": 620,
+      "color": "2"
+    },
+    {
+      "id": "n_ui_badge",
+      "type": "file",
+      "file": "graphify/obsidian/Badge.jsx.md",
+      "x": 4440,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_ui_badge_badge",
+      "type": "file",
+      "file": "graphify/obsidian/Badge().md",
+      "x": 4640,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_extractmemoreference",
+      "type": "file",
+      "file": "graphify/obsidian/extractMemoReference().md",
+      "x": 4840,
+      "y": 1780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_aireportgenerator_isofficialmemotask",
+      "type": "file",
+      "file": "graphify/obsidian/isOfficialMemoTask().md",
+      "x": 4440,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskform_minutestounit",
+      "type": "file",
+      "file": "graphify/obsidian/minutesToUnit().md",
+      "x": 4640,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_priorityutils_priority_config",
+      "type": "file",
+      "file": "graphify/obsidian/PRIORITY_CONFIG.md",
+      "x": 4840,
+      "y": 1860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_priorityutils",
+      "type": "file",
+      "file": "graphify/obsidian/priorityUtils.js.md",
+      "x": 4440,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_priorityutils_sorttasks",
+      "type": "file",
+      "file": "graphify/obsidian/sortTasks().md",
+      "x": 4640,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_priorityutils_suggestpriorityfromduedate",
+      "type": "file",
+      "file": "graphify/obsidian/suggestPriorityFromDueDate().md",
+      "x": 4840,
+      "y": 1940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskdetailpanel",
+      "type": "file",
+      "file": "graphify/obsidian/TaskDetailPanel.jsx.md",
+      "x": 4440,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskdetailpanel_taskdetailpanel",
+      "type": "file",
+      "file": "graphify/obsidian/TaskDetailPanel().md",
+      "x": 4640,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskform",
+      "type": "file",
+      "file": "graphify/obsidian/TaskForm.jsx.md",
+      "x": 4840,
+      "y": 2020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_tasklist",
+      "type": "file",
+      "file": "graphify/obsidian/TaskList.jsx.md",
+      "x": 4440,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_tasklist_tasklist",
+      "type": "file",
+      "file": "graphify/obsidian/TaskList().md",
+      "x": 4640,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_tasks_taskform_unittominutes",
+      "type": "file",
+      "file": "graphify/obsidian/unitToMinutes().md",
+      "x": 4840,
+      "y": 2100,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g8",
+      "type": "group",
+      "label": "Universal API Client &amp; Status Sync",
+      "x": 0,
+      "y": 2700,
+      "width": 880,
+      "height": 520,
+      "color": "3"
+    },
+    {
+      "id": "n_lib_api_api",
+      "type": "file",
+      "file": "graphify/obsidian/api.md",
+      "x": 20,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api",
+      "type": "file",
+      "file": "graphify/obsidian/api.js.md",
+      "x": 220,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_default_roles",
+      "type": "file",
+      "file": "graphify/obsidian/DEFAULT_ROLES.md",
+      "x": 420,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_default_schedule",
+      "type": "file",
+      "file": "graphify/obsidian/DEFAULT_SCHEDULE.md",
+      "x": 20,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_default_tasks",
+      "type": "file",
+      "file": "graphify/obsidian/DEFAULT_TASKS.md",
+      "x": 220,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_expressrequest",
+      "type": "file",
+      "file": "graphify/obsidian/expressRequest().md",
+      "x": 420,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_getdatabasestatus",
+      "type": "file",
+      "file": "graphify/obsidian/getDatabaseStatus().md",
+      "x": 20,
+      "y": 2940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_getls",
+      "type": "file",
+      "file": "graphify/obsidian/getLS().md",
+      "x": 220,
+      "y": 2940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_ls_keys",
+      "type": "file",
+      "file": "graphify/obsidian/LS_KEYS.md",
+      "x": 420,
+      "y": 2940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_lib_api_setls",
+      "type": "file",
+      "file": "graphify/obsidian/setLS().md",
+      "x": 20,
+      "y": 3020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_statusbar",
+      "type": "file",
+      "file": "graphify/obsidian/StatusBar.jsx.md",
+      "x": 220,
+      "y": 3020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_layout_statusbar_statusbar",
+      "type": "file",
+      "file": "graphify/obsidian/StatusBar().md",
+      "x": 420,
+      "y": 3020,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g9",
+      "type": "group",
+      "label": "MySQL Relational Database Schema",
+      "x": 1620,
+      "y": 2700,
+      "width": 660,
+      "height": 420,
+      "color": "4"
+    },
+    {
+      "id": "n_server_schema_projects",
+      "type": "file",
+      "file": "graphify/obsidian/projects.md",
+      "x": 1640,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_schema_reminders",
+      "type": "file",
+      "file": "graphify/obsidian/reminders.md",
+      "x": 1840,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_schema_roles",
+      "type": "file",
+      "file": "graphify/obsidian/roles.md",
+      "x": 2040,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_schema_schedule",
+      "type": "file",
+      "file": "graphify/obsidian/schedule.md",
+      "x": 1640,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_schema",
+      "type": "file",
+      "file": "graphify/obsidian/schema.sql.md",
+      "x": 1840,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_schema_subtasks",
+      "type": "file",
+      "file": "graphify/obsidian/subtasks.md",
+      "x": 2040,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_schema_tasks",
+      "type": "file",
+      "file": "graphify/obsidian/tasks.md",
+      "x": 1640,
+      "y": 2940,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "g10",
+      "type": "group",
+      "label": "Supabase Cloud PostgreSQL Schema",
+      "x": 3020,
+      "y": 2700,
+      "width": 660,
+      "height": 400,
+      "color": "5"
+    },
+    {
+      "id": "n_server_supabase_schema_public_projects",
+      "type": "file",
+      "file": "graphify/obsidian/public.projects.md",
+      "x": 3040,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_supabase_schema_public_roles",
+      "type": "file",
+      "file": "graphify/obsidian/public.roles.md",
+      "x": 3240,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_supabase_schema_public_schedule",
+      "type": "file",
+      "file": "graphify/obsidian/public.schedule.md",
+      "x": 3440,
+      "y": 2780,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_supabase_schema_public_subtasks",
+      "type": "file",
+      "file": "graphify/obsidian/public.subtasks.md",
+      "x": 3040,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_supabase_schema_public_tasks",
+      "type": "file",
+      "file": "graphify/obsidian/public.tasks.md",
+      "x": 3240,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    },
+    {
+      "id": "n_server_supabase_schema",
+      "type": "file",
+      "file": "graphify/obsidian/supabase_schema.sql.md",
+      "x": 3440,
+      "y": 2860,
+      "width": 180,
+      "height": 60
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69_layout_appshell",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "toNode": "n_layout_appshell",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69_layout_sidebar",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "toNode": "n_layout_sidebar",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69_src_app",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "toNode": "n_src_app",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@07cf21eabd317d35cf464741097c04c8e4eee077",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0adf5d940d0462b0b7eda817b036fe1ded9c0928",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc_pages_rolepage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "toNode": "n_pages_rolepage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc_projects_projectcard",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "toNode": "n_projects_projectcard",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc_tasks_taskdetailpanel",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "toNode": "n_tasks_taskdetailpanel",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc_tasks_tasklist",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "toNode": "n_tasks_tasklist",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc_ui_emptystate",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "toNode": "n_ui_emptystate",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_layout_appshell",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_layout_appshell",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_src_app",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_src_app",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_ui_confirmmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_ui_confirmmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04_ui_modal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@107d716751d69668e3c7302cb038dd58ff913e04",
+      "toNode": "n_ui_modal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1a9cf2712e62fa0c1c362bf92fed1e71b918e54c",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@1c3727820ea0ed2770e33c405b5e3e9e39ec1c2b",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181_commit:repo:github.com/codebyaxiom/InstraPlan@e2e9e0a593d42ae12427768744a8086562efb49a",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@e2e9e0a593d42ae12427768744a8086562efb49a",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@24630f4a31963af5423b5edcbfbf8329ccd78181",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_commit:repo:github.com/codebyaxiom/InstraPlan@bcb8c9d87f1c480272d5a03f95e1c63a377420f1",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bcb8c9d87f1c480272d5a03f95e1c63a377420f1",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_layout_appshell",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_layout_appshell",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_layout_header",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_layout_header",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_layout_mobilenavbar",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_layout_mobilenavbar",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_pages_calendarpage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_pages_calendarpage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208_pages_rolepage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "toNode": "n_pages_rolepage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2c8f399502a576b8f11b9eab08178999099e3208",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_lib_api",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_lib_api",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_lib_supabase",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_lib_supabase",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_server_supabase_schema",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_server_supabase_schema",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71_vite_config",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "toNode": "n_vite_config",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703_commit:repo:github.com/codebyaxiom/InstraPlan@dc526210a8279ba3918d29b5574ebbb45b801dad",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@dc526210a8279ba3918d29b5574ebbb45b801dad",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@4e015b9e4f7b3d3102f4bd342b6a13cd66851509",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331_context_appcontext",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "toNode": "n_context_appcontext",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@40b7262801ba25ec2dd63abf80669261a72fec71",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_context_actions",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_context_actions",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_context_appcontext",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_context_appcontext",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_hooks_useappcontext",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_hooks_useappcontext",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_hooks_useupnext",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_hooks_useupnext",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_layout_appshell",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_layout_appshell",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_layout_header",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_layout_header",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_layout_sidebar",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_layout_sidebar",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_layout_statusbar",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_layout_statusbar",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_lib_api",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_lib_api",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_lib_dateutils",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_lib_dateutils",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_lib_priorityutils",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_lib_priorityutils",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_pages_calendarpage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_pages_calendarpage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_pages_rolepage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_pages_rolepage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_pages_schedulepage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_pages_schedulepage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_projects_projectcard",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_projects_projectcard",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_projects_projectform",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_projects_projectform",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_projects_projectlist",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_projects_projectlist",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_reducers_projectsreducer",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_reducers_projectsreducer",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_reducers_rolesreducer",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_reducers_rolesreducer",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_reducers_schedulereducer",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_reducers_schedulereducer",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_reducers_tasksreducer",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_reducers_tasksreducer",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_reducers_uireducer",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_reducers_uireducer",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_roles_rolemanager",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_roles_rolemanager",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_roles_rolenavitem",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_roles_rolenavitem",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_routes_projects",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_routes_projects",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_routes_roles",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_routes_roles",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_routes_schedule",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_routes_schedule",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_routes_subtasks",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_routes_subtasks",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_routes_tasks",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_routes_tasks",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_schedule_schedulecard",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_schedule_schedulecard",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_schedule_scheduleform",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_schedule_scheduleform",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_schedule_schedulelist",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_schedule_schedulelist",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_schedule_upnextchip",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_schedule_upnextchip",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_schedule_weeklygrid",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_schedule_weeklygrid",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_server_db",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_server_db",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_server_index",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_server_index",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_server_schema",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_server_schema",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_src_app",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_src_app",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_src_main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_src_main",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_tasks_subtaskitem",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_tasks_subtaskitem",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_tasks_subtasklist",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_tasks_subtasklist",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_tasks_taskcard",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_tasks_taskcard",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_tasks_taskdetailpanel",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_tasks_taskdetailpanel",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_tasks_taskform",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_tasks_taskform",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_tasks_tasklist",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_tasks_tasklist",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_badge",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_badge",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_button",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_button",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_confirmmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_confirmmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_emptystate",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_emptystate",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_iconbutton",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_iconbutton",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_modal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_modal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_progressbar",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_progressbar",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_toastcontainer",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_toastcontainer",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_ui_tooltip",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_ui_tooltip",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad_vite_config",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "toNode": "n_vite_config",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b_commit:repo:github.com/codebyaxiom/InstraPlan@fa0e2b44898f9820943dc7a77ea0f54964123e1e",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@fa0e2b44898f9820943dc7a77ea0f54964123e1e",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f4f7fbe54d9611c294cf5e6efafb6e69d136d2b",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@346c5b1c233e3f387abbed7aace75ff6d5491735",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5f8b51c8c60ed399c3adaca1c93c2ab2eab32d12",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7704c549eea8dab2be1164ce3f081af02c386cf6",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be_commit:repo:github.com/codebyaxiom/InstraPlan@c1cd104afa1992d15bd8001532f2505555b76be5",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@7e31100c2d3e5c15a8c0b9c24b8effc359e6a6be",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@c1cd104afa1992d15bd8001532f2505555b76be5",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@45564809e398919522b0094a1e52024532cb0b51",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@81a2d7d00bfaccb2c91e243aaf182c87fb8dde59",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@03598fccf89274e19a35d32358126d36be79ef69",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb_lib_reporttemplate",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "toNode": "n_lib_reporttemplate",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5730909ae8725c78248d18274e84f6a7eaae1331",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9043be3c29390f5fb60f2e7ff40a83a8b76cd6a1",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@9c1585c351f3f94f8fe1aeb37eaf396b0f12609a",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a105acf02fc88cf1e3bffb45e2156bddb98f1772",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@870b5e75474364f9571f98d75c6b4f0c461f8aeb",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_lib_api",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_lib_api",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_lib_reporttemplate",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_lib_reporttemplate",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_pages_rolepage",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_pages_rolepage",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c_src_app",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a1cac5371e9f10ea7f7173c487fa528b209e139c",
+      "toNode": "n_src_app",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@411691d47d46d39db594ef41fac9d3311d60a703",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a831ee1de76a64dc155b9782027975ba79aa3e94",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43_commit:repo:github.com/codebyaxiom/InstraPlan@c1aa4bef9e578210af5edb11146e1c58ed4bf7ec",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@c1aa4bef9e578210af5edb11146e1c58ed4bf7ec",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a9b6c74070c66efa6ce1136a6d968aa7b5507b43",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#main",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@abf0cb9cab138fa3af91d1fee7bcb7d3744fb5f7",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@5e1dd3eef478ec3398da0eff3c47bd434e1fb3ad",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa_commit:repo:github.com/codebyaxiom/InstraPlan@e08807d0ed4d1941dbe3b2d7cb2c2fdbce129a87",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@e08807d0ed4d1941dbe3b2d7cb2c2fdbce129a87",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ad4d354b7e971ad93c1a9badfc64cefcb48773fa",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b0c031a87e57ab15cc46adeefed21816bd873455",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@a0b15e0e18058b80d5633595bc3114b9a5158aaf",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_tasks_taskdetailpanel",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_tasks_taskdetailpanel",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0_tasks_taskform",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b729fa628dfd6a62058b6ffde2a021364033d8a0",
+      "toNode": "n_tasks_taskform",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@2840715251b46cfb5d5107821008bd125968a16e",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746_reports_reportprintdocument",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@b86b13e3fe7b47eac5e99f62d1c3c6f0af3d0746",
+      "toNode": "n_reports_reportprintdocument",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748_commit:repo:github.com/codebyaxiom/InstraPlan@ccd80b705f30b6501201765f06a7845998b414c6",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ccd80b705f30b6501201765f06a7845998b414c6",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748_reports_instructorreportmodal",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@ba58c27926a01e27b99dde302500ea4544aeb748",
+      "toNode": "n_reports_instructorreportmodal",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "toNode": "n_branch:repo:github.com/codebyaxiom/InstraPlan#feat/instructor-accomplishment-report",
+      "label": "ON_BRANCH [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "toNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@0c5e4b44d6135b7c38ea2a241495b3e3938b80cc",
+      "label": "PARENT_OF [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427_lib_aireportgenerator",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "toNode": "n_lib_aireportgenerator",
+      "label": "MODIFIES [EXTRACTED]"
+    },
+    {
+      "id": "e_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427_lib_philippineholidays",
+      "fromNode": "n_commit:repo:github.com/codebyaxiom/InstraPlan@bb92ba929afb2d382bf186f37dd09254f6049427",
+      "toNode": "n_lib_philippineholidays",
+      "label": "MODIFIES [EXTRACTED]"
+    }
+  ]
+}

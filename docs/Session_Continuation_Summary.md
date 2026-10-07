@@ -50,12 +50,30 @@ The **InstraPlan Multi-Role Planning System** has completed **Phase 1 through Ph
 
 ---
 
-## 🗺️ 4. Future Roadmap & Backlog
+## 🗺️ 4. Active Feature & Future Roadmap
 
-1. **AI Syllabus-to-Project Breakdown Generator:**
+1. **🚀 [IN PROGRESS] AI-Powered Monthly Accomplishment Report Generator:**
+   * Month & year selector to automatically extract completed tasks, projects, and class timetable hours.
+   * AI synthesis (Google Gemini API) to generate academic & institutional accomplishment reports.
+   * Pluggable report format template with live editing and print-optimized PDF export (`@media print`).
+2. **AI Syllabus-to-Project Breakdown Generator:**
    * Allow user to upload/paste a course syllabus.
    * AI analyzes weeks, assignments, and exams to generate projects, deliverables, and class schedule slots automatically.
-2. **Calendar Export (.ics / Google Calendar Sync):**
+3. **Calendar Export (.ics / Google Calendar Sync):**
    * Export recurring timetable and task deadlines to Google Calendar or Apple iCal.
-3. **Advanced Filter & Analytics Dashboard:**
+4. **Advanced Filter & Analytics Dashboard:**
    * Weekly velocity charts, role time allocation breakdown, and energy level filtering.
+
+---
+
+## 🤖 5. AI Pair-Programming Model Selection Guide
+
+When resuming or starting new development sessions, refer to this phase-to-model mapping:
+
+| Project Phase | Primary Action | Recommended Model |
+|:---|:---|:---|
+| **Phase 1: Intent & Spec** | Defining requirements & user journeys | `Gemini Pro (High)` / `Claude Opus (Thinking)` |
+| **Phase 2: Architecture** | Task breakdown & system design | `Gemini Pro` / `Claude Sonnet (Thinking)` |
+| **Phase 3: Scoped Execution** | Writing components & API integrations | **`Gemini 3.7 Flash (High)`** / `Claude Sonnet` |
+| **Phase 4: Empirical Verification** | Building, testing & bug fixing | **`Gemini 3.7 Flash (High)`** |
+| **Phase 5: Knowledge & Git** | Documentation & session checkpoints | `Gemini 3.7 Flash` |

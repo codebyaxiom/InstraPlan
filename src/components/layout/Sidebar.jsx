@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FolderPlus,
+  FileText,
 } from 'lucide-react';
 
 export default function Sidebar({
@@ -18,6 +19,7 @@ export default function Sidebar({
   onOpenNewProject,
   onOpenNewTask,
   onOpenRoleManager,
+  onOpenAccomplishmentReport,
 }) {
   const { roles, tasks, projects, ui, selectRole, setView } = useAppContext();
 
@@ -386,6 +388,65 @@ export default function Sidebar({
                   </span>
                 </div>
               </button>
+            )}
+
+            {/* Instructor Accomplishment Report CTA (Visible on Instructor role) */}
+            {onOpenAccomplishmentReport && (
+              isCollapsed ? (
+                <button
+                  onClick={onOpenAccomplishmentReport}
+                  title="Accomplishment Report"
+                  style={{
+                    width: '44px',
+                    height: '44px',
+                    margin: '0 auto',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(99, 102, 241, 0.15)',
+                    border: '1px solid rgba(99, 102, 241, 0.4)',
+                    color: 'var(--role-instructor)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <FileText size={18} />
+                </button>
+              ) : (
+                <button
+                  onClick={onOpenAccomplishmentReport}
+                  className="flex items-center justify-between w-full"
+                  style={{
+                    padding: '0.65rem 0.85rem',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(99, 102, 241, 0.12)',
+                    border: '1px solid rgba(99, 102, 241, 0.3)',
+                    color: 'var(--role-instructor)',
+                    cursor: 'pointer',
+                    transition: 'all var(--transition-fast)',
+                  }}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      style={{
+                        width: '28px',
+                        height: '28px',
+                        borderRadius: 'var(--radius-sm)',
+                        background: 'rgba(99, 102, 241, 0.25)',
+                        color: 'var(--role-instructor)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <FileText size={16} />
+                    </div>
+                    <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
+                      Accomplishment Report
+                    </span>
+                  </div>
+                </button>
+              )
             )}
           </div>
         </div>

@@ -11,6 +11,7 @@ export default function AppShell({
   onOpenNewProject,
   onOpenNewTask,
   onOpenRoleManager,
+  onOpenAccomplishmentReport,
 }) {
   const { confirmState, closeConfirm } = useAppContext();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -107,6 +108,10 @@ export default function AppShell({
             onOpenRoleManager={() => {
               closeMobileSidebar();
               onOpenRoleManager();
+            }}
+            onOpenAccomplishmentReport={() => {
+              closeMobileSidebar();
+              if (onOpenAccomplishmentReport) onOpenAccomplishmentReport();
             }}
           />
         </div>

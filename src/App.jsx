@@ -11,6 +11,7 @@ import TaskDetailPanel from './components/tasks/TaskDetailPanel.jsx';
 import RoleManager from './components/roles/RoleManager.jsx';
 import ScheduleForm from './components/schedule/ScheduleForm.jsx';
 import ConfirmModal from './components/ui/ConfirmModal.jsx';
+import InstructorReportModal from './components/reports/InstructorReportModal.jsx';
 
 function MainApp() {
   const { ui, setActiveTask, confirmState, closeConfirm } = useAppContext();
@@ -28,6 +29,8 @@ function MainApp() {
   const [scheduleToEdit, setScheduleToEdit] = useState(null);
   const [defaultScheduleDay, setDefaultScheduleDay] = useState('monday');
   const [defaultScheduleTime, setDefaultScheduleTime] = useState('09:00');
+
+  const [isAccomplishmentReportOpen, setIsAccomplishmentReportOpen] = useState(false);
 
   // Modal Triggers
   const handleOpenNewProject = () => {
@@ -80,6 +83,7 @@ function MainApp() {
         onOpenNewProject={handleOpenNewProject}
         onOpenNewTask={handleOpenNewTask}
         onOpenRoleManager={handleOpenRoleManager}
+        onOpenAccomplishmentReport={() => setIsAccomplishmentReportOpen(true)}
       >
         {ui.view === 'calendar' ? (
           <CalendarPage
@@ -98,6 +102,7 @@ function MainApp() {
             onOpenNewTask={handleOpenNewTask}
             onEditTask={handleEditTask}
             onSelectTask={handleSelectTask}
+            onOpenAccomplishmentReport={() => setIsAccomplishmentReportOpen(true)}
           />
         )}
       </AppShell>
@@ -133,6 +138,12 @@ function MainApp() {
         defaultRoleId={ui.selectedRoleId}
         defaultDay={defaultScheduleDay}
         defaultStartTime={defaultScheduleTime}
+      />
+
+      {/* Instructor Accomplishment Report Modal */}
+      <InstructorReportModal
+        isOpen={isAccomplishmentReportOpen}
+        onClose={() => setIsAccomplishmentReportOpen(false)}
       />
 
       {/* Task Detail Slide-In Panel */}
